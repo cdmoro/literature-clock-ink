@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "name": "vertical-minimal",
+  "design": {
+    "layout": "vertical",
+    "width": 758,
+    "height": 1024,
+    "header": {
+      "content": "none",
+      "align": "center",
+      "text": ""
+    },
+    "attribution": {
+      "style": "inline",
+      "align": "right"
+    },
+    "ink": 0.36,
+    "highlight": 0.0,
+    "max_font_size": 160,
+    "font": "serif",
+    "theme": "light",
+    "display": "mono",
+    "colors": {
+      "text": null,
+      "highlight": null,
+      "background": null
+    }
+  },
+  "languages": {
+    "mode": "single",
+    "locales": [
+      "es-ES"
+    ]
+  },
+  "include_unsafe": false
+}

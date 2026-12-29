@@ -1,0 +1,467 @@
+{
+  "12:00": {
+    "ar-AE": {
+      "locale": "ar-AE",
+      "time": "12:00",
+      "quote": "قال للساعة: \"كم الساعة؟\" انحنت الساعة، ثم استقامت مرة أخرى. \"إنها الظهيرة. إنها الظهيرة، إنها الظهيرة، إنها...\" قال جيمي: \"اصمت\". ذبلت الساعة. لقد بُرمجت على الاستجابة للنغمات الحادة.",
+      "highlight": "الظهيرة",
+      "title": "Oryx and Crake",
+      "author": "Margaret Atwood",
+      "fallback": false
+    },
+    "de-DE": {
+      "locale": "de-DE",
+      "time": "12:00",
+      "quote": "„Wie, außerhalb der Stadt?“, antwortete er. „Habt Ihr etwa die Augen im Hinterkopf, dass Ihr nicht seht, dass sie es sind, die da herkommen und strahlen wie die Sonne selbst am Mittag?“",
+      "highlight": "Mittag",
+      "title": "Don Quijote de la Mancha",
+      "author": "Miguel de Cervantes",
+      "fallback": false
+    },
+    "el-GR": {
+      "locale": "el-GR",
+      "time": "12:00",
+      "quote": "«Πώς έξω από την πόλη;» αποκρίθηκε. «Μήπως έχετε, αφέντη μου, τα μάτια στον σβέρκο και δεν βλέπετε ότι είναι αυτές που έρχονται εδώ, λαμπερές σαν τον ίδιο τον ήλιο το μεσημέρι;»",
+      "highlight": "μεσημέρι",
+      "title": "Don Quijote de la Mancha",
+      "author": "Miguel de Cervantes",
+      "fallback": false
+    },
+    "en-GB": {
+      "locale": "en-GB",
+      "time": "12:00",
+      "quote": "At twelve o’clock the bus came, and Torvik stood at the post office to meet it. Pastor Bengtsson alighted. He was a short, stocky man, with alert black eyes and rather thick rustic lips.",
+      "highlight": "twelve o’clock",
+      "title": "The Hammer of God",
+      "author": "Bo Giertz",
+      "fallback": false
+    },
+    "en-US": {
+      "locale": "en-US",
+      "time": "12:00",
+      "quote": "At twelve o’clock the bus came, and Torvik stood at the post office to meet it. Pastor Bengtsson alighted. He was a short, stocky man, with alert black eyes and rather thick rustic lips.",
+      "highlight": "twelve o’clock",
+      "title": "The Hammer of God",
+      "author": "Bo Giertz",
+      "fallback": false
+    },
+    "eo": {
+      "locale": "eo",
+      "time": "12:00",
+      "quote": "Ili nun estis survoje reen al la urbo, kiu estis inundita de tagmeza sunlumo. La sunlumo densa estis trans la ebenaĵo, kaj la montoj apud Stjärnor malaperis en blueta griza nebulo.",
+      "highlight": "tagmeza",
+      "title": "Faith Alone: The Heart of Everything",
+      "author": "Bo Giertz",
+      "fallback": false
+    },
+    "es-ES": {
+      "locale": "es-ES",
+      "time": "12:00",
+      "quote": "Jubilee preguntó: “¿No te unirás a nosotros para almorzar, Christopher?” “Me gustaría eso, pero me temo que estaré de guardia en la cárcel cuando mediodía. Será mejor que me vaya.”",
+      "highlight": "mediodía",
+      "title": "Cloaked",
+      "author": "Rachel Kovaciny",
+      "fallback": false
+    },
+    "fr-FR": {
+      "locale": "fr-FR",
+      "time": "12:00",
+      "quote": "Toi, Willi, mon ami, dit doucement le pasteur Fritz, « toi qui es assis dans l’obscurité de minuit à midi, est-ce Jésus-Christ une corne de salut, une lumière dans tes ténèbres ? »",
+      "highlight": "midi",
+      "title": "Bright Valley of Love",
+      "author": "Edna Hong",
+      "fallback": false
+    },
+    "he-IL": {
+      "locale": "he-IL",
+      "time": "12:00",
+      "quote": "\"מה השעה?\" הוא אמר לשעון. השעון הרכין את ראשו ושב והזדקף בקפיצה. \"זה צהריים. זה צהריים, זה צהריים, זה...\" \"שתוק,\" אמר ג'ימי. השעון שמט את ראשו. הוא תוכנת להגיב לנימת דיבור נוקשה.",
+      "highlight": "צהריים",
+      "title": "Oryx and Crake",
+      "author": "Margaret Atwood",
+      "fallback": false
+    },
+    "it-IT": {
+      "locale": "it-IT",
+      "time": "12:00",
+      "quote": "Stavano tornando verso la città inondata dal sole mezzogiorno. La luce del sole era fitta sulla pianura e le montagne vicino a Stjärnor scomparivano in una foschia grigio-bluastra.",
+      "highlight": "mezzogiorno",
+      "title": "Faith Alone: The Heart of Everything",
+      "author": "Bo Giertz",
+      "fallback": false
+    },
+    "ja-JP": {
+      "locale": "ja-JP",
+      "time": "12:00",
+      "quote": "あてもなくうろついている。今のところ、素晴らしい一日だ。ビュシ通りは活気に満ち、人で溢れている。バーは軒並み開いていて、歩道には自転車が並んでいる。肉や野菜の市場はどこも大忙し。新聞紙で包まれたトラックを両腕いっぱいに抱えている。少なくとも午前中は、素晴らしいカトリックの日曜日だ。 正午、私は空腹のまま、食べ物の匂いが漂う曲がりくねった小道の合流地点に立っている。",
+      "highlight": "正午",
+      "title": "Tropic of Cancer",
+      "author": "Henry Miller",
+      "fallback": false
+    },
+    "ko-KR": {
+      "locale": "ko-KR",
+      "time": "12:00",
+      "quote": "앞으로 60cm 이상 떨어진 것도 제대로 볼 수 없는 사람이 경비원으로 고용되었다는 사실은 우리의 일이 무언가를 지키는 것이 아니라 매일 밤 출근해서 두꺼운 장부에 '오후 12시 순찰, 사건 없음' 같은 모호한 메모를 적고, 2주에 한 번씩 사무실에 가서 임금을 받고 수다스러운 엘가시에르 씨의 이야기를 듣는 것뿐이라는 것을 암시했습니다.",
+      "highlight": "오후 12시",
+      "title": "A Squatter’s Tale",
+      "author": "Ike Oguine",
+      "fallback": false
+    },
+    "pl-PL": {
+      "locale": "pl-PL",
+      "time": "12:00",
+      "quote": "Około południa wstał i zaczął pisać do niej list; nie mógł jednak znaleźć odpowiednich słów i po wielokrotnym odłożeniu pędzla postanowił w końcu wysłać jej kilka ładnych obrazków.",
+      "highlight": "południa",
+      "title": "The Tale of Genji",
+      "author": "Murasaki Shikibu",
+      "fallback": false
+    },
+    "pt-BR": {
+      "locale": "pt-BR",
+      "time": "12:00",
+      "quote": "Você, Willi, meu amigo, disse o pastor Fritz suavemente, “você que está sentado na escuridão da meia-noite meio-dia, este Jesus Cristo é um chifre de salvação, uma luz em sua escuridão?”",
+      "highlight": "meio-dia",
+      "title": "Bright Valley of Love",
+      "author": "Edna Hong",
+      "fallback": false
+    },
+    "pt-PT": {
+      "locale": "pt-PT",
+      "time": "12:00",
+      "quote": "Você, Willi, meu amigo, disse o pastor Fritz suavemente, “você que está sentado na escuridão da meia-noite meio-dia, este Jesus Cristo é um chifre de salvação, uma luz em sua escuridão?”",
+      "highlight": "meio-dia",
+      "title": "Bright Valley of Love",
+      "author": "Edna Hong",
+      "fallback": false
+    },
+    "ru-RU": {
+      "locale": "ru-RU",
+      "time": "12:00",
+      "quote": "Спешитесь и используйте свою работу ног, свои круги, свои углы и свои научные знания; ибо я намерен заставить вас увидеть звезды в полдень своим современным, невоспитанным мастерством",
+      "highlight": "полдень",
+      "title": "Don Quijote de la Mancha",
+      "author": "Miguel de Cervantes",
+      "fallback": false
+    },
+    "zh-CN": {
+      "locale": "zh-CN",
+      "time": "12:00",
+      "quote": "有人搬来一桶水来融雪做砂浆。他们听到有人说已经十二点了。 “肯定是十二点了，”舒霍夫宣布道，“太阳都升到头顶了。” “如果真是这样，”上尉反驳道，“那现在才一点，不是十二点。” “你怎么知道的？”舒霍夫惊讶地问道。“老人们都说太阳在午饭时间最高。” “也许他们那个年代是这样！”上尉厉声说道，“但从那以后，就规定太阳一点钟最高了。” “谁规定的？” “苏联政府。”",
+      "highlight": "十二点",
+      "title": "One Day in the Life of Ivan Denosovich",
+      "author": "Aleksandr Solzhenitsyn",
+      "fallback": false
+    }
+  },
+  "12:01": {
+    "ar-AE": {
+      "locale": "ar-AE",
+      "time": "12:01",
+      "quote": "كان ذلك في الثاني عشر من ديسمبر، الشهر الثاني عشر. كان عمر (أ) اثني عشر عامًا. كانت الساعة/الراديو الكهربائية بجانب سريره تشير إلى ١٢:٠١.",
+      "highlight": "١٢:٠١",
+      "title": "Boy A",
+      "author": "Jonathan Trigell",
+      "fallback": false
+    },
+    "de-DE": {
+      "locale": "de-DE",
+      "time": "12:01",
+      "quote": "„Frau Präsidentin …“ Florentyna musste schnell nachdenken, um zu verhindern, dass jemand ihre instinktive Reaktion auf diese Worte bemerkte. „Es ist eine Minute nach Mittag.“",
+      "highlight": "eine Minute nach Mittag",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "el-GR": {
+      "locale": "el-GR",
+      "time": "12:01",
+      "quote": "«Κυρία Πρόεδρε...» Η Φλορεντίνα έπρεπε να σκεφτεί γρήγορα για να μην προσέξει κανείς την ενστικτώδη αντίδρασή της στα λόγια. «Είναι ένα λεπτό μετά το μεσημέρι.»",
+      "highlight": "ένα λεπτό μετά το μεσημέρι",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "en-GB": {
+      "locale": "en-GB",
+      "time": "12:01",
+      "quote": "“Madam President …” Florentyna had to think quickly to prevent anyone noticing her instinctive response to the words. “It’s one minute past midday.”",
+      "highlight": "one minute past midday",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "en-US": {
+      "locale": "en-US",
+      "time": "12:01",
+      "quote": "“Madam President …” Florentyna had to think quickly to prevent anyone noticing her instinctive response to the words. “It’s one minute past midday.”",
+      "highlight": "one minute past midday",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "eo": {
+      "locale": "eo",
+      "time": "12:01",
+      "quote": "“Sinjorino Prezidanto…” Florentyna devis pensi rapide por malhelpi, ke iu ajn rimarku ŝian instinktan respondon al la vortoj. “Estas unu minuto post tagmezo.”",
+      "highlight": "unu minuto post tagmezo",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "es-ES": {
+      "locale": "es-ES",
+      "time": "12:01",
+      "quote": "“Señora Presidenta…” Florentina tuvo que pensar rápidamente para que nadie notara su respuesta instintiva a esas palabras. “Son un minuto después del mediodía”.",
+      "highlight": "un minuto después del mediodía",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "fr-FR": {
+      "locale": "fr-FR",
+      "time": "12:01",
+      "quote": "« Madame la Présidente… » Florentyna dut réfléchir rapidement pour éviter que quiconque ne remarque sa réaction instinctive à ces mots. « Il est midi après une minute. »",
+      "highlight": "midi après une minute",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "he-IL": {
+      "locale": "he-IL",
+      "time": "12:01",
+      "quote": "דקה אחרי שתים עשרה, פרסי קם דום, הרים באיטיות את סמל האיחוד האירופי על תורן הדגל ואמר את המילים המדויקות שנדרשו בחוק יישוב השטחים משנת 1762: \"אני תובע טריטוריה ריבונית זו בשם הוד מלכותה המלכה אליזבת השנייה, לה אני נשבע אמונים.\"",
+      "highlight": "דקה אחרי שתים עשרה",
+      "title": "The Undiplomatic Diplomat",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "it-IT": {
+      "locale": "it-IT",
+      "time": "12:01",
+      "quote": "“Signora Presidente…” Florentyna dovette pensare velocemente per evitare che qualcuno si accorgesse della sua risposta istintiva a quelle parole. “È mezzogiorno e un minuto.”",
+      "highlight": "mezzogiorno e un minuto",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "ja-JP": {
+      "locale": "ja-JP",
+      "time": "12:01",
+      "quote": "12時1分、パーシーは直立不動の姿勢を取り、ゆっくりとユニオンジャックを旗竿に掲げ、1762年の領土開拓法で定められた正確な言葉を述べた。「私はエリザベス2世女王陛下の名において、この主権領土を主張し、女王陛下に忠誠を誓います。」",
+      "highlight": "12時1分",
+      "title": "The Undiplomatic Diplomat",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "ko-KR": {
+      "locale": "ko-KR",
+      "time": "12:01",
+      "quote": "12시 1분이 되자 퍼시는 차렷 자세로 서서 천천히 영국 국기를 깃대에 올리고 1762년 영토 정착법에 요구되는 정확한 문구를 읊었다. \"나는 엘리자베스 2세 여왕 폐하의 이름으로 이 주권 영토를 주장하며, 여왕 폐하께 충성을 맹세합니다.\"",
+      "highlight": "12시 1분",
+      "title": "The Undiplomatic Diplomat",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "pl-PL": {
+      "locale": "pl-PL",
+      "time": "12:01",
+      "quote": "„Pani Prezydent…” Florentyna musiała szybko pomyśleć, żeby nikt nie zauważył jej instynktownej reakcji na te słowa. „Minuta po południu”.",
+      "highlight": "Minuta po południu",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "pt-BR": {
+      "locale": "pt-BR",
+      "time": "12:01",
+      "quote": "“Senhora Presidente…” Florentyna teve que pensar rapidamente para evitar que alguém percebesse sua resposta instintiva às palavras. “Já passa um minuto do meio-dia.”",
+      "highlight": "um minuto do meio-dia",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "pt-PT": {
+      "locale": "pt-PT",
+      "time": "12:01",
+      "quote": "“Senhora Presidente…” Florentyna teve que pensar rapidamente para evitar que alguém percebesse sua resposta instintiva às palavras. “Já passa um minuto do meio-dia.”",
+      "highlight": "um minuto do meio-dia",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "ru-RU": {
+      "locale": "ru-RU",
+      "time": "12:01",
+      "quote": "«Госпожа президент…» Флорентина должна была быстро сообразить, чтобы никто не заметил ее инстинктивной реакции на эти слова. «Сейчас одна минута после полудня».",
+      "highlight": "одна минута после полудня",
+      "title": "Shall We Tell the President?",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    },
+    "zh-CN": {
+      "locale": "zh-CN",
+      "time": "12:01",
+      "quote": "十二点零一分，珀西立正，缓缓升起英国国旗，并宣读了1762年《领土定居法案》规定的原话：“我以女王伊丽莎白二世陛下的名义宣布这片主权领土归女王所有，并向女王陛下宣誓效忠。”",
+      "highlight": "十二点零一分",
+      "title": "The Undiplomatic Diplomat",
+      "author": "Jeffrey Archer",
+      "fallback": false
+    }
+  },
+  "12:02": {
+    "ar-AE": {
+      "locale": "ar-AE",
+      "time": "12:02",
+      "quote": "في الساعة الثانية عشرة ودقيقتين، يُفتح الباب ويدخل رجلان إلى الردهة. أحدهما طويل القامة بشعر أسود مُصفف على طريقة الخمسينيات. والآخر قصير القامة ويرتدي نظارة. كلاهما يرتديان بدلات.",
+      "highlight": "الثانية عشرة ودقيقتين",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "de-DE": {
+      "locale": "de-DE",
+      "time": "12:02",
+      "quote": "Um zwei Minuten nach zwölf öffnet sich die Tür und zwei Männer kommen in die Lobby. Einer ist groß und hat schwarzes Haar, das zu einem Pompadour aus den 50er-Jahren gekämmt ist. Der andere ist klein und trägt eine Brille. Beide tragen Anzüge.",
+      "highlight": "zwei Minuten nach zwölf",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "el-GR": {
+      "locale": "el-GR",
+      "time": "12:02",
+      "quote": "Στις δώδεκα και δύο λεπτά ανοίγει η πόρτα και δύο άντρες μπαίνουν στο λόμπι. Ο ένας είναι ψηλός με μαύρα μαλλιά χτενισμένα με ένα πομπαντούρ της δεκαετίας του '50. Ο άλλος είναι κοντός και φοράει γυαλιά. Και οι δύο φορούν κοστούμια.",
+      "highlight": "δώδεκα και δύο λεπτά",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "en-GB": {
+      "locale": "en-GB",
+      "time": "12:02",
+      "quote": "At two minutes past twelve the door opens and two men come into the lobby. One is tall with black hair combed in a 50’s pompadour. The other is short and bespectacled. Both are wearing suits.",
+      "highlight": "two minutes past twelve",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "en-US": {
+      "locale": "en-US",
+      "time": "12:02",
+      "quote": "At two minutes past twelve the door opens and two men come into the lobby. One is tall with black hair combed in a 50’s pompadour. The other is short and bespectacled. Both are wearing suits.",
+      "highlight": "two minutes past twelve",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "eo": {
+      "locale": "eo",
+      "time": "12:02",
+      "quote": "Je la du minutoj post la dekdua la pordo malfermiĝas kaj du viroj eniras la vestiblon. Unu estas alta kun nigra hararo kombita en pompaduro de la 50-aj jaroj. La alia estas malalta kaj okulvitra. Ambaŭ portas vestokompletojn.",
+      "highlight": "du minutoj post la dekdua",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "es-ES": {
+      "locale": "es-ES",
+      "time": "12:02",
+      "quote": "A las doce y dos minutos se abre la puerta y entran dos hombres al vestíbulo. Uno es alto y tiene el pelo negro peinado con un copete de los años 50. El otro es bajo y con gafas. Ambos visten trajes.",
+      "highlight": "doce y dos minutos",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "fr-FR": {
+      "locale": "fr-FR",
+      "time": "12:02",
+      "quote": "À midi deux minutes la porte s’ouvre et deux hommes entrent dans le hall. L’un est grand avec des cheveux noirs coiffés en pompadour des années 50. L’autre est petit et porte des lunettes. Tous deux portent des costumes.",
+      "highlight": "midi deux minutes",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "he-IL": {
+      "locale": "he-IL",
+      "time": "12:02",
+      "quote": "שתי דקות אחרי שתים עשרה הדלת נפתחת ושני גברים נכנסים ללובי. אחד גבוה עם שיער שחור מסורק בפומפדור של שנות ה-50. השני נמוך ועם משקפיים. שניהם לובשים חליפות.",
+      "highlight": "שתי דקות אחרי שתים עשרה",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "it-IT": {
+      "locale": "it-IT",
+      "time": "12:02",
+      "quote": "Alle dodici e due minuti la porta si apre ed entrano due uomini nell’atrio. Uno è alto con i capelli neri pettinati in un pompadour anni ’50. L’altro è basso e occhialuto. Entrambi indossano abiti.",
+      "highlight": "dodici e due minuti",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "ja-JP": {
+      "locale": "ja-JP",
+      "time": "12:02",
+      "quote": "12時2分15秒を告げる鐘が鳴った。男爵の従僕が慌てて大きなゴブレットをつかみ、熱いスパイス入りのワインを注ぎながら恐怖に息を呑んだ。 「もう時間過ぎた、過ぎた」と彼は苦悶のうめき声をあげた。「きっと今頃、男爵が何度も約束してくれた真っ赤に焼けた火かき棒を食らうことになるだろう、ああ！ああ、なんてことだ！男爵の昼食を先に用意しておけばよかった！」",
+      "highlight": "12時2分",
+      "title": "Crundle Castle",
+      "author": "Lewis Carroll",
+      "fallback": false
+    },
+    "ko-KR": {
+      "locale": "ko-KR",
+      "time": "12:02",
+      "quote": "12시 2분 15초가 되었습니다. 남작의 하인은 급히 큰 잔을 집어 들고 뜨겁고 향긋한 포도주를 따르며 공포에 질려 숨을 헐떡였습니다. “시간이 지났어, 지났다고!” 그는 고통스럽게 신음하며 말했습니다. “이제 남작께서 그토록 자주 약속하셨던 새빨갛게 달궈진 부지깽이를 받게 되겠군! 아! 맙소사! 남작의 점심을 미리 준비해 두었더라면 좋았을 텐데!”",
+      "highlight": "12시 2분",
+      "title": "Crundle Castle",
+      "author": "Lewis Carroll",
+      "fallback": false
+    },
+    "pl-PL": {
+      "locale": "pl-PL",
+      "time": "12:02",
+      "quote": "Dwie po dwunastej drzwi się otwierają i do holu wchodzą dwaj mężczyźni. Jeden jest wysoki, ma czarne włosy zaczesane w pompadour w stylu lat 50. Drugi jest niski i nosi okulary. Obaj są w garniturach.",
+      "highlight": "Dwie po dwunastej",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "pt-BR": {
+      "locale": "pt-BR",
+      "time": "12:02",
+      "quote": "Dois minutos depois das doze a porta se abre e dois homens entram no saguão. Um deles é alto, com cabelo preto penteado com um topete dos anos 50. O outro é baixo e usa óculos. Ambos estão vestindo ternos.",
+      "highlight": "Dois minutos depois das doze",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "pt-PT": {
+      "locale": "pt-PT",
+      "time": "12:02",
+      "quote": "Dois minutos depois das doze a porta se abre e dois homens entram no saguão. Um deles é alto, com cabelo preto penteado com um topete dos anos 50. O outro é baixo e usa óculos. Ambos estão vestindo ternos.",
+      "highlight": "Dois minutos depois das doze",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "ru-RU": {
+      "locale": "ru-RU",
+      "time": "12:02",
+      "quote": "В две минуты первого дверь открывается, и в вестибюль входят двое мужчин. Один высокий, с черными волосами, уложенными в прическу помпадур 50-х годов. Другой невысокий, в очках. Оба в костюмах.",
+      "highlight": "две минуты первого",
+      "title": "Billy Summers",
+      "author": "Stephen King",
+      "fallback": false
+    },
+    "zh-CN": {
+      "locale": "zh-CN",
+      "time": "12:02",
+      "quote": "时间已到十二点两分十五秒。男爵的侍从匆忙抓起一个大酒杯，倒满滚烫的香料酒时，不禁倒吸一口凉气。 “过了点，过了点，”他痛苦地呻吟道，“我肯定要拿到男爵答应过我好几次的烧红的铁棍了，哦！唉！要是我之前就把男爵的午饭准备好就好了！”",
+      "highlight": "十二点两分",
+      "title": "Crundle Castle",
+      "author": "Lewis Carroll",
+      "fallback": false
+    }
+  }
+}

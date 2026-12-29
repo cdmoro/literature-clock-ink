@@ -1,0 +1,67 @@
+name: Basic image release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+
+permissions:
+  contents: write
+
+concurrency:
+  group: basic-image-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check version and existing release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '\r\n' < VERSION)"
+          VERSION_VALUE="$version" python3 -c 'import os,re,sys; sys.exit(0 if re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", os.environ["VERSION_VALUE"]) else 1)'
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Release v$version already exists; skipping."
+          else
+            if git rev-parse --verify --quiet "refs/tags/v$version" >/dev/null; then
+              echo "Tag v$version exists without a release. Choose a new version." >&2
+              exit 1
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-publish:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Generate basic packages
+        run: python3 scripts/build-release.py --out "$RUNNER_TEMP/release-assets"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_NUMBER: ${{ needs.plan.outputs.version }}
+        run: |
+          extra=()
+          if [[ "$VERSION_NUMBER" == *-* ]]; then extra+=(--prerelease); fi
+          gh release create "v$VERSION_NUMBER" "$RUNNER_TEMP"/release-assets/*.zip "$RUNNER_TEMP/release-assets/SHA256SUMS" \
+            --target "$GITHUB_SHA" --title "Literary Clock Ink v$VERSION_NUMBER" \
+            --notes "Basic image packages. Each ZIP contains one language and its manifest." "${extra[@]}"

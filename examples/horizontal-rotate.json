@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "name": "horizontal-multilingual",
+  "design": {
+    "layout": "horizontal",
+    "width": 1024,
+    "height": 758,
+    "header": {
+      "content": "time_locale",
+      "align": "center",
+      "text": ""
+    },
+    "attribution": {
+      "style": "author_title",
+      "align": "right"
+    },
+    "ink": 0.36,
+    "highlight": 0.0,
+    "max_font_size": 160,
+    "font": "serif",
+    "theme": "light",
+    "display": "mono",
+    "colors": {
+      "text": null,
+      "highlight": null,
+      "background": null
+    }
+  },
+  "languages": {
+    "mode": "rotate",
+    "locales": [
+      "es-ES",
+      "ja-JP",
+      "el-GR"
+    ]
+  },
+  "include_unsafe": false
+}

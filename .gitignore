@@ -1,0 +1,11 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+images/
+catalogue.json
+.DS_Store
+release-assets/

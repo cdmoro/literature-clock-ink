@@ -1,0 +1,37 @@
+{
+  "paperwhite-1": {
+    "name": "Kindle Paperwhite 1",
+    "width": 758,
+    "height": 1024
+  },
+  "paperwhite-2": {
+    "name": "Kindle Paperwhite 2",
+    "width": 758,
+    "height": 1024
+  },
+  "paperwhite-3": {
+    "name": "Kindle Paperwhite 3",
+    "width": 1072,
+    "height": 1448
+  },
+  "kobo-clara-bw": {
+    "name": "Kobo Clara BW",
+    "width": 1072,
+    "height": 1448
+  },
+  "kobo-clara-colour": {
+    "name": "Kobo Clara Colour",
+    "width": 1072,
+    "height": 1448
+  },
+  "kobo-libra-colour": {
+    "name": "Kobo Libra Colour",
+    "width": 1264,
+    "height": 1680
+  },
+  "waveshare-75-v2": {
+    "name": "Waveshare 7.5″ V2",
+    "width": 480,
+    "height": 800
+  }
+}

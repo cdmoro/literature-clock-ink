@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reloj literario · Proyecto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1efe9;color:#24231f;font:15px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(270px,360px) 1fr;gap:40px}h1{font:32px Georgia,serif;margin:0 0 8px}p{line-height:1.5;color:#57554d}label{display:block;margin:8px 0}select,input:not([type=checkbox]){padding:8px;border:1px solid #aaa;background:white;border-radius:5px;width:100%;font:inherit}fieldset{border:1px solid #c5c2b9;border-radius:8px;margin:16px 0;padding:12px}button{padding:8px 12px;border:1px solid #aaa;background:white;border-radius:5px;cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.languages{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:13px}.device{background:#30302e;border:3px solid #1c1c1b;border-radius:22px;padding:18px 18px 28px;max-width:720px;margin:auto;box-shadow:0 12px 30px #0002}.device img{display:block;width:100%;background:white;object-fit:contain}.status{text-align:center;font-size:14px;color:#57554d}.actions{display:flex;gap:8px;flex-wrap:wrap}[hidden]{display:none!important}@media(max-width:720px){main{grid-template-columns:1fr;padding:16px;gap:18px}}
+</style>
+<main><section><h1>Reloj literario</h1><p>Configuración del proyecto y vista previa.</p>
+<fieldset><legend>Diseño</legend>
+<label>Orientación<select id="layout"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label>
+<div class="row"><label>Ancho (px)<input id="width" type="number" min="200" max="4096"></label><label>Alto (px)<input id="height" type="number" min="200" max="4096"></label></div>
+<div class="row"><label>Fuente<select id="font"><option value="serif">Serif</option><option value="sans">Sans</option><option value="monospace">Monospace</option></select></label><label>Tema<select id="theme"><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+<label>Pantalla de destino<select id="display"><option value="mono">Monocromática</option><option value="color">Color</option></select></label>
+<label><input id="customColors" type="checkbox"> Usar colores personalizados</label>
+<div id="palette" hidden><label>Texto <input id="textColor" type="color" value="#17365d"></label><label>Hora resaltada <input id="highlightColor" type="color" value="#c03d21"></label><label>Fondo <input id="backgroundColor" type="color" value="#f7e8c5"></label></div>
+<label>Cabecera<select id="header"><option value="time">Hora</option><option value="none">Sin cabecera</option><option value="language">Nombre del idioma</option><option value="locale">Código del idioma</option><option value="time_language">Hora e idioma</option><option value="time_locale">Hora y código</option><option value="text">Texto libre</option></select></label>
+<label id="textLabel">Texto<input id="headerText" maxlength="120"></label>
+<label>Posición de cabecera<select id="headerAlign"></select></label>
+<label>Atribución<select id="credit"><option value="author_title">Autor y libro</option><option value="title_author">Libro y autor</option><option value="inline">Una línea</option><option value="none">Sin atribución</option></select></label>
+<label>Alineación de atribución<select id="creditAlign"></select></label>
+</fieldset>
+<fieldset><legend>Idiomas</legend><label>Modo<select id="mode"><option value="single">Uno fijo</option><option value="rotate">Rotación por minuto</option></select></label>
+<label id="fixed">Idioma<select id="locale"></select></label>
+<div id="rotation" hidden><div class="actions"><button id="all">Todos</button><button id="none">Ninguno</button></div><div class="languages" id="list"></div></div>
+<label><input id="unsafe" type="checkbox"> Incluir citas marcadas como no aptas</label></fieldset>
+<fieldset><legend>Hora de prueba</legend><label><input id="live" type="checkbox" checked> Hora actual</label><input type="time" id="time" value="12:00" disabled></fieldset>
+<div class="actions"><button id="download">Descargar configuración</button><button id="reset">Restaurar</button></div>
+<p id="message" role="status"></p></section>
+<section><div class="device"><img id="frame" alt="Vista previa del reloj"></div><p class="status" id="status"></p></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const names=new Intl.DisplayNames(['es'],{type:'language'});
+let initial, locales=[], last='', serial=0, timer;
+const name=l=>names.of(l.split('-')[0])+' · '+l;
+for(const id of ['headerAlign','creditAlign']) for(const [v,t] of [['left','Izquierda'],['center','Centro'],['right','Derecha']]){
+ const o=document.createElement('option');o.value=v;o.textContent=t;$(id).append(o);
+}
+function populate(p){
+ const d=p.design;
+ for(const [id,v] of Object.entries({layout:d.layout,width:d.width,height:d.height,font:d.font,theme:d.theme,display:d.display,header:d.header.content,headerText:d.header.text,headerAlign:d.header.align,credit:d.attribution.style,creditAlign:d.attribution.align,mode:p.languages.mode,locale:p.languages.locales[0]})) $(id).value=v;
+ $('unsafe').checked=p.include_unsafe;
+ $('customColors').checked=Object.values(d.colors).some(Boolean);
+ for(const [key,id] of Object.entries({text:'textColor',highlight:'highlightColor',background:'backgroundColor'})) if(d.colors[key]) $(id).value=d.colors[key];
+ document.querySelectorAll('#list input').forEach(c=>c.checked=p.languages.locales.includes(c.value));
+ last='';update();
+}
+function settings(){
+ const base=structuredClone(initial), mode=$('mode').value;
+ const selected=[...document.querySelectorAll('#list input:checked')].map(c=>c.value);
+ $('palette').hidden=!$('customColors').checked;
+ const colors=$('customColors').checked?{text:$('textColor').value,highlight:$('highlightColor').value,background:$('backgroundColor').value}:{text:null,highlight:null,background:null};
+ base.design={...base.design,colors,display:$('display').value,font:$('font').value,theme:$('theme').value,layout:$('layout').value,width:Number($('width').value),height:Number($('height').value),
+ header:{content:$('header').value,align:$('headerAlign').value,text:$('headerText').value},
+ attribution:{style:$('credit').value,align:$('creditAlign').value}};
+ base.languages={mode,locales:mode==='single'?[$('locale').value]:selected};
+ base.include_unsafe=$('unsafe').checked;
+ return base;
+}
+function update(){
+ if(!initial)return;
+ const p=settings(),d=p.design,rot=p.languages.mode==='rotate';
+ $('fixed').hidden=rot;$('rotation').hidden=!rot;$('textLabel').hidden=d.header.content!=='text';
+ $('headerAlign').disabled=d.header.content==='none';$('creditAlign').disabled=d.attribution.style==='none';
+ $('time').disabled=$('live').checked;
+ const now=new Date(),t=$('live').checked?String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'):$('time').value;
+ const valid=d.width>=200&&d.width<=4096&&d.height>=200&&d.height<=4096&&(d.layout==='vertical'?d.width<d.height:d.width>d.height)&&p.languages.locales.length&&t;
+ $('download').disabled=!valid;
+ if(!valid){$('message').textContent='Revisá las dimensiones y seleccioná al menos un idioma.';return}
+ $('message').textContent='';
+ const n=Number(t.slice(0,2))*60+Number(t.slice(3)),ls=p.languages.locales,loc=ls[n%ls.length];
+ const key=JSON.stringify([p,loc,t]);if(key===last)return;last=key;
+ const request=++serial,img=new Image();
+ img.onload=()=>{if(request===serial){$('frame').src=img.src;$('frame').style.aspectRatio=d.width+'/'+d.height;$('status').textContent=t+' · '+name(loc)}};
+ img.onerror=()=>{if(request===serial){last='';$('message').textContent='No se pudo generar la imagen.'}};
+ $('status').textContent='Generando vista previa…';
+ img.src='/frame?'+new URLSearchParams({locale:loc,time:t,project:JSON.stringify(p)});
+}
+fetch('/config').then(r=>r.json()).then(data=>{
+ initial=data.project;locales=data.locales;
+ // Preserve the configured rotation order.
+ const order=[...initial.languages.locales,...locales.filter(l=>!initial.languages.locales.includes(l))];
+ for(const l of order){
+  const o=document.createElement('option');o.value=l;o.textContent=name(l);$('locale').append(o);
+  const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=l;label.append(c,' '+name(l));$('list').append(label);
+ }
+ populate(initial);
+}).catch(()=>{$('message').textContent='No se pudo cargar la configuración.'});
+document.addEventListener('change',e=>{
+ if(e.target.id==='layout'){
+  const vertical=$('layout').value==='vertical';$('width').value=vertical?758:1024;$('height').value=vertical?1024:758;
+ }
+ clearTimeout(timer);timer=setTimeout(update,150);
+});
+$('all').onclick=()=>{document.querySelectorAll('#list input').forEach(c=>c.checked=true);update()};
+$('none').onclick=()=>{document.querySelectorAll('#list input').forEach(c=>c.checked=false);update()};
+$('reset').onclick=()=>populate(initial);
+$('download').onclick=()=>{
+ const blob=new Blob([JSON.stringify(settings(),null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+setInterval(update,1000);
+</script></html>
