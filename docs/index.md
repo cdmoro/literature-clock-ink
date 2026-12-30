@@ -2,20 +2,31 @@
 layout: home
 hero:
   name: Literature Clock Ink
-  text: La hora entre páginas
-  tagline: Generá relojes literarios para Kindle y pantallas e-ink con idiomas y diseños a elección.
+  tagline: "Mostrá la hora con citas literarias en tu lector electrónico."
+  image:
+    src: /home/es-ES.png
+    alt: "Relojes literarios para lectores electrónicos"
   actions:
     - theme: brand
-      text: "Diseñar reloj"
-      link: /design-your-clock
-    - theme: alt
-      text: Primeros pasos
+      text: "Empezar"
       link: /guide/start
+    - theme: alt
+      text: GitHub
+      link: https://github.com/cdmoro/literature-clock-ink
 features:
-  - title: Diseño configurable
-    details: Orientación, tipografía, cabecera, atribución y tema.
-  - title: Idiomas a elección
-    details: Generá un solo idioma o una colección para rotar cada minuto.
-  - title: Archivos locales
-    details: PNG en escala de grises y catálogos JSON para otros controladores.
+  - icon: "🎨"
+    title: "Diseño configurable"
+    details: "Orientación, tipografía, cabecera, atribución y tema."
+    link: /design-your-clock
+    linkText: "Diseñar reloj"
+  - icon: "🌐"
+    title: "Idiomas a elección"
+    details: "Generá un solo idioma o una colección para rotar cada minuto."
+    link: /guide/generate
+    linkText: "Generar imágenes"
+  - icon: "📁"
+    title: "Archivos locales"
+    details: "PNG en escala de grises y catálogos JSON para otros controladores."
+    link: /guide/releases
+    linkText: "Descargar imágenes"
 ---

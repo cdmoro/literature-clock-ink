@@ -2,78 +2,54 @@
 
 ## قبل البدء
 
-تحتاج إلى Kindle مثبت عليه KOReader ويعمل، وكابل USB للبيانات وحاسوب مع المشروع. اشحن الجهاز واحفظ نسخة من ملفاتك.
+تحتاج إلى Kindle يعمل عليه KOReader وكابل USB للبيانات وحاسوب. اشحن Kindle وانسخ ملفاتك احتياطيًا.
 
-## الخطوة 1 · اختر الصور
+## الخطوة 1 · الحصول على الصور
 
-[البدء](/ar-AE/guide/start)
+اختر تصميم الساعة لإنشاء مجموعتك أو تنزيل الصور لاستخدام حزمة أساسية. عندما يتوفر مجلدا LiteratureClock وliteratureclock.koplugin، انتقل إلى الخطوة 2.
 
-جهّز Python والاعتماديات باتباع الخطوات الأولى. اختر ملف طرازك. لـ Paperwhite 2 أو 3 استبدل paperwhite-1 بـ paperwhite-2 أو paperwhite-3. ينشئ التوليد الكامل 1440 صورة لكل لغة. تحقق من المساحة الحرة.
+- [تصميم الساعة](/ar-AE/design-your-clock)
+- [تنزيل الصور](/ar-AE/guide/releases)
 
-دقات شائعة
-
-- Kindle Paperwhite 1 / 2 · 758 × 1024
-- Kindle Paperwhite 3 · 1072 × 1448
-
-[تصميم الساعة](/ar-AE/design-your-clock)
-
-```sh
-python3 clock.py --device paperwhite-1 sample --out kindle-preview --locales ar-AE
-```
-
-[معاينة بايثون](/ar-AE/guide/preview)
-
-```sh
-python3 clock.py --device paperwhite-1 generate --locales ar-AE --out LiteraryClock
-```
+::: info
+إذا كانت الإضافة محدثة بالفعل فلا تنسخها مجددًا إلا عند تحديثها. لتثبيت ساعة أو تغييرها، انسخ صورها وإعداداتها.
+:::
 
 ## الخطوة 2 · انسخ إلى Kindle
 
-صل Kindle عبر USB وافتح وحدة التخزين.
-
-انسخ LiteraryClock إلى جذر Kindle. يجب أن يكون الملف في /mnt/us/LiteraryClock/player.conf.
+صِل Kindle عبر USB. افتح مجلد ZIP بعد فك الضغط أو مجلد ناتج التوليد. ستجد المجلدين المطلوب نسخهما هناك.
 
 ```text
-images/LiteraryClock/
-  instructions.txt
-  LiteraryClock/
+…/
+  LiteratureClock/
     play.sh
     player.conf
     manifest.json
     ar-AE/
       0000.png
       ...
-  literaryclock.koplugin/
+  literatureclock.koplugin/
     main.lua
     _meta.lua
 ```
 
-## التحكم باللمس عبر KOReader
-
-انسخ literaryclock.koplugin مباشرة إلى مجلد plugins في KOReader. أخرج Kindle وأعد تشغيل KOReader. اختر Literature Clock من القائمة. المس الشاشة للإيقاف المؤقت أو الاستئناف أو الخروج. يستطيع KUAL فتح KOReader.
-
-<figure>
-  <img src="/kindle/koreader-clock-menu.png" alt="قائمة KOReader بالاسم السابق." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>قائمة KOReader بالاسم السابق.</figcaption>
-</figure>
-
 ```text
-/mnt/us/LiteraryClock/player.conf
-/mnt/us/koreader/plugins/literaryclock.koplugin/main.lua
+LiteratureClock/ → /mnt/us/LiteratureClock/
 ```
 
-## الاستخدام اليومي
+انسخ literatureclock.koplugin إلى koreader/plugins/ على Kindle.
 
-افتح Literature Clock من قائمة KOReader. يختار الملحق الصورة حسب ساعة Kindle ويحدثها كل دقيقة أثناء النشاط. المس الشاشة للإيقاف المؤقت أو الاستئناف أو الخروج. لا يلزم اتصال الحاسوب. قد يوقف السكون التحديثات. تحقق من تغير الدقيقة.
+```text
+literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
+```
 
-<figure>
-  <img src="/kindle/paperwhite-1.jpg" alt="جهاز Kindle Paperwhite 1 يعرض Literature Clock." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>جهاز Kindle Paperwhite 1 يعرض Literature Clock.</figcaption>
-</figure>
+## الخطوة 3 · فتح KOReader
 
-## إبقاء Kindle مستيقظًا
+أخرج Kindle من الحاسوب بأمان. افتح KOReader من الشاشة الرئيسية لـ Kindle. إذا كنت تستخدم KUAL فاختر KOReader منه. إذا كان مفتوحًا أثناء النسخ فأغلقه وافتحه مجددًا لاكتشاف الملحق.
 
-في KOReader افتح الأدوات (🔧) → المزيد من الأدوات → Keep alive. المس Stay alive ليبقى Kindle مستيقظًا بعد إغلاق الرسالة. ثم افتح Literature Clock. لاستعادة السكون العادي افتح Keep alive واختر Close. يستهلك ذلك بطارية أكثر. إذا انتهى KOReader فجأة، افتح Keep alive واضغط Close. تحقق من تقدم الوقت دون لمس الشاشة.
+## الخطوة 4 · إبقاء Kindle مستيقظًا
+
+في KOReader افتح الأدوات (🔧) → المزيد من الأدوات → Keep alive. المس Stay alive ليبقى Kindle مستيقظًا بعد إغلاق الرسالة. لاستعادة السكون العادي افتح Keep alive واختر Close. يستهلك ذلك بطارية أكثر. إذا انتهى KOReader فجأة، افتح Keep alive واضغط Close. تحقق من تقدم الوقت دون لمس الشاشة.
 
 <figure>
   <img src="/kindle/koreader-more-tools.png" alt="افتح More tools في تبويب الأدوات." width="420" loading="lazy" style="max-width: 100%; height: auto;">
@@ -85,16 +61,27 @@ images/LiteraryClock/
   <figcaption>Keep alive مفعّل في قائمة الأدوات.</figcaption>
 </figure>
 
-## تخصيص اللغات
+## الخطوة 5 · فتح Literature Clock
 
-أنشئ مجموعة أخرى باستخدام rotate لتبديل اللغات. احتفظ باسم LiteraryClock على Kindle.
+في قائمة KOReader المس Literature Clock. تعرض الساعة الصورة الموافقة لوقت Kindle الحالي. المس الشاشة للإيقاف المؤقت أو الاستئناف أو الخروج.
 
-```sh
-python3 clock.py --device paperwhite-1 generate --locales en-US ja-JP --mode rotate --out LiteraryClock-multi
-```
+<figure>
+  <img src="/kindle/koreader-clock-menu.png" alt="قائمة KOReader بالاسم السابق." width="420" loading="lazy" style="max-width: 100%; height: auto;">
+  <figcaption>قائمة KOReader بالاسم السابق.</figcaption>
+</figure>
 
-## التحقق وحل المشكلات
+<figure>
+  <img src="/kindle/paperwhite-1.jpg" alt="جهاز Kindle Paperwhite 1 يعرض Literature Clock." width="420" loading="lazy" style="max-width: 100%; height: auto;">
+  <figcaption>جهاز Kindle Paperwhite 1 يعرض Literature Clock.</figcaption>
+</figure>
 
-تحقق من LiteraryClock/player.conf والصور في جذر Kindle والملحق في plugins الخاصة بـ KOReader. أعد تشغيل KOReader. إذا كان الوقت خاطئًا فتحقق من وقت الجهاز في إعدادات Kindle. إذا تجمدت الصورة فتحقق من السكون.
+تم. تعمل الساعة دون اتصال بالحاسوب. انتظر بضع دقائق وتحقق من تقدم الوقت.
+
+<details>
+<summary>التحقق وحل المشكلات</summary>
+
+تحقق من LiteratureClock/player.conf والصور في جذر Kindle والملحق في plugins الخاصة بـ KOReader. أعد تشغيل KOReader. إذا كان الوقت خاطئًا فتحقق من وقت الجهاز في إعدادات Kindle. إذا تجمدت الصورة فتحقق من السكون.
+
+</details>
 
 [الدليل المرجعي · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)

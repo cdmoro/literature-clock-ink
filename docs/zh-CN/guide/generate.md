@@ -1,0 +1,29 @@
+# 生成图片
+
+## 使用基础设计生成
+
+要使用默认设计生成图片，请在项目文件夹中运行此命令。它会在 images/ 中为指定语言每分钟生成一张图片。
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales zh-CN
+```
+
+## 可选 · 自定义设计
+
+[设计时钟](/zh-CN/design-your-clock)
+
+在展示页选择设计并复制命令。每种语言每分钟生成一张图像。
+
+<a id="python-preview"></a>
+
+## Python 预览
+
+Python 预览使用电脑上安装的字体显示 PNG。生成整个合集前请先检查。
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C

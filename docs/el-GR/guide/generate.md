@@ -1,0 +1,29 @@
+# Δημιουργία εικόνων
+
+## Δημιουργία με το βασικό σχέδιο
+
+Για εικόνες με το προεπιλεγμένο σχέδιο, εκτελέστε αυτή την εντολή στον φάκελο του έργου. Δημιουργεί μία εικόνα ανά λεπτό για τη γλώσσα στο images/.
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales el-GR
+```
+
+## Προαιρετικά · Προσαρμογή σχεδίου
+
+[Σχεδίαση ρολογιού](/el-GR/design-your-clock)
+
+Επιλέξτε σχέδιο στο showcase και αντιγράψτε την εντολή. Δημιουργείται εικόνα ανά λεπτό και γλώσσα.
+
+<a id="python-preview"></a>
+
+## Προεπισκόπηση Python
+
+Η προεπισκόπηση Python δείχνει το PNG με τις γραμματοσειρές του υπολογιστή σας. Ελέγξτε το πριν δημιουργήσετε όλη τη συλλογή.
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C

@@ -1,0 +1,19 @@
+{
+  "es-ES": ["Generación local", "Instalación"],
+  "en-US": ["Local generation", "Installation"],
+  "en-GB": ["Local generation", "Installation"],
+  "de-DE": ["Lokale Erzeugung", "Installation"],
+  "fr-FR": ["Génération locale", "Installation"],
+  "it-IT": ["Generazione locale", "Installazione"],
+  "pt-BR": ["Geração local", "Instalação"],
+  "pt-PT": ["Geração local", "Instalação"],
+  "pl-PL": ["Generowanie lokalne", "Instalacja"],
+  "ru-RU": ["Локальная генерация", "Установка"],
+  "ar-AE": ["التوليد المحلي", "التثبيت"],
+  "he-IL": ["יצירה מקומית", "התקנה"],
+  "ja-JP": ["ローカル生成", "インストール"],
+  "ko-KR": ["로컬 생성", "설치"],
+  "zh-CN": ["本地生成", "安装"],
+  "el-GR": ["Τοπική δημιουργία", "Εγκατάσταση"],
+  "eo": ["Loka generado", "Instalado"]
+}

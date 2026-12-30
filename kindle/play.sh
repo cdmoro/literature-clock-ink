@@ -30,7 +30,24 @@ show_minute() {
         index=0
     fi
     shift "$index"
-    image="$root/$1/$stamp.png"
+    locale=$1
+    count=1
+    if [ -r "$root/$locale/counts.txt" ]; then
+        line=$((hour * 60 + minute + 1))
+        count=$(sed -n "${line}p" "$root/$locale/counts.txt")
+        count=${count:-1}
+    fi
+    day=$(date +%j)
+    day=${day#0}; day=${day#0}; day=${day:-1}
+    year=$(date +%Y)
+    variant=$(awk -v y="$year" -v d="$day" -v h="$hour" -v m="$minute" -v n="$count" 'BEGIN {
+        s = ((y * 366 + d) * 1440 + h * 60 + m) % 2147483647
+        s = (s * 48271) % 2147483647
+        s = (s * 48271) % 2147483647
+        printf "%d", s % n + 1
+    }')
+    suffix="-$variant"
+    image="$root/$locale/$stamp$suffix.png"
     if [ ! -r "$image" ]; then
         echo "Image unavailable: $image" >&2
         return 1

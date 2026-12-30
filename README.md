@@ -1,10 +1,22 @@
 # Literature Clock Ink
 
-Generador de relojes literarios para pantallas e-ink. Incluye un generador PNG para macOS, catálogos JSON y una web VitePress en 17 idiomas.
+Generador de relojes literarios para lectores electrónicos. Incluye un generador PNG en Python, catálogos JSON y una web VitePress.
 
 ## Empezar
 
-El generador requiere macOS, Python 3.9 o posterior y las herramientas de línea de comandos de Xcode. Usa las fuentes disponibles en macOS.
+El generador requiere Python 3.9 o posterior y las dependencias de `requirements.txt`. Funciona con las fuentes instaladas en el equipo. Está preparado para Windows, macOS y Linux.
+
+En Windows, desde PowerShell
+
+```powershell
+python -m venv .venv
+./.venv/Scripts/Activate.ps1
+python -m pip install -r requirements.txt
+python clock.py validate
+python clock.py sample
+```
+
+En macOS o Linux
 
 ```sh
 python3 -m venv .venv
@@ -26,28 +38,30 @@ Para generar una colección rotativa con otro diseño
 python3 clock.py --layout horizontal --font sans --theme dark --header time_locale generate --locales es-ES ja-JP el-GR --mode rotate
 ```
 
-Las imágenes se guardan en `images/<nombre>-<orientación>-<tema>-<fuente>-<idiomas>-<huella>/<idioma>/HHMM.png`. Por ejemplo, `images/literary-clock-vertical-light-serif-es-ES-<huella>/`. La huella permite reanudar la misma configuración. Los colores personalizados se identifican con `custom` y las selecciones de más de tres idiomas con `multi-N`. `--out mi-reloj` y `--out images/mi-reloj` apuntan a `images/mi-reloj`. La carpeta de salida debe permanecer dentro de `images/`. Las muestras de `sample` se guardan por defecto en `images/samples`. Cada idioma ocupa 1.440 archivos. El manifiesto describe la selección y el diseño. Se puede reanudar la generación y usar `--overwrite` para regenerar archivos existentes del mismo diseño.
+Las imágenes se guardan en `images/<nombre>-<orientación>-<tema>-<fuente>-<idiomas>-<huella>/<idioma>/HHMM-1.png`. Por ejemplo, `images/literary-clock-vertical-light-serif-es-ES-<huella>/`. La huella permite reanudar la misma configuración. Los colores personalizados se identifican con `custom` y las selecciones de más de tres idiomas con `multi-N`. `--out mi-reloj` apunta a `images/mi-reloj` automáticamente. La carpeta de salida debe permanecer dentro de `images/`. Si se indica `--out images`, el generador avisa y usa una subcarpeta predeterminada. Las muestras de `sample` se guardan por defecto en `images/samples`. Se genera una imagen por cita disponible y una imagen de error para cada minuto sin citas. Las variantes se llaman `HHMM-1.png`, `HHMM-2.png`, etc. Cada idioma incluye un `counts.txt` con la cantidad de variantes por minuto. KOReader elige una variante de forma seudoaleatoria según la fecha y el minuto, y la mantiene durante todo ese minuto. El manifiesto describe la selección y el diseño. Se puede reanudar la generación y usar `--overwrite` para regenerar archivos existentes del mismo diseño.
 
 ## Dispositivos y dimensiones
 
-Listá los perfiles de pantalla con `python3 clock.py devices`. El diseñador permite elegir un Kindle, Kobo, un panel Waveshare o un tamaño personalizado.
+Listá los perfiles de pantalla con `python3 clock.py devices`. El diseñador permite elegir un Kindle, Kobo, PocketBook, un panel Waveshare o un tamaño personalizado.
 
 ```sh
 python3 clock.py --device kobo-clara-bw --layout horizontal generate --locales es-ES
 python3 clock.py --layout vertical --width 800 --height 1200 generate --locales es-ES
 ```
 
-Los perfiles definen las dimensiones de las imágenes. El reproductor incluido es para Kindle y requiere pruebas en el dispositivo. Para Kobo y paneles independientes se necesita un método de visualización compatible con su sistema.
+Los perfiles definen las dimensiones de las imágenes. El complemento actual usa rutas de Kindle y requiere pruebas en el dispositivo. Para Kobo, PocketBook y paneles independientes se necesita un método de visualización compatible con su sistema.
 
-Referencias de dimensiones: [Paperwhite 1](https://kindle.s3.amazonaws.com/Kindle_Paperwhite_Users_Guide_enUS.pdf), [Paperwhite 2 y 3](https://blog.the-ebook-reader.com/2015/07/04/kindle-paperwhite-3-review-video/), [Kobo](https://www.kobo.com/blog/kobos-spring-2024-update-on-new-features-and-fixes), [Waveshare 7.5 V2](https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual).
+Referencias de dimensiones: [Paperwhite 1](https://kindle.s3.amazonaws.com/Kindle_Paperwhite_Users_Guide_enUS.pdf), [Paperwhite 2 y 3](https://blog.the-ebook-reader.com/2015/07/04/kindle-paperwhite-3-review-video/), [Kobo](https://www.kobo.com/blog/kobos-spring-2024-update-on-new-features-and-fixes), [PocketBook Era](https://d.otto.de/files/53a14dc6-8327-5b02-8501-7c75ad35e94f.pdf), [PocketBook InkPad 4](https://pocketbook.ch/en-ch/catalog/e-readers/inkpad-4-ch), [Waveshare 7.5 V2](https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual).
 
-## Usar el reloj en un Kindle
+## Usar el reloj con KOReader
 
-Cada generación contiene dos carpetas independientes. Copiá `LiteraryClock` a la raíz del Kindle y `literaryclock.koplugin` a la carpeta `plugins` de KOReader. Consultá la [guía para Kindle](docs/guide/kindle.md).
+[KOReader](https://koreader.rocks/) está disponible para Kindle, Kobo y PocketBook. Consultá la [guía para e-readers](docs/guide/ereader.md) para ver los perfiles y el alcance actual del complemento.
+
+Cada generación contiene dos carpetas independientes. Copiá `LiteratureClock` a la raíz del Kindle y `literatureclock.koplugin` a la carpeta `plugins` de KOReader. Consultá la [guía para Kindle](docs/guide/kindle.md).
 
 La guía explica cómo abrir Literature Clock desde el menú de KOReader. Al tocar la pantalla podés pausar, reanudar o salir. El complemento requiere validación en un Kindle físico.
 
-Como alternativa, desde una terminal disponible en el dispositivo, dentro de `LiteraryClock`, `sh play.sh --once` muestra la imagen del minuto actual y `sh play.sh` mantiene el reloj actualizado. Detenelo con Ctrl+C.
+Como alternativa, desde una terminal disponible en el dispositivo, dentro de `LiteratureClock`, `sh play.sh --once` muestra la imagen del minuto actual y `sh play.sh` mantiene el reloj actualizado. Detenelo con Ctrl+C.
 
 El reproductor usa `eips`. La prueba en un Paperwhite físico sigue pendiente. La suspensión o la interfaz pueden interrumpir la pantalla. No se configura el inicio automático.
 
@@ -92,7 +106,7 @@ La vista local permite editar la configuración y descargar el JSON resultante. 
 
 ## Estado de dispositivos
 
-El proyecto genera recursos y un manifiesto para Kindle e incluye un complemento experimental para KOReader. Su funcionamiento en un Kindle físico y los controladores de pantallas e-ink independientes quedan pendientes de pruebas en hardware.
+El proyecto genera recursos y un manifiesto para Kindle e incluye un complemento experimental para KOReader. El funcionamiento en un Kindle físico queda pendiente de pruebas en hardware.
 
 ## Desarrollo
 
@@ -112,14 +126,15 @@ El showcase permite elegir colores de texto, resaltado y fondo, y comparar la vi
 python3 clock.py --display color --text-color '#17365d' --highlight-color '#c03d21' --background-color '#f7e8c5' generate --locales es-ES
 ```
 
-`VERSION` controla la publicación de paquetes básicos. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes está en `releases/basic.json`. Cada idioma se entrega en un ZIP independiente junto con `SHA256SUMS`.
+`VERSION` controla la publicación. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes básicos está en `releases/basic.json`. Cada idioma se entrega en un ZIP que incluye el plugin. También se publica `literatureclock-koplugin-v<VERSION>.zip` por separado para imágenes generadas con otras herramientas. `SHA256SUMS` incluye todos los ZIP.
 
 ```sh
 python3 scripts/build-release.py --dry-run
 python3 scripts/build-release.py --out release-assets
+python3 scripts/build-release.py --plugin-only --out plugin-assets
 ```
 
-El workflow usa un ejecutor macOS porque el renderizador depende de AppKit. No usa artefactos temporales de Actions para almacenar los ZIP. Consultá las guías de releases en la web para límites y costos. No se ha ejecutado una publicación remota.
+El workflow genera los paquetes en Ubuntu e instala fuentes para la renderización. No usa artefactos temporales de Actions para almacenar los ZIP. Consultá las guías de releases en la web para límites y costos. No se ha ejecutado una publicación remota.
 
 ## Vista previa de Python
 
@@ -127,6 +142,15 @@ El workflow usa un ejecutor macOS porque el renderizador depende de AppKit. No u
 python3 clock.py preview
 ```
 
-Abre un servidor local en http://127.0.0.1:8765. Renderiza el PNG real con Swift y las fuentes de macOS bajo demanda. Sirve para comprobar la tipografía, el ajuste y los colores antes de generar la colección. La web VitePress ofrece una maqueta interactiva y comandos copiables.
+Abre un servidor local en http://127.0.0.1:8765. Renderiza el PNG con Pillow y las fuentes instaladas en el equipo. Sirve para comprobar la tipografía, el ajuste y los colores antes de generar la colección. La web VitePress ofrece una maqueta interactiva y comandos copiables.
 
 La documentación está disponible en los idiomas del reloj. Las guías se generan desde `docs/.vitepress/i18n.json` mediante `python3 scripts/update-doc-locales.py`. Las guías principales en español e inglés se mantienen por separado.
+
+
+## Tipografía, fondos y bordes de la vista previa
+
+En `python3 clock.py preview` podés elegir las fuentes provistas, agregar una familia de Google Fonts por nombre o cargar un archivo TTF u OTF. La lista y la última selección se guardan en el almacenamiento local del navegador. Los archivos cargados y las fuentes descargadas se conservan en `.cache/design-assets` del proyecto. Conservá esa carpeta si querés reutilizar una fuente local o una foto con la configuración descargada.
+
+Google Fonts requiere conexión para la primera descarga. La vista previa comprueba los caracteres de las citas y atribuciones de cada idioma seleccionado. Si falta alguno, la página y el script de generación muestran una advertencia. Se conserva la fuente elegida y podés generar las imágenes igualmente. La presencia de caracteres es una comprobación de cobertura y no garantiza por sí sola la calidad de la composición tipográfica.
+
+Los fondos disponibles son liso, papel, líneas, puntos, botánico, olas y paisaje. Papel usa una textura continua de grano y fibras suaves que se repite sin bordes visibles. Las ilustraciones y los bordes ornamentales se comparten entre VitePress y el renderizador. También podés cargar una foto PNG, JPEG o WebP de hasta 10 MB y 25 megapíxeles. El renderizador atenúa la textura o foto para conservar la legibilidad. Los bordes disponibles son fino, doble fino, ornamental y art déco. Estas opciones se guardan en la configuración JSON del proyecto.

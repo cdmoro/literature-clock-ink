@@ -1,0 +1,19 @@
+{
+  "es-ES": ["Empezar", "Preparar el entorno", "Generar imágenes", "Elegí cómo empezar", "Después de preparar el entorno, elegí el diseño y generá las imágenes.", "Abrí Terminal en la carpeta del proyecto, donde está clock.py."],
+  "en-US": ["Get started", "Set up the environment", "Generate images", "Choose how to start", "Once the environment is ready, choose a design and generate the images.", "Open a terminal in the project folder, where clock.py is located."],
+  "en-GB": ["Get started", "Set up the environment", "Generate images", "Choose how to start", "Once the environment is ready, choose a design and generate the images.", "Open a terminal in the project folder, where clock.py is located."],
+  "de-DE": ["Loslegen", "Umgebung einrichten", "Bilder erzeugen", "Wähle deinen Einstieg", "Wähle nach der Einrichtung ein Design und erzeuge die Bilder.", "Öffne ein Terminal im Projektordner mit clock.py."],
+  "fr-FR": ["Commencer", "Préparer l’environnement", "Générer les images", "Choisissez comment commencer", "Une fois l’environnement prêt, choisissez un design et générez les images.", "Ouvrez un terminal dans le dossier du projet contenant clock.py."],
+  "it-IT": ["Inizia", "Preparare l’ambiente", "Generare immagini", "Scegli come iniziare", "Dopo la preparazione scegli un design e genera le immagini.", "Apri un terminale nella cartella del progetto con clock.py."],
+  "pt-BR": ["Começar", "Preparar o ambiente", "Gerar imagens", "Escolha como começar", "Após preparar o ambiente, escolha o design e gere as imagens.", "Abra um terminal na pasta do projeto que contém clock.py."],
+  "pt-PT": ["Começar", "Preparar o ambiente", "Gerar imagens", "Escolha como começar", "Depois de preparar o ambiente, escolha o design e gere as imagens.", "Abra um terminal na pasta do projeto que contém clock.py."],
+  "pl-PL": ["Zacznij", "Przygotuj środowisko", "Generuj obrazy", "Wybierz sposób rozpoczęcia", "Po przygotowaniu środowiska wybierz wygląd i wygeneruj obrazy.", "Otwórz terminal w folderze projektu z plikiem clock.py."],
+  "ru-RU": ["Начать", "Подготовить среду", "Создать изображения", "Выберите способ начала", "После подготовки среды выберите дизайн и создайте изображения.", "Откройте терминал в папке проекта с clock.py."],
+  "ar-AE": ["ابدأ", "إعداد البيئة", "توليد الصور", "اختر طريقة البدء", "بعد إعداد البيئة، اختر التصميم وولّد الصور.", "افتح الطرفية في مجلد المشروع الذي يحتوي على clock.py."],
+  "he-IL": ["התחלה", "הכנת הסביבה", "יצירת תמונות", "בחרו איך להתחיל", "לאחר הכנת הסביבה בחרו עיצוב וצרו את התמונות.", "פתחו מסוף בתיקיית הפרויקט המכילה clock.py."],
+  "ja-JP": ["始める", "環境を準備", "画像を生成", "始め方を選ぶ", "環境を準備したらデザインを選んで画像を生成します。", "clock.py があるプロジェクトフォルダーでターミナルを開きます。"],
+  "ko-KR": ["시작하기", "환경 준비", "이미지 생성", "시작 방법 선택", "환경 준비 후 디자인을 선택하고 이미지를 생성하세요.", "clock.py가 있는 프로젝트 폴더에서 터미널을 여세요."],
+  "zh-CN": ["开始", "准备环境", "生成图片", "选择开始方式", "准备好环境后，选择设计并生成图片。", "在包含 clock.py 的项目文件夹中打开终端。"],
+  "el-GR": ["Ξεκινήστε", "Προετοιμασία περιβάλλοντος", "Δημιουργία εικόνων", "Επιλέξτε πώς θα ξεκινήσετε", "Μετά την προετοιμασία επιλέξτε σχέδιο και δημιουργήστε τις εικόνες.", "Ανοίξτε τερματικό στον φάκελο του έργου με το clock.py."],
+  "eo": ["Komenci", "Prepari la medion", "Generi bildojn", "Elektu kiel komenci", "Post preparado elektu dezajnon kaj generu la bildojn.", "Malfermu terminalon en la projekta dosierujo kun clock.py."]
+}

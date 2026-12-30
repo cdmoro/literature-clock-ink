@@ -1,0 +1,29 @@
+# יצירת תמונות
+
+## יצירה בעיצוב הבסיסי
+
+כדי ליצור תמונות בעיצוב ברירת המחדל, הריצו פקודה זו בתיקיית הפרויקט. תיווצר תמונה לכל דקה בשפה שנבחרה בתוך images/.
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales he-IL
+```
+
+## רשות · התאמת העיצוב
+
+[עיצוב השעון](/he-IL/design-your-clock)
+
+בחרו עיצוב בחלון ההדגמה והעתיקו את הפקודה. נוצרת תמונה לכל דקה ושפה.
+
+<a id="python-preview"></a>
+
+## תצוגת Python
+
+התצוגה המקדימה של Python מציגה את ה-PNG בגופנים המותקנים במחשב. בדקו לפני יצירת האוסף כולו.
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C

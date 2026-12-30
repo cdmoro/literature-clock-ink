@@ -135,7 +135,7 @@ func render(_ job: Job) throws {
     // Give the passage most of the page, as in the original Kindle clock.
     let left: CGFloat = design != nil ? CGFloat(width) * 0.055 : (landscape ? 78 : 42)
     let textWidth = CGFloat(width) - 2 * left
-    let top: CGFloat = design != nil ? CGFloat(height) * (design!.header.content == "none" ? 0.05 : 0.15) : (reference ? (landscape ? 205 : 155) : 40)
+    let top: CGFloat = design != nil ? CGFloat(height) * (design!.header.content == "none" ? 0.09 : 0.15) : (reference ? (landscape ? 205 : 155) : 40)
     let bodyLimit: CGFloat = design != nil ? CGFloat(height) * (design!.attribution.style == "none" ? 0.95 : 0.80) - top : (reference ? (landscape ? 345 : 590) : 820)
     if let design = design, design.header.content != "none" {
         let label: String
@@ -151,7 +151,7 @@ func render(_ job: Job) throws {
                 .replacingOccurrences(of: "{{locale}}", with: job.locale)
                 .replacingOccurrences(of: "{{language}}", with: job.localeName ?? job.locale)
         }
-        let fontSize = max(14, CGFloat(min(width, height)) * 0.04)
+        let fontSize = max(14, CGFloat(min(width, height)) * 0.045)
         func drawHeader(_ value: String, _ align: String, _ x: CGFloat, _ w: CGFloat) {
             let p = NSMutableParagraphStyle()
             p.alignment = alignment(align)
@@ -194,7 +194,18 @@ func render(_ job: Job) throws {
         paragraph.lineBreakMode = .byWordWrapping
         paragraph.lineSpacing = size * 0.12
         paragraph.baseWritingDirection = isRTL ? .rightToLeft : .leftToRight
-        let text = NSMutableAttributedString(string: quote, attributes: [
+        let displayQuote = NSMutableString(string: quote)
+        let highlightWords = job.highlight.split(whereSeparator: { $0.isWhitespace })
+        let keepHighlightTogether = !highlightWords.isEmpty && highlightWords.count <= 3
+            && job.highlight.trimmingCharacters(in: .whitespacesAndNewlines).count <= 20
+        if keepHighlightTogether {
+            let range = displayQuote.range(of: job.highlight, options: [.caseInsensitive, .diacriticInsensitive])
+            if range.location != NSNotFound {
+                let protected = displayQuote.substring(with: range).replacingOccurrences(of: " ", with: "\u{00a0}")
+                displayQuote.replaceCharacters(in: range, with: protected)
+            }
+        }
+        let text = NSMutableAttributedString(string: displayQuote as String, attributes: [
             .font: fontFor(job.locale, size, bold: design?.font_weight == "bold"), .foregroundColor: ink, .paragraphStyle: paragraph
         ])
         if !job.highlight.isEmpty {
@@ -275,7 +286,7 @@ func render(_ job: Job) throws {
         func fitted(_ value: String, y: CGFloat) {
             guard !value.isEmpty else { return }
             var line = creditLine(value, size: 14, italic: false, alignment: align)
-            let initial = max(14, Int(CGFloat(min(width, height)) * 0.04))
+            let initial = max(14, Int(CGFloat(min(width, height)) * 0.05))
             for size in stride(from: initial, through: 12, by: -1) {
                 line = creditLine(value, size: CGFloat(size), italic: false, alignment: align)
                 if layout(line, width: textWidth).2 <= creditHeight { break }

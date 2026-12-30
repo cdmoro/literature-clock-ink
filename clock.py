@@ -8,10 +8,11 @@ import html
 import json
 from pathlib import Path
 import re
-import subprocess
+import sys
 
 from PIL import Image
 import project_config as config
+import design_assets as assets
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / ".cache"
@@ -22,22 +23,36 @@ LOCALES = sorted(p.name[7:-4] for p in (ROOT / "quotes").glob("quotes.*.csv"))
 FOOTER_STYLES = ("inline", "stacked", "centered", "split", "reference", "reference-landscape")
 INCLUDE_UNSAFE = False
 
-def compile_renderer():
-    CACHE.mkdir(exist_ok=True)
-    source = ROOT / "src/render.swift"
-    binary = CACHE / "render"
-    if not binary.exists() or binary.stat().st_mtime < source.stat().st_mtime:
-        subprocess.run(["swiftc", "-module-cache-path", str(CACHE / "modules"),
-                        str(source), "-o", str(binary)], check=True)
-    return binary
-
 def clean_text(value):
     value = html.unescape(value or "")
     value = re.sub(r"</?(?:br|p|i|b|em|strong)\b[^>]*>", " ", value, flags=re.I)
     return " ".join(value.split())
 
+@lru_cache(maxsize=1)
+def attribution_localizations():
+    return json.loads((ROOT / "quotes" / "attribution-localizations.json").read_text(encoding="utf-8"))
+
+def localized_attribution(title, author, locale):
+    """Resolve works using the original author and title before translating either."""
+    data = attribution_localizations()
+    # Brazilian entries take precedence over the Portuguese edition when available.
+    candidates = (locale, "pt-PT") if locale == "pt-BR" else (locale,)
+
+    def localized(values, original):
+        for candidate in candidates:
+            value = values.get(candidate)
+            if isinstance(value, dict):
+                value = value.get("value")
+            if isinstance(value, str) and value.strip():
+                return clean_text(value)
+        return original
+
+    works = data.get("works", {}).get(author, {})
+    return (localized(works.get(title, {}), title),
+            localized(data.get("authors", {}).get(author, {}), author))
+
 @lru_cache(maxsize=None)
-def catalogue(locale, include_unsafe=False):
+def quote_variants(locale, include_unsafe=False):
     if locale not in LOCALES:
         raise ValueError("Idioma desconocido: " + locale)
     result = {}
@@ -56,11 +71,22 @@ def catalogue(locale, include_unsafe=False):
                 continue
             rank = (not bool(highlight and highlight.casefold() in quote.casefold()),
                     max(0, len(quote) - 300), abs(len(quote) - 180), row.get("Id", ""))
+            title, author = localized_attribution(clean_text(row.get("Title")),
+                                                  clean_text(row.get("Author")), locale)
             item = dict(locale=locale, time=time, quote=quote, highlight=highlight,
-                        title=clean_text(row.get("Title")), author=clean_text(row.get("Author")), fallback=False)
-            if time not in result or rank < result[time][0]:
-                result[time] = (rank, item)
-    return {t: item for t, (_, item) in result.items()}
+                        title=title, author=author, fallback=False)
+            result.setdefault(time, []).append((rank, item))
+    return {t: [item for _, item in sorted(rows, key=lambda pair: pair[0])]
+            for t, rows in result.items()}
+
+@lru_cache(maxsize=None)
+def catalogue(locale, include_unsafe=False):
+    """Preferred quote per minute, used by the preview."""
+    return {t: rows[0] for t, rows in quote_variants(locale, include_unsafe).items()}
+
+@lru_cache(maxsize=1)
+def fallback_strings():
+    return json.loads((ROOT / "fallback-quotes.json").read_text(encoding="utf-8"))
 
 def times():
     return [f"{i//60:02}:{i%60:02}" for i in range(1440)]
@@ -75,22 +101,84 @@ def choose_locale(time, selected, mode):
     hour, minute = map(int, time.split(":"))
     return selected[(hour * 60 + minute) % len(selected)]
 
-def quote_at(locale, time, include_unsafe=False):
+def quote_at(locale, time, include_unsafe=False, variant=0):
     if time not in times():
         raise ValueError("Hora inválida")
-    return catalogue(locale, include_unsafe).get(time) or dict(
-        locale=locale, time=time, quote=time, highlight=time, title="", author="", fallback=True)
+    rows = quote_variants(locale, include_unsafe).get(time)
+    if rows:
+        return rows[variant]
+    if variant != 0:
+        raise IndexError("Variante inexistente")
+    prefix, suffix, title = fallback_strings().get(locale, fallback_strings()["en-US"])
+    code = time.replace(":", "")
+    return dict(locale=locale, time=time, quote=prefix + code + suffix, highlight=code,
+                title="1995–2022", author=title, fallback=True)
 
-def make_job(locale, time, path, project, legacy_style=None):
-    item = quote_at(locale, time, project["include_unsafe"])
+def image_name(time, variant=0):
+    return time.replace(":", "") + f"-{variant + 1}.png"
+
+@lru_cache(maxsize=None)
+def locale_sample(locale, include_unsafe=False):
+    return " ".join(str(item.get(key, "")) for rows in quote_variants(locale, include_unsafe).values()
+                    for item in rows
+                    for key in ("quote", "title", "author")) + " " + LOCALE_NAMES.get(locale, locale)
+
+
+@lru_cache(maxsize=512)
+def _font_missing(source, value, locale, include_unsafe, header, attribution=True):
+    path = assets.resolve_font({"source": source, "value": value})
+    fields = ("quote", "title", "author") if attribution else ("quote",)
+    sample = " ".join(str(item.get(field, "")) for rows in quote_variants(locale, include_unsafe).values()
+                      for item in rows for field in fields)
+    sample += "".join(fallback_strings().get(locale, fallback_strings()["en-US"]))
+    return tuple(assets.missing_chars(path, sample + header))
+
+
+def font_missing(spec, locale, include_unsafe=False, header="", attribution=True):
+    return _font_missing(spec["source"], spec["value"], locale, include_unsafe, header, attribution) if spec else ()
+
+
+def make_job(locale, time, path, project, legacy_style=None, variant=0):
+    item = quote_at(locale, time, project["include_unsafe"], variant)
     return dict(item, localeName=LOCALE_NAMES.get(locale, locale), path=str(path.resolve()), footerStyle=legacy_style or "project",
                 **({} if legacy_style else {"design": project["design"]}))
+
+def warn_font_coverage(project, legacy_style=None):
+    """Report missing characters without changing the selected font."""
+    import sys
+    design = project["design"]
+    spec = design.get("custom_font")
+    if not spec or legacy_style:
+        return
+    header = design["header"]
+    header_sample = header["text"] if header["content"] == "text" else ""
+    attribution = design["attribution"]["style"] != "none"
+    for locale in project["languages"]["locales"]:
+        extra = header_sample
+        if header["content"] in ("language", "time_language"):
+            extra += LOCALE_NAMES.get(locale, locale)
+        missing = font_missing(spec, locale, project["include_unsafe"], extra, attribution)
+        if missing:
+            fields = ("quote", "title", "author") if attribution else ("quote",)
+            examples = {}
+            for time, item in catalogue(locale, project["include_unsafe"]).items():
+                for field in fields:
+                    for char in missing:
+                        if char in item.get(field, ""):
+                            examples.setdefault(char, f"{time} {field}")
+                if len(examples) == len(missing):
+                    break
+            details = ", ".join(f"{char!r} ({examples.get(char, 'header')})" for char in missing[:12])
+            print(f"Warning: selected font lacks {len(missing)} character(s) for {locale}: {details}. "
+                  "The selected font will still be used.", file=sys.stderr)
+
 
 def render(jobs):
     if not jobs:
         return
-    subprocess.run([str(compile_renderer())], input=json.dumps(jobs, ensure_ascii=False).encode(), check=True)
+    from src.render_pillow import render_job
     for job in jobs:
+        render_job(job)
         path = Path(job["path"])
         with Image.open(path) as image:
             output = image.convert("RGB" if job.get("design", {}).get("display") == "color" else "L")
@@ -99,7 +187,8 @@ def render(jobs):
 @lru_cache(maxsize=1)
 def source_fingerprint():
     digest = hashlib.sha256()
-    sources = [ROOT / "clock.py", ROOT / "project_config.py", ROOT / "src/render.swift", ROOT / "locale-names.json", ROOT / "device-profiles.json", ROOT / "kindle/play.sh"]
+    sources = [ROOT / "clock.py", ROOT / "project_config.py", ROOT / "design_assets.py", ROOT / "src/render_pillow.py", ROOT / "locale-names.json", ROOT / "fallback-quotes.json", ROOT / "quotes/attribution-localizations.json", ROOT / "device-profiles.json", ROOT / "kindle/play.sh", ROOT / "VERSION"]
+    sources.extend(sorted((ROOT / "assets/textures").glob("*.png")))
     sources.extend(sorted((ROOT / "kindle/koreader").rglob("*.lua")))
     sources.extend(sorted((ROOT / "quotes").glob("quotes.*.csv")))
     for path in sources:
@@ -137,24 +226,52 @@ def default_output(project, legacy_style=None):
     parts = [project["name"], layout, *dimensions, appearance, design["font"], language, identity(project, legacy_style)]
     return image_output("-".join(parts))
 
+def generation_output(path, project, legacy_style=None):
+    """Keep CLI generation in a collection directory under images/."""
+    if path is None:
+        return default_output(project, legacy_style)
+    destination = image_output(path)
+    if destination == IMAGE_ROOT.resolve():
+        destination = default_output(project, legacy_style)
+        print(f"Aviso: images/ es la carpeta raíz. Se usará {destination}.", file=sys.stderr)
+    return destination
+
+
 def manifest(project, legacy_style=None):
     design = project["design"]
     if legacy_style:
         dims = (1024, 758) if legacy_style == "reference-landscape" else (758, 1024)
     else:
         dims = (design["width"], design["height"])
-    return {"version": 1, "fingerprint": identity(project, legacy_style),
+    return {"version": 2, "fingerprint": identity(project, legacy_style),
             "width": dims[0], "height": dims[1], "languages": project["languages"],
             "display": design["display"] if not legacy_style else "mono",
-            "pattern": "{locale}/{HHMM}.png", "project": project, "legacy_style": legacy_style}
+            "pattern": "{locale}/{HHMM}-{variant}.png", "counts": "{locale}/counts.txt",
+            "project": project, "legacy_style": legacy_style}
 
-def generate(project, out, overwrite=False, legacy_style=None):
+def copy_koreader_plugin(destination):
+    import shutil
+    shutil.copytree(ROOT / "kindle/koreader/literatureclock.koplugin",
+                    destination, dirs_exist_ok=True)
+    shutil.copyfile(ROOT / "VERSION", destination / "VERSION")
+
+def clock_folder_name(name):
+    """Validate a clock directory name before using it in the output tree."""
+    if not isinstance(name, str) or not 1 <= len(name) <= 80 or not re.fullmatch(r"[\w -]+", name) or not any(c.isalnum() for c in name):
+        raise ValueError("El nombre del reloj debe contener letras o números y puede usar espacios, guiones y guiones bajos.")
+    return name
+
+
+def generate(project, out, overwrite=False, legacy_style=None, clock_name=None):
+    warn_font_coverage(project, legacy_style)
     out = image_output(out)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "manifest.json").exists() or (out / "player.conf").exists():
         raise ValueError("La carpeta usa la estructura anterior. Elegí otra carpeta con --out para conservarla.")
-    assets = out / "LiteraryClock"
-    assets.mkdir(exist_ok=True)
+    assets = out / "LiteratureClock"
+    if clock_name is not None:
+        assets = assets / "clocks" / clock_folder_name(clock_name)
+    assets.mkdir(parents=True, exist_ok=True)
     info = manifest(project, legacy_style)
     mp = assets / "manifest.json"
     if mp.exists():
@@ -170,18 +287,27 @@ def generate(project, out, overwrite=False, legacy_style=None):
         encoding="utf-8")
     import shutil
     shutil.copyfile(ROOT / "kindle/play.sh", assets / "play.sh")
-    shutil.copytree(ROOT / "kindle/koreader/literaryclock.koplugin",
-                    out / "literaryclock.koplugin", dirs_exist_ok=True)
+    copy_koreader_plugin(out / "literatureclock.koplugin")
     shutil.copyfile(ROOT / "kindle/instructions.txt", out / "instructions.txt")
     for loc in project["languages"]["locales"]:
         folder = assets / loc
         folder.mkdir(exist_ok=True)
-        pending = [make_job(loc, t, folder / (t.replace(":", "") + ".png"), project, legacy_style)
-                   for t in times() if overwrite or not (folder / (t.replace(":", "") + ".png")).exists()]
+        counts = variant_counts(loc, project["include_unsafe"])
+        pending = []
+        for t, count in zip(times(), counts):
+            for variant in range(count):
+                path = folder / image_name(t, variant)
+                if overwrite or not path.exists():
+                    pending.append(make_job(loc, t, path, project, legacy_style, variant))
         for i in range(0, len(pending), 50):
             render(pending[i:i+50])
             print(loc, min(i+50, len(pending)), "/", len(pending), flush=True)
+        (folder / "counts.txt").write_text("".join(f"{n}\n" for n in counts), encoding="utf-8")
     return out
+
+def variant_counts(locale, include_unsafe=False):
+    variants = quote_variants(locale, include_unsafe)
+    return [max(1, len(variants.get(t, []))) for t in times()]
 
 def override_languages(project, locales, mode=None):
     if locales == ["all"]:
@@ -202,6 +328,12 @@ def main():
     parser.add_argument("--width", type=int)
     parser.add_argument("--height", type=int)
     parser.add_argument("--font", choices=config.FONTS)
+    font_source = parser.add_mutually_exclusive_group()
+    font_source.add_argument("--google-font", help="Nombre de familia de Google Fonts")
+    font_source.add_argument("--local-font", type=Path, help="Archivo TTF u OTF")
+    parser.add_argument("--background-style", choices=assets.BACKGROUNDS)
+    parser.add_argument("--background-photo", type=Path, help="Foto PNG, JPEG o WebP")
+    parser.add_argument("--border", choices=assets.BORDERS)
     parser.add_argument("--body-align", choices=("auto", *config.ALIGNS))
     parser.add_argument("--font-weight", choices=("regular", "bold"))
     parser.add_argument("--theme", choices=config.THEMES)
@@ -228,6 +360,8 @@ def main():
         elif name == "generate":
             p.add_argument("--out", type=Path, help="Carpeta dentro de images/")
             p.add_argument("--overwrite", action="store_true")
+            p.add_argument("--clock-name", help="Carpeta del reloj dentro de LiteratureClock/clocks/")
+            p.add_argument("--no-review", action="store_true", help="Genera la colección sin revisar una imagen de muestra")
         elif name == "export":
             p.add_argument("--out", type=Path, default=ROOT / "catalogue.json")
         else:
@@ -252,6 +386,19 @@ def main():
             value = getattr(args, key)
             if value is not None:
                 design[key] = value
+                if key == "font":
+                    design["custom_font"] = None
+        if args.google_font:
+            design["custom_font"] = {"source": "google", "value": args.google_font}
+        if args.local_font:
+            design["custom_font"] = {"source": "local", "value": assets.save_asset(args.local_font.read_bytes(), "font")}
+        if args.background_style:
+            design["background_style"] = args.background_style
+            design["background_photo"] = None
+        if args.background_photo:
+            design["background_photo"] = assets.save_asset(args.background_photo.read_bytes(), "photo")
+        if args.border:
+            design["border"] = args.border
         for key in ("text", "highlight", "background"):
             value = getattr(args, key + "_color")
             if value is not None:
@@ -281,13 +428,17 @@ def main():
         elif args.command == "validate":
             print(json.dumps(project, ensure_ascii=False, indent=2))
         elif args.command == "sample":
+            warn_font_coverage(project, legacy)
             folder = image_output(args.out or "samples")
             folder.mkdir(parents=True, exist_ok=True)
             render([make_job(loc, args.time, folder / f"{loc}.png", project, legacy)
                     for loc in project["languages"]["locales"]])
             print(folder)
         elif args.command == "generate":
-            print(generate(project, image_output(args.out) if args.out is not None else default_output(project, legacy), args.overwrite, legacy).resolve())
+            from preview import review_image
+            if not args.no_review and not review_image(project, legacy):
+                return
+            print(generate(project, generation_output(args.out, project, legacy), args.overwrite, legacy, args.clock_name).resolve())
         elif args.command == "frame":
             loc = choose_locale(args.time, project["languages"]["locales"], project["languages"]["mode"])
             folder = image_output(args.dir) if args.dir is not None else default_output(project, legacy)

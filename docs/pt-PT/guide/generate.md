@@ -1,0 +1,29 @@
+# Gerar imagens
+
+## Gerar com o design base
+
+Para gerar as imagens com o design predefinido, execute este comando na pasta do projeto. Cria uma imagem por minuto no idioma indicado em images/.
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales pt-PT
+```
+
+## Opcional · Personalizar o design
+
+[Criar relógio](/pt-PT/design-your-clock)
+
+Escolha um desenho no showcase e copie o comando. É gerada uma imagem por minuto e idioma.
+
+<a id="python-preview"></a>
+
+## Pré-visualização Python
+
+A pré-visualização Python mostra o PNG com os tipos de letra instalados no computador. Verifique antes de gerar a coleção.
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C

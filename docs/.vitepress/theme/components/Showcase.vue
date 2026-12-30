@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import entries from '../../i18n.json'
 import samples from '../samples.json'
 import deviceProfiles from '../../../../device-profiles.json'
+import fontPresets from '../../../../google-font-presets.json'
 import Segmented from './Segmented.vue'
 import FitPassage from './FitPassage.vue'
+import { googleCss, cssCoverage, type SavedFont } from '../customFonts'
+import { designLabel, artLabel } from '../designLabels'
+import localeCharacters from '../locale-characters.json'
 
 const props = withDefaults(defineProps<{ lang?: string }>(), { lang: 'es-ES' })
 type Entry = { native: string; route: string; lang: string; dir: string; ui: Record<string,string> }
@@ -41,7 +45,7 @@ const sizeValid = computed(() => {
 const centered = ref(false), bold = ref(false)
 const bodyAlign = computed(() => centered.value ? 'center' : 'auto')
 const header = ref('time'), headerText = ref('')
-const headerAlign = ref('center'), attribution = ref('author_title'), creditAlign = ref('right')
+const headerAlign = ref('center'), attribution = ref('title_author'), creditAlign = ref('right')
 const mode = ref('single'), locale = ref(props.lang), selected = ref([props.lang])
 const inspect = ref(props.lang), custom = ref(false)
 type Palette = [string,string,string]
@@ -59,7 +63,7 @@ function label(l: string) {
 const paletteStyle = computed(() => {
   const [ink,strong,paper] = custom.value ? colors.value : theme.value === 'dark'
     ? ['#a3a3a3','#ffffff','#000000'] : ['#707070','#000000','#ffffff']
-  return { '--ink': ink, '--strong': strong, '--paper': paper }
+  return { '--ink': ink, '--strong': strong, '--paper': paper, '--decoration': custom.value ? ink : theme.value === 'dark' ? '#ffffff' : '#000000' }
 })
 watch(selected, list => { if (!list.includes(inspect.value)) inspect.value = list[0] || props.lang }, { deep: true })
 watch(mode, value => {
@@ -95,22 +99,187 @@ const head = computed(() => {
     default: return ''
   }
 })
-const family = computed(() => ({
+const dl = (index: number) => designLabel(props.lang, index)
+const al = (index: number) => artLabel(props.lang, index)
+const textureFiles = import.meta.glob<string>('../../../../assets/textures/*.png', { eager: true, query: '?url', import: 'default' })
+function textureUrl(name: string) { return textureFiles['../../../../assets/textures/' + name + '.png'] }
+const presets = fontPresets
+const library = ref<SavedFont[]>(presets.map(name => ({key: 'google:' + name, source: 'google', name})))
+const googleName = ref('')
+const fontNotice = ref('')
+const fontLoading = ref(false)
+const fontFailed = ref(false)
+const fontAttempt = ref(0)
+const fontStatusText = (es: string, en: string) => props.lang === 'es-ES' ? es : en
+const cssCache = new Map<string, Promise<string>>()
+function cachedGoogleCss(name: string) {
+  let request = cssCache.get(name)
+  if (!request) {
+    request = fetch(googleCss(name)).then(r => {
+      if (!r.ok) throw Error('Google Fonts')
+      return r.text()
+    }).catch(error => { cssCache.delete(name); throw error })
+    cssCache.set(name, request)
+  }
+  return request
+}
+const coverage = ref<((char: string) => boolean) | null>(null)
+const ready = ref(false)
+const customFamily = ref('')
+const chosenFont = computed(() => library.value.find(f => f.key === font.value))
+const family = computed(() => chosenFont.value ? customFamily.value || 'serif' : ({
   serif:'Georgia, "Noto Serif", "Noto Serif CJK SC", serif',
   sans:'system-ui, "Noto Sans CJK SC", sans-serif',
   monospace:'ui-monospace, "Noto Sans Mono", monospace'
 }[font.value] || 'serif'))
+let fontStyle: HTMLStyleElement | undefined
+let loadedFace: FontFace | undefined
+let loadVersion = 0
+onMounted(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('literary-clock-fonts') || '{}')
+    if (Array.isArray(saved.fonts)) {
+      for (const f of saved.fonts as SavedFont[]) {
+        if (f && f.source === 'google' && typeof f.key === 'string' &&
+            typeof f.name === 'string' && !library.value.some(x => x.key === f.key)) library.value.push(f)
+      }
+    }
+    if (saved.options && typeof saved.options === 'object') restoreOptions(saved.options)
+    else if (['serif','sans','monospace'].includes(saved.selected) || library.value.some(f => f.key === saved.selected)) font.value = saved.selected
+  } catch {}
+  ready.value = true
+})
+function currentOptions() {
+  return { device: device.value, customWidth: customWidth.value, customHeight: customHeight.value,
+    layout: layout.value, font: font.value, theme: theme.value, centered: centered.value, bold: bold.value,
+    header: header.value, headerText: headerText.value, headerAlign: headerAlign.value,
+    attribution: attribution.value, creditAlign: creditAlign.value, mode: mode.value, locale: locale.value,
+    selected: selected.value, inspect: inspect.value, custom: custom.value, colors: colors.value,
+    background: background.value, border: border.value }
+}
+function restoreOptions(o: Record<string, any>) {
+  if (typeof o.device === 'string' && (o.device === 'custom' || devices[o.device])) device.value = o.device
+  if (Number.isInteger(o.customWidth)) customWidth.value = o.customWidth
+  if (Number.isInteger(o.customHeight)) customHeight.value = o.customHeight
+  if (['vertical','horizontal'].includes(o.layout)) layout.value = o.layout
+  if (typeof o.font === 'string' && (['serif','sans','monospace'].includes(o.font) || library.value.some(f => f.key === o.font))) font.value = o.font
+  if (['light','dark'].includes(o.theme)) theme.value = o.theme
+  if (typeof o.centered === 'boolean') centered.value = o.centered
+  if (typeof o.bold === 'boolean') bold.value = o.bold
+  if (['time','language','locale','time_language','time_locale','text','none'].includes(o.header)) header.value = o.header
+  if (typeof o.headerText === 'string') headerText.value = o.headerText
+  if (['left','center','right'].includes(o.headerAlign)) headerAlign.value = o.headerAlign
+  if (['title_author','author_title','inline','none'].includes(o.attribution)) attribution.value = o.attribution
+  if (['left','center','right'].includes(o.creditAlign)) creditAlign.value = o.creditAlign
+  if (['single','rotate'].includes(o.mode)) mode.value = o.mode
+  if (locales.includes(o.locale)) locale.value = o.locale
+  if (Array.isArray(o.selected)) selected.value = o.selected.filter((l: unknown): l is string => typeof l === 'string' && locales.includes(l))
+  if (locales.includes(o.inspect)) inspect.value = o.inspect
+  if (typeof o.custom === 'boolean') custom.value = o.custom
+  if (Array.isArray(o.colors) && o.colors.length === 3 && o.colors.every((c: unknown) => typeof c === 'string' && /^#[\da-f]{6}$/i.test(c))) colors.value = [...o.colors] as Palette
+  if (['plain','paper','lines','dots','botanical','waves','landscape'].includes(o.background)) background.value = o.background
+  if (['none','thin','double','ornament','deco'].includes(o.border)) border.value = o.border
+}
+watch([library, device, customWidth, customHeight, layout, font, theme, centered, bold, header, headerText,
+  headerAlign, attribution, creditAlign, mode, locale, selected, inspect, custom, colors, background, border], () => {
+  if (ready.value) try { localStorage.setItem('literary-clock-fonts', JSON.stringify({fonts: library.value, selected: font.value, options: currentOptions()})) } catch {}
+}, {deep: true})
+watch([chosenFont, ready, fontAttempt], async ([f, isReady]) => {
+  if (!isReady) return
+  const version = ++loadVersion
+  coverage.value = null; customFamily.value = ''; fontNotice.value = ''; fontFailed.value = false; fontLoading.value = !!f
+  fontStyle?.remove(); fontStyle = undefined
+  if (loadedFace) { document.fonts.delete(loadedFace); loadedFace = undefined }
+  if (!f) return
+  try {
+    if (f.source === 'google') {
+      const css = await cachedGoogleCss(f.name)
+      if (version !== loadVersion) return
+      fontStyle = document.createElement('style')
+      fontStyle.textContent = css
+      document.head.appendChild(fontStyle)
+      customFamily.value = '"' + f.name.replace(/["\\]/g, '') + '", serif'
+      coverage.value = cssCoverage(css) || null
+      await document.fonts.load('16px "' + f.name + '"', sample.value.quote)
+    }
+  } catch {
+    if (version === loadVersion) {
+      fontFailed.value = true
+      fontNotice.value = fontStatusText('No se pudo cargar la fuente. Revisá el archivo o la conexión.', 'Could not load the font. Check the file or internet connection.')
+    }
+  } finally {
+    if (version === loadVersion) fontLoading.value = false
+  }
+}, {immediate: true})
+const affected = computed(() => {
+  if (!chosenFont.value || !coverage.value) return []
+  const list = mode.value === 'single' ? [locale.value] : selected.value
+  const chars = localeCharacters as Record<string, {quote: string; title: string; author: string}>
+  return list.filter(l => {
+    const fields = chars[l]
+    if (!fields) return false
+    const text = fields.quote + (attribution.value === 'none' ? '' : fields.title + fields.author) +
+      (header.value === 'text' ? headerText.value : '') +
+      (['language', 'time_language'].includes(header.value) ? languages[l].native : '')
+    return [...text].some(c => !/[\s\p{C}]/u.test(c) && !coverage.value!(c))
+  })
+})
+function addGoogle() {
+  const name = googleName.value.trim()
+  if (!/^[A-Za-z0-9][A-Za-z0-9 -]{0,79}$/.test(name)) return
+  const key = 'google:' + name
+  if (!library.value.some(f => f.key === key)) library.value.push({key, source:'google', name})
+  font.value = key; googleName.value = ''
+}
+const background = ref('plain'), border = ref('none')
+const photo = ref<File | null>(null), photoUrl = ref('')
+function removePhoto() {
+  if (photoUrl.value) URL.revokeObjectURL(photoUrl.value)
+  photoUrl.value = ''; photo.value = null
+}
+function addPhoto(event: Event) {
+  const input = event.target as HTMLInputElement, file = input.files?.[0]
+  if (file) { removePhoto(); photo.value = file; photoUrl.value = URL.createObjectURL(file) }
+  input.value = ''
+}
+const textureStyle = computed(() => {
+  if (photoUrl.value) return {backgroundImage: 'url("' + photoUrl.value + '")', backgroundSize:'cover', backgroundPosition:'center', filter:'grayscale(1)', opacity: .055}
+  const url = textureUrl(background.value)
+  if (background.value === 'paper' && url) {
+    return {backgroundColor:'var(--decoration)', maskImage:'url("' + url + '")',
+      maskSize:(512 / dimensions.value[0] * 100) + '% auto', maskRepeat:'repeat', maskPosition:'left top', opacity:.12}
+  }
+  return url ? {backgroundColor:'var(--decoration)', maskImage:'url("' + url + '")',
+    maskSize:'cover', maskPosition:'center', opacity:.055} : {display:'none'}
+})
+const frameStyle = computed(() => {
+  const url = ['ornament','deco'].includes(border.value) ? textureUrl(border.value) : ''
+  return url ? {backgroundColor:'var(--decoration)', maskImage:'url("' + url + '")',
+    maskSize:'100% 100%', opacity:.35} : {display:'none'}
+})
+
+onBeforeUnmount(() => {
+  ++loadVersion; fontStyle?.remove()
+  if (loadedFace) document.fonts.delete(loadedFace)
+  removePhoto()
+})
+
 const opts = (pairs: [string,string,string?][]) => pairs.map(([value,key,icon]) => ({value,label:t(key),icon}))
 const orientations = computed(() => opts([['vertical','portrait','vertical'],['horizontal','landscape','horizontal']]))
 const alignments = computed(() => opts([['left','left','left'],['center','center','center'],['right','right','right']]))
 const themes = computed(() => opts([['light','light','light'],['dark','dark','dark']]))
 function quoteShell(s: string) { return "'" + s.replace(/'/g, "'\\''") + "'" }
 const command = computed(() => {
-  const lines = ['python3 clock.py', '--layout ' + layout.value, '--font ' + font.value,
+  const lines = ['python3 clock.py', '--layout ' + layout.value, ...(!chosenFont.value ? ['--font ' + font.value] : []),
     '--body-align ' + bodyAlign.value, '--font-weight ' + (bold.value ? 'bold' : 'regular'),
     '--display ' + (custom.value ? 'color' : 'mono'), '--header ' + header.value,
     '--header-align ' + headerAlign.value, '--attribution ' + attribution.value,
     '--attribution-align ' + creditAlign.value]
+  if (chosenFont.value) {
+    lines.push('--google-font ' + quoteShell(chosenFont.value.name))
+  }
+  lines.push('--background-style ' + background.value, '--border ' + border.value)
+  if (photo.value) lines.push('--background-photo ' + quoteShell(photo.value.name))
   if (device.value === 'custom') lines.splice(2, 0, '--width ' + customWidth.value, '--height ' + customHeight.value)
   else lines.splice(2, 0, '--device ' + device.value)
   if (!custom.value) lines.splice(3, 0, '--theme ' + theme.value)
@@ -130,13 +299,14 @@ function reset() {
   customWidth.value = 758
   customHeight.value = 1024
   font.value = 'serif'
+  background.value = 'plain'; border.value = 'none'; removePhoto()
   centered.value = false
   bold.value = false
   theme.value = 'light'
   header.value = 'time'
   headerText.value = ''
   headerAlign.value = 'center'
-  attribution.value = 'author_title'
+  attribution.value = 'title_author'
   creditAlign.value = 'right'
   mode.value = 'single'
   locale.value = props.lang
@@ -159,7 +329,7 @@ async function copy() {
 }
 const previewLink = computed(() => {
   const route = languages[props.lang].route
-  return withBase((route ? '/' + route : '') + '/guide/preview')
+  return withBase((route ? '/' + route : '') + '/guide/generate#python-preview')
 })
 </script>
 
@@ -202,7 +372,10 @@ const previewLink = computed(() => {
           </fieldset>
         <fieldset><legend>{{ t('font') }}</legend>
           <div class="font-controls">
-            <Segmented v-model="font" :label="t('font')" :options="opts([['serif','serif'],['sans','sans'],['monospace','mono']])" />
+            <label class="select-wrap font-select"><select v-model="font" :aria-label="t('font')">
+              <option v-for="[v,k] in [['serif','serif'],['sans','sans'],['monospace','mono']]" :key="v" :value="v">{{ t(k) }}</option>
+              <option v-for="f in library" :key="f.key" :value="f.key">{{ f.name }}</option>
+            </select></label>
             <button type="button" class="bold-toggle" :class="{ active: centered }" :aria-pressed="centered"
               :aria-label="t('centerText')" :title="t('centerText')" @click="centered = !centered">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 10h12M3 15h18M6 20h12" /></svg>
@@ -210,6 +383,11 @@ const previewLink = computed(() => {
             <button type="button" class="bold-toggle" :class="{ active: bold }" :aria-pressed="bold"
               :aria-label="t('bold')" :title="t('bold')" @click="bold = !bold"><strong>B</strong></button>
           </div>
+          <div class="font-add"><input v-model="googleName" :placeholder="dl(0)" :aria-label="dl(0)" @keydown.enter.prevent="addGoogle">
+            <button type="button" @click="addGoogle">{{ dl(0) }}</button></div>
+          <p v-if="affected.length" class="font-warning" role="status">{{ dl(13) }} {{ affected.join(', ') }}. {{ dl(14) }}</p>
+          <p v-if="fontNotice && !fontFailed" class="font-warning" role="status">{{ fontNotice }}</p>
+          <p v-if="chosenFont" class="note">{{ dl(14) }} {{ dl(15) }}</p>
         </fieldset>
         </div>
         <fieldset><legend>{{ t('header') }}</legend>
@@ -228,7 +406,7 @@ const previewLink = computed(() => {
         <fieldset><legend>{{ t('attribution') }}</legend>
           <div class="select-alignment">
           <label class="select-wrap"><select v-model="attribution" :aria-label="t('attribution')">
-            <option v-for="[v,k] in [['author_title','authorTitle'],['title_author','titleAuthor'],['inline','inline'],['none','none']]" :key="v" :value="v">{{ t(k) }}</option>
+            <option v-for="[v,k] in [['title_author','titleAuthor'],['author_title','authorTitle'],['inline','inline'],['none','none']]" :key="v" :value="v">{{ t(k) }}</option>
           </select></label>
           <Segmented v-if="attribution !== 'none'" v-model="creditAlign" :label="t('creditAlign')" :options="alignments" icon-only />
           </div>
@@ -243,6 +421,24 @@ const previewLink = computed(() => {
             <div class="languages"><label v-for="l in locales" :key="l"><input type="checkbox" v-model="selected" :value="l"> {{ label(l) }}</label></div>
           </template>
         </fieldset>
+        <fieldset><legend>{{ dl(2) }}</legend>
+          <label class="select-wrap"><select v-model="background" :aria-label="dl(2)" :disabled="!!photo">
+            <option v-for="[v,i] in [['plain',3],['paper',4],['lines',5],['dots',6]]" :key="v" :value="v">{{ dl(i) }}</option>
+            <option v-for="[v,i] in [['botanical',0],['waves',1],['landscape',2]]" :key="v" :value="v">{{ al(i) }}</option>
+          </select></label>
+          <details class="extra-options">
+            <summary>{{ dl(7) }} <span v-if="photo">· {{ photo.name }}</span></summary>
+            <label class="file-label"><input type="file" accept="image/png,image/jpeg,image/webp" @change="addPhoto"></label>
+            <button v-if="photo" type="button" @click="removePhoto">{{ dl(8) }}</button>
+          </details>
+        </fieldset>
+        <details class="extra-options">
+          <summary>{{ dl(9) }}</summary>
+          <label class="select-wrap"><select v-model="border" :aria-label="dl(9)">
+            <option v-for="[v,i] in [['none',10],['thin',11],['double',12]]" :key="v" :value="v">{{ dl(i) }}</option>
+            <option v-for="[v,i] in [['ornament',3],['deco',4]]" :key="v" :value="v">{{ al(i) }}</option>
+          </select></label>
+        </details>
         <fieldset><legend>{{ t('palette') }}</legend>
           <label><input type="checkbox" v-model="custom"> {{ t('custom') }}</label>
           <template v-if="custom">
@@ -269,7 +465,16 @@ const previewLink = computed(() => {
           </label>
         </fieldset>
         </template>
-        <div class="screen" :class="layout" :style="[paletteStyle, { fontFamily: family, aspectRatio: dimensions[0] + ' / ' + dimensions[1] }]">
+        <div class="screen" :class="[layout, 'border-' + border, { 'font-pending': fontLoading || fontFailed }]" :style="[paletteStyle, { fontFamily: family, aspectRatio: dimensions[0] + ' / ' + dimensions[1], paddingTop: header === 'none' ? '7%' : undefined, '--short-side': Math.min(1, dimensions[1] / dimensions[0]) * 100 + 'cqw' }]">
+          <div v-if="fontLoading || fontFailed" class="font-overlay" role="status" aria-live="polite">
+            <template v-if="fontLoading">{{ fontStatusText('Cargando fuente…', 'Loading font…') }}</template>
+            <template v-else>
+              <span>{{ fontNotice }}</span>
+              <button type="button" @click="fontAttempt++">{{ fontStatusText('Reintentar', 'Retry') }}</button>
+            </template>
+          </div>
+          <div class="texture" :style="textureStyle" aria-hidden="true"></div>
+          <div class="art-frame" :style="frameStyle" aria-hidden="true"></div>
           <div v-if="header !== 'none'" class="head" :style="{ textAlign: headerAlign as any }">
             <div v-if="headerSides" class="head-sides" dir="ltr"><span dir="auto">{{ headerSides[0] }}</span><span dir="auto">{{ headerSides[1] }}</span></div>
             <template v-else>{{ head }}</template>
@@ -303,6 +508,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding:12px;bac
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);gap:28px;align-items:start}
 .device-orientation,.layout-theme{display:grid;gap:8px;min-width:0;align-items:start}.device-orientation{grid-template-columns:minmax(0,1fr) auto}.layout-theme{grid-template-columns:minmax(90px,1fr) minmax(0,2fr)}.device-orientation .select-wrap{margin:4px 0 0}.device-orientation :deep(.segments button){min-width:36px}fieldset:disabled{opacity:.5}.controls{display:grid;gap:12px;min-width:0}fieldset{min-width:0;border:0;padding:0;margin:0}
 legend{font-size:13px;font-weight:650;padding:0;margin-bottom:4px;color:var(--vp-c-text-2)}
+.font-select{flex:1;min-width:100px}
+.font-add{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.font-add input{flex:1;min-width:100px}
+.file-label{display:block;font-size:13px;margin:6px 0}.file-label input{height:auto!important;padding:5px!important;font-size:12px!important;appearance:auto!important}
+.font-warning{font-size:13px;color:var(--vp-c-warning-1);line-height:1.5}
 .font-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .layout-theme fieldset :deep(.segments){margin:0}
 .font-controls :deep(.segments){margin-top:0;flex:1 1 auto}
@@ -326,15 +535,25 @@ fieldset :deep(.segments){margin-top:4px}.languages{display:grid;grid-template-c
 .swatch{display:flex;padding:3px;gap:2px}.swatch span{width:17px;height:22px;border-radius:3px;border:1px solid #8885}
 .colors label{font-size:13px}.colors input{display:block;width:45px;height:30px}
 .preview{position:sticky;top:85px;min-width:0}
-.screen{display:flex;flex-direction:column;gap:4%;padding:5% 6%;border:8px solid #393939;border-radius:13px;margin:14px auto 8px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 4px 15px #0002;min-width:0}
+.screen{position:relative;container-type:inline-size;isolation:isolate;display:flex;flex-direction:column;gap:4%;padding:5% 6%;border:8px solid #393939;border-radius:13px;margin:14px auto 8px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 4px 15px #0002;min-width:0}
+.font-pending > :not(.font-overlay){visibility:hidden}
+.font-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font:14px system-ui,sans-serif;color:var(--vp-c-text-1);background:var(--vp-c-bg-soft);z-index:2}
+.font-pending::after{display:none}
+.texture,.art-frame{position:absolute;inset:0;pointer-events:none}
+.texture{z-index:-1}.art-frame{z-index:1}
+.extra-options{font-size:13px;color:var(--vp-c-text-2);min-width:0}
+.extra-options summary{cursor:pointer;font-weight:650;padding:4px 0}
+.extra-options select{color:var(--vp-c-text-1)}
+.screen::after{content:"";position:absolute;inset:2%;pointer-events:none;border:0 solid var(--ink);opacity:.35}
+.screen.border-thin::after{border-width:1px}.screen.border-double::after{border:3px double var(--ink)}
 .screen.vertical{aspect-ratio:758/1024;max-width:380px}.screen.horizontal{aspect-ratio:1024/758;max-width:600px}
 .header-hint,.header-error{font-size:12px;line-height:1.5;margin:5px 0;color:var(--vp-c-text-2)}
 .header-error{color:var(--vp-c-danger-1)}
 .head-sides{display:flex;justify-content:space-between;gap:12px;text-align:left}
 .head-sides span{width:calc(50% - 6px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .head-sides span:last-child{text-align:right}
-.head{color:var(--strong);font-size:clamp(13px,2vw,22px);flex:none;min-height:8%}
-.credit{flex:none;color:var(--strong);font-size:clamp(12px,1.5vw,18px);line-height:1.25;overflow-wrap:anywhere}
+.head{color:var(--strong);font-size:calc(var(--short-side) * .045);flex:none;min-height:8%}
+.credit{flex:none;color:var(--strong);font-size:calc(var(--short-side) * .05);line-height:1.25;overflow-wrap:anywhere}
 .note{font-size:13px;line-height:1.45;color:var(--vp-c-text-2)}
 @media(max-width:760px){.layout-theme{grid-template-columns:1fr 1fr}.workspace{display:flex;flex-direction:column-reverse;gap:16px}.preview{position:static;width:100%}.controls{width:100%}.showcase{padding:12px}.screen.vertical{max-width:300px}}
 </style>

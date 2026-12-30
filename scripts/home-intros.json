@@ -1,0 +1,138 @@
+{
+  "es-ES": [
+    "Relojes literarios para lectores electrónicos",
+    "Mostrá la hora con citas literarias en tu lector electrónico.",
+    "Elegí cómo empezar",
+    "Creá una colección con tus idiomas, tipografía y colores. Para generar las imágenes necesitás Python 3.9 o posterior y las dependencias del proyecto.",
+    "¿Preferís empezar sin generar imágenes? Descargá un paquete básico ya preparado desde las versiones de GitHub. No necesitás Python.",
+    "Cuando tengas las imágenes, elegí la guía de tu dispositivo."
+  ],
+  "en-US": [
+    "Literary clocks for e-readers",
+    "Display the time with literary quotes on your e-reader.",
+    "Choose how to start",
+    "Create a collection with your languages, typography and colors. Generating images requires Python 3.9 or later and the project dependencies.",
+    "Prefer to skip generation? Download a ready-made basic package from GitHub Releases. No Python is needed.",
+    "Once you have the images, choose your device guide."
+  ],
+  "en-GB": [
+    "Literary clocks for e-readers",
+    "Display the time with literary quotes on your e-reader.",
+    "Choose how to start",
+    "Create a collection with your languages, typography and colours. Generating images requires Python 3.9 or later and the project dependencies.",
+    "Prefer to skip generation? Download a ready-made basic package from GitHub Releases. No Python is needed.",
+    "Once you have the images, choose your device guide."
+  ],
+  "de-DE": [
+    "Literarische Uhren für E-Reader",
+    "Zeige die Uhrzeit mit literarischen Zitaten auf deinem E-Reader an.",
+    "Wähle deinen Einstieg",
+    "Erstelle eine Sammlung mit deinen Sprachen, Schriften und Farben. Du benötigst Python 3.9 oder neuer und die Projektabhängigkeiten.",
+    "Du möchtest keine Bilder erzeugen? Lade ein fertiges Basispaket aus den GitHub-Releases herunter. Python ist dafür nicht nötig.",
+    "Wähle mit den Bildern die Anleitung für dein Gerät."
+  ],
+  "fr-FR": [
+    "Horloges littéraires pour liseuses",
+    "Affichez l’heure avec des citations littéraires sur votre liseuse.",
+    "Choisissez comment commencer",
+    "Créez une collection avec vos langues, polices et couleurs. Python 3.9 ou ultérieur et les dépendances du projet sont nécessaires.",
+    "Vous préférez éviter la génération ? Téléchargez un pack de base depuis les versions GitHub. Python est inutile.",
+    "Une fois les images obtenues, choisissez le guide de votre appareil."
+  ],
+  "it-IT": [
+    "Orologi letterari per e-reader",
+    "Mostra l’ora con citazioni letterarie sul tuo e-reader.",
+    "Scegli come iniziare",
+    "Crea una raccolta con lingue, caratteri e colori a scelta. Servono Python 3.9 o successivo e le dipendenze del progetto.",
+    "Preferisci evitare la generazione? Scarica un pacchetto base dalle release GitHub. Non serve Python.",
+    "Quando hai le immagini, scegli la guida del dispositivo."
+  ],
+  "pt-BR": [
+    "Relógios literários para leitores digitais",
+    "Mostre as horas com citações literárias no seu leitor digital.",
+    "Escolha como começar",
+    "Crie uma coleção com seus idiomas, fontes e cores. Você precisa de Python 3.9 ou posterior e das dependências do projeto.",
+    "Prefere não gerar imagens? Baixe um pacote básico nas versões do GitHub. Não precisa de Python.",
+    "Com as imagens prontas, escolha o guia do seu dispositivo."
+  ],
+  "pt-PT": [
+    "Relógios literários para leitores digitais",
+    "Mostre as horas com citações literárias no seu leitor digital.",
+    "Escolha como começar",
+    "Crie uma coleção com os seus idiomas, tipos de letra e cores. Precisa de Python 3.9 ou posterior e das dependências do projeto.",
+    "Prefere evitar a geração? Transfira um pacote básico das versões GitHub. Não precisa de Python.",
+    "Com as imagens prontas, escolha o guia do dispositivo."
+  ],
+  "pl-PL": [
+    "Zegary literackie dla czytników",
+    "Wyświetlaj czas z cytatami literackimi na swoim czytniku.",
+    "Wybierz sposób rozpoczęcia",
+    "Utwórz kolekcję z wybranymi językami, czcionkami i kolorami. Potrzebujesz Pythona 3.9 lub nowszego i zależności projektu.",
+    "Wolisz pominąć generowanie? Pobierz gotowy pakiet podstawowy z wydań GitHub. Python nie jest potrzebny.",
+    "Gdy masz obrazy, wybierz instrukcję dla swojego urządzenia."
+  ],
+  "ru-RU": [
+    "Литературные часы для читалок",
+    "Показывайте время с литературными цитатами на читалке.",
+    "Выберите способ начала",
+    "Создайте коллекцию с нужными языками, шрифтами и цветами. Нужны Python 3.9 или новее и зависимости проекта.",
+    "Хотите пропустить генерацию? Скачайте готовый базовый пакет из релизов GitHub. Python не нужен.",
+    "Когда изображения готовы, выберите руководство для устройства."
+  ],
+  "ar-AE": [
+    "ساعات أدبية لقارئات الكتب",
+    "اعرض الوقت مع اقتباسات أدبية على قارئ الكتب.",
+    "اختر طريقة البدء",
+    "أنشئ مجموعة بلغاتك وخطوطك وألوانك. يتطلب التوليد Python 3.9 أو أحدث ومتطلبات المشروع.",
+    "هل تفضل تجاوز التوليد؟ نزّل حزمة أساسية جاهزة من إصدارات GitHub. لا تحتاج إلى Python.",
+    "بعد الحصول على الصور، اختر دليل جهازك."
+  ],
+  "he-IL": [
+    "שעונים ספרותיים לקוראים אלקטרוניים",
+    "הציגו את השעה עם ציטוטים ספרותיים בקורא האלקטרוני.",
+    "בחרו איך להתחיל",
+    "צרו אוסף בשפות, בגופנים ובצבעים שלכם. נדרשים Python 3.9 ומעלה ותלויות הפרויקט.",
+    "מעדיפים לדלג על היצירה? הורידו חבילה בסיסית מוכנה מגרסאות GitHub. אין צורך ב-Python.",
+    "לאחר קבלת התמונות בחרו את מדריך המכשיר."
+  ],
+  "ja-JP": [
+    "電子書籍リーダー向け文学時計",
+    "電子書籍リーダーで文学の引用とともに時刻を表示します。",
+    "始め方を選ぶ",
+    "言語、書体、色を選んで画像集を作れます。Python 3.9 以降とプロジェクトの依存関係が必要です。",
+    "生成を省きたい場合は GitHub Releases から基本パッケージを取得できます。Python は不要です。",
+    "画像を用意したら、端末のガイドを選んでください。"
+  ],
+  "ko-KR": [
+    "전자책 리더용 문학 시계",
+    "전자책 리더에서 문학 인용문과 함께 시간을 표시하세요.",
+    "시작 방법 선택",
+    "언어, 글꼴, 색상을 선택해 모음을 만드세요. Python 3.9 이상과 프로젝트 의존성이 필요합니다.",
+    "생성을 건너뛰려면 GitHub 릴리스에서 기본 패키지를 다운로드하세요. Python은 필요 없습니다.",
+    "이미지를 준비한 후 기기 안내를 선택하세요."
+  ],
+  "zh-CN": [
+    "电子阅读器文学时钟",
+    "在电子阅读器上用文学引文显示时间。",
+    "选择开始方式",
+    "选择语言、字体和颜色来创建合集。需要 Python 3.9 或更新版本及项目依赖。",
+    "想跳过生成？从 GitHub 发布页下载现成的基础包，无需 Python。",
+    "准备好图片后，选择对应设备的指南。"
+  ],
+  "el-GR": [
+    "Λογοτεχνικά ρολόγια για e-reader",
+    "Δείξτε την ώρα με λογοτεχνικά αποσπάσματα στο e-reader.",
+    "Επιλέξτε πώς θα ξεκινήσετε",
+    "Δημιουργήστε συλλογή με γλώσσες, γραμματοσειρές και χρώματα. Χρειάζεται Python 3.9 ή νεότερη και οι εξαρτήσεις του έργου.",
+    "Θέλετε έτοιμες εικόνες; Κατεβάστε ένα βασικό πακέτο από τις εκδόσεις GitHub. Δεν χρειάζεται Python.",
+    "Όταν έχετε τις εικόνες, επιλέξτε τον οδηγό της συσκευής σας."
+  ],
+  "eo": [
+    "Literaturaj horloĝoj por elektronikaj legiloj",
+    "Montru la horon per literaturaj citaĵoj sur via elektronika legilo.",
+    "Elektu kiel komenci",
+    "Kreu kolekton kun viaj lingvoj, tiparoj kaj koloroj. Necesas Python 3.9 aŭ pli nova kaj la projektaj dependecoj.",
+    "Ĉu vi preferas pretajn bildojn? Elŝutu bazan pakaĵon el la GitHub-eldonoj. Python ne necesas.",
+    "Kiam la bildoj pretas, elektu la gvidilon de via aparato."
+  ]
+}

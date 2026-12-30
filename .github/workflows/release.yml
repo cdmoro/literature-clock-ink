@@ -45,15 +45,18 @@ jobs:
   build-and-publish:
     needs: plan
     if: needs.plan.outputs.publish == 'true'
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: python3 -m pip install -r requirements.txt
-      - name: Generate basic packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core fonts-noto-cjk
+          python3 -m pip install -r requirements.txt
+      - name: Generate image packages and KOReader plugin
         run: python3 scripts/build-release.py --out "$RUNNER_TEMP/release-assets"
       - name: Publish release
         env:
@@ -63,5 +66,5 @@ jobs:
           extra=()
           if [[ "$VERSION_NUMBER" == *-* ]]; then extra+=(--prerelease); fi
           gh release create "v$VERSION_NUMBER" "$RUNNER_TEMP"/release-assets/*.zip "$RUNNER_TEMP/release-assets/SHA256SUMS" \
-            --target "$GITHUB_SHA" --title "Literary Clock Ink v$VERSION_NUMBER" \
-            --notes "Basic image packages. Each ZIP contains one language and its manifest." "${extra[@]}"
+            --target "$GITHUB_SHA" --title "Literature Clock Ink v$VERSION_NUMBER" \
+            --notes "Includes the standalone KOReader plugin and basic image packages. Each image ZIP includes one language and the plugin." "${extra[@]}"

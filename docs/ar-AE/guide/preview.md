@@ -1,11 +1,3 @@
 # معاينة بايثون
 
-تعرض معاينة Python ملف PNG الفعلي بخطوط macOS. تحقّق منه قبل إنشاء المجموعة كاملة.
-
-```sh
-python3 clock.py preview
-```
-
-المعاينة على الويب تقريبية. استخدم معاينة بايثون للتحقق من ملف PNG الفعلي.
-
-[تصميم الساعة](/ar-AE/design-your-clock)
+[توليد الصور](/ar-AE/guide/generate#python-preview)

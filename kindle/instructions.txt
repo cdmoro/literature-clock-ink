@@ -2,14 +2,14 @@ Literature Clock - Kindle installation
 
 Prerequisite: KOReader must already be installed and working on your Kindle.
 
-1. Copy the LiteraryClock folder to the root of your Kindle storage.
-   If the folder has another name, rename it to LiteraryClock.
-   The file should end up at /mnt/us/LiteraryClock/player.conf.
+1. Copy the LiteratureClock folder to the root of your Kindle storage.
+   If the folder has another name, rename it to LiteratureClock.
+   The file should end up at /mnt/us/LiteratureClock/player.conf.
 
-2. Copy the literaryclock.koplugin folder to the plugins folder
+2. Copy the literatureclock.koplugin folder to the plugins folder
    inside your KOReader installation.
    For a typical Kindle installation, the destination is
-   /mnt/us/koreader/plugins/literaryclock.koplugin/.
+   /mnt/us/koreader/plugins/literatureclock.koplugin/.
 
 3. Safely eject the Kindle. Restart KOReader if it is already running
    so it can detect the plugin.

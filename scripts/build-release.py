@@ -1,4 +1,4 @@
-"""Build one downloadable ZIP per language from the basic release profile."""
+"""Build the KOReader plugin and one basic image ZIP per language."""
 import argparse
 import hashlib
 import json
@@ -25,21 +25,44 @@ def checksum(path):
             digest.update(block)
     return digest.hexdigest()
 
+def build_plugin(out, v):
+    archive = out / f"literatureclock-koplugin-v{v}.zip"
+    with tempfile.TemporaryDirectory(prefix="literatureclock-plugin-") as temp:
+        folder = Path(temp) / "literatureclock.koplugin"
+        clock.copy_koreader_plugin(folder)
+        with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as z:
+            for file in sorted(folder.rglob("*")):
+                if file.is_file():
+                    z.write(file, (Path(folder.name) / file.relative_to(folder)).as_posix())
+            z.write(ROOT / "kindle/plugin-readme.txt", "README.txt")
+    return archive
+
+def write_checksums(out, archives):
+    (out / "SHA256SUMS").write_text(
+        "".join(f"{checksum(p)}  {p.name}\n" for p in archives), encoding="utf-8")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "releases/basic.json")
     parser.add_argument("--out", type=Path, default=ROOT / "release-assets")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--plugin-only", action="store_true", help="Build only the KOReader plugin ZIP")
     args = parser.parse_args()
     v = version()
     project = clock.config.load(args.config, clock.LOCALES)
     locales = project["languages"]["locales"]
-    print(json.dumps({"version": v, "locales": locales, "images": 1440 * len(locales),
+    print(json.dumps({"version": v, "plugin": f"literatureclock-koplugin-v{v}.zip",
+                      "locales": [] if args.plugin_only else locales,
+                      "images": 0 if args.plugin_only else sum(
+                          sum(clock.variant_counts(loc, project["include_unsafe"])) for loc in locales),
                       "design": project["design"]}, ensure_ascii=False, indent=2), flush=True)
     if args.dry_run:
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    archives = []
+    archives = [build_plugin(args.out, v)]
+    if args.plugin_only:
+        write_checksums(args.out, archives)
+        return
     clock.IMAGE_ROOT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="release-", dir=clock.IMAGE_ROOT) as temp:
         for locale in locales:
@@ -54,10 +77,10 @@ def main():
                         z.write(file, str(Path(name) / file.relative_to(folder)))
                 z.writestr(name + "/README.txt",
                            "Literature Clock Ink\n\n"
-                           "Copy LiteraryClock to the Kindle storage root.\n"
-                           "Copy literaryclock.koplugin to the KOReader plugins folder.\n"
+                           "Copy LiteratureClock to the Kindle storage root.\n"
+                           "Copy literatureclock.koplugin to the KOReader plugins folder.\n"
                            "Restart KOReader and select Literature Clock.\n"
-                           "See LiteraryClock/manifest.json and the Kindle guide for details.\n")
+                           "See LiteratureClock/manifest.json and the Kindle guide for details.\n")
             if archive.stat().st_size >= 2 * 1024**3:
                 archive.unlink()
                 raise ValueError("El ZIP supera el límite de 2 GiB de GitHub Releases")
@@ -65,8 +88,7 @@ def main():
             # Free space before generating the next language.
             import shutil
             shutil.rmtree(folder)
-    (args.out / "SHA256SUMS").write_text(
-        "".join(f"{checksum(p)}  {p.name}\n" for p in archives), encoding="utf-8")
+    write_checksums(args.out, archives)
 
 if __name__ == "__main__":
     main()

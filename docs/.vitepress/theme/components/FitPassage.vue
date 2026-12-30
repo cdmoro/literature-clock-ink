@@ -22,9 +22,15 @@ onMounted(() => {
   observer = new ResizeObserver(schedule)
   if (area.value) observer.observe(area.value)
   document.fonts?.ready.then(schedule)
+  document.fonts?.addEventListener('loadingdone', schedule)
+  window.addEventListener('resize', schedule)
   schedule()
 })
-onBeforeUnmount(() => { observer?.disconnect(); cancelAnimationFrame(frame) })
+onBeforeUnmount(() => {
+  observer?.disconnect(); cancelAnimationFrame(frame)
+  document.fonts?.removeEventListener('loadingdone', schedule)
+  window.removeEventListener('resize', schedule)
+})
 watch(() => [props.parts, props.direction, props.family, props.alignment, props.bold], () => nextTick(schedule), { deep: true })
 </script>
 <template>
@@ -35,7 +41,7 @@ watch(() => [props.parts, props.direction, props.family, props.alignment, props.
   </div>
 </template>
 <style scoped>
-.passage-area{flex:1;min-height:0;min-width:0;display:flex;align-items:flex-start}
+.passage-area{flex:1;min-height:0;min-width:0;overflow:hidden;display:flex;align-items:flex-start}
 .passage{width:100%;line-height:1.2;font-weight:400;overflow-wrap:anywhere;text-align:start;font-size:16px}
 .highlight{color:var(--strong)}
 </style>

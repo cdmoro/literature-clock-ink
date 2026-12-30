@@ -1,0 +1,29 @@
+# 이미지 생성
+
+## 기본 디자인으로 생성
+
+기본 디자인으로 이미지를 생성하려면 프로젝트 폴더에서 이 명령을 실행하세요. 지정한 언어의 이미지가 분당 한 장씩 images/에 생성됩니다.
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales ko-KR
+```
+
+## 선택 사항 · 디자인 사용자 지정
+
+[시계 디자인하기](/ko-KR/design-your-clock)
+
+쇼케이스에서 디자인을 선택하고 명령을 복사하세요. 언어별로 매분 이미지가 생성됩니다.
+
+<a id="python-preview"></a>
+
+## Python 미리 보기
+
+Python 미리 보기는 컴퓨터에 설치된 글꼴로 PNG를 표시합니다. 전체 모음 생성 전에 확인하세요.
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C

@@ -1,0 +1,19 @@
+{
+  "en-GB": ["Error ", ": quote not found.", "Internet Explorer"],
+  "en-US": ["Error ", ": quote not found.", "Internet Explorer"],
+  "es-ES": ["Error ", ": cita no encontrada.", "Internet Explorer"],
+  "pt-PT": ["Erro ", ": citação não encontrada.", "Internet Explorer"],
+  "pt-BR": ["Erro ", ": citação não encontrada.", "Internet Explorer"],
+  "fr-FR": ["Erreur ", ": citation non trouvée.", "Internet Explorer"],
+  "it-IT": ["Errore ", ": citazione non trovata.", "Internet Explorer"],
+  "de-DE": ["Fehler ", ": Zitat nicht gefunden.", "Internet Explorer"],
+  "el-GR": ["Σφάλμα ", ": δεν βρέθηκε παράθεμα.", "Internet Explorer"],
+  "zh-CN": ["错误 ", "：未找到引文。", "Internet Explorer"],
+  "ru-RU": ["Ошибка ", ": цитата не найдена.", "Internet Explorer"],
+  "eo": ["Eraro ", ": citaĵo ne trovita.", "Internet Explorer"],
+  "ar-AE": ["خطأ ", ": لم يُعثر على اقتباس.", "Internet Explorer"],
+  "ja-JP": ["エラー ", "：引用文が見つかりません。", "Internet Explorer"],
+  "ko-KR": ["오류 ", ": 인용문을 찾을 수 없습니다.", "인터넷 익스플로러"],
+  "pl-PL": ["Błąd ", ": nie znaleziono cytatu.", "Internet Explorer"],
+  "he-IL": ["שגיאה ", ": הציטוט לא נמצא.", "Internet Explorer"]
+}

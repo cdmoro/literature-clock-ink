@@ -1,0 +1,19 @@
+{
+  "es-ES": ["Plugin de KOReader", "Los paquetes básicos de imágenes ya incluyen el plugin. Si generaste las imágenes con otra herramienta, descargá el ZIP independiente del plugin de la misma versión. Su README explica cómo organizar las imágenes y player.conf."],
+  "en-US": ["KOReader plugin", "Basic image packages already include the plugin. If you generated images with another tool, download the standalone plugin ZIP for the same version. Its README explains the image layout and player.conf."],
+  "en-GB": ["KOReader plugin", "Basic image packages already include the plugin. If you generated images with another tool, download the standalone plugin ZIP for the same version. Its README explains the image layout and player.conf."],
+  "de-DE": ["KOReader-Plugin", "Basispakete enthalten das Plugin bereits. Bei Bildern aus einem anderen Werkzeug lade das separate Plugin-ZIP derselben Version herunter. Die README erklärt die Bildstruktur und player.conf."],
+  "fr-FR": ["Extension KOReader", "Les packs d’images de base incluent déjà l’extension. Pour des images créées ailleurs, téléchargez le ZIP indépendant de la même version. Le README explique l’organisation et player.conf."],
+  "it-IT": ["Plugin KOReader", "I pacchetti base includono già il plugin. Per immagini create con altri strumenti, scarica lo ZIP separato della stessa versione. Il README spiega la struttura e player.conf."],
+  "pt-BR": ["Plugin do KOReader", "Os pacotes básicos já incluem o plugin. Se criou imagens em outra ferramenta, baixe o ZIP separado da mesma versão. O README explica a estrutura e o player.conf."],
+  "pt-PT": ["Plugin do KOReader", "Os pacotes básicos já incluem o plugin. Para imagens criadas noutra ferramenta, transfira o ZIP separado da mesma versão. O README explica a estrutura e o player.conf."],
+  "pl-PL": ["Wtyczka KOReader", "Pakiety podstawowe zawierają już wtyczkę. Jeśli obrazy powstały w innym narzędziu, pobierz osobny ZIP wtyczki tej samej wersji. README opisuje układ obrazów i player.conf."],
+  "ru-RU": ["Плагин KOReader", "Базовые пакеты уже содержат плагин. Для изображений из другого инструмента скачайте отдельный ZIP плагина той же версии. README описывает структуру и player.conf."],
+  "ar-AE": ["إضافة KOReader", "تتضمن حزم الصور الأساسية الإضافة بالفعل. للصور المولدة بأداة أخرى، نزّل ZIP المستقل للإضافة بالإصدار نفسه. يشرح README تنظيم الصور وplayer.conf."],
+  "he-IL": ["תוסף KOReader", "חבילות התמונות הבסיסיות כוללות את התוסף. לתמונות שנוצרו בכלי אחר הורידו את ZIP התוסף הנפרד באותה גרסה. ה-README מסביר את מבנה התמונות ו-player.conf."],
+  "ja-JP": ["KOReader プラグイン", "基本画像パッケージにはプラグインが含まれます。他のツールで生成した画像には同じバージョンの単独プラグイン ZIP を取得してください。README に画像構成と player.conf の説明があります。"],
+  "ko-KR": ["KOReader 플러그인", "기본 이미지 패키지에는 플러그인이 포함됩니다. 다른 도구로 생성한 이미지에는 같은 버전의 별도 플러그인 ZIP을 받으세요. README에 이미지 구조와 player.conf 설명이 있습니다."],
+  "zh-CN": ["KOReader 插件", "基础图片包已包含插件。使用其他工具生成图片时，请下载同版本的独立插件 ZIP。README 说明图片结构和 player.conf。"],
+  "el-GR": ["Πρόσθετο KOReader", "Τα βασικά πακέτα περιλαμβάνουν το πρόσθετο. Για εικόνες από άλλο εργαλείο, κατεβάστε το ξεχωριστό ZIP της ίδιας έκδοσης. Το README εξηγεί τη δομή και το player.conf."],
+  "eo": ["Kromprogramo por KOReader", "Bazaj bildpakaĵoj jam enhavas la kromprogramon. Por bildoj el alia ilo, elŝutu la apartan ZIP de la sama versio. La README klarigas la bildstrukturon kaj player.conf."]
+}

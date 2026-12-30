@@ -2,78 +2,54 @@
 
 ## Antaŭ ol komenci
 
-Vi bezonas Kindle kun funkcianta KOReader, USB-datumkablon kaj komputilon kun la projekto. Ŝargu Kindle kaj sekurkopiu personajn dosierojn.
+Necesas Kindle kun funkcianta KOReader, USB-datumkablo kaj komputilo. Ŝargu la Kindle kaj sekurkopiu viajn dosierojn.
 
-## Paŝo 1 · Elekti bildojn
+## Paŝo 1 · Akiri la bildojn
 
-[Komenci](/eo/guide/start)
+Elektu horloĝan dezajnon por krei kolekton aŭ elŝutu bildojn por uzi bazan pakaĵon. Kiam vi havas la dosierujojn LiteratureClock kaj literatureclock.koplugin, iru al paŝo 2.
 
-Prepari Python kaj dependecojn laŭ la unuaj paŝoj. Elektu la modelprofilon. Por Paperwhite 2 aŭ 3 ŝanĝu paperwhite-1 al paperwhite-2 aŭ paperwhite-3. Plena generado kreas 1 440 bildojn por ĉiu lingvo. Kontrolu liberan spacon.
+- [Desegni horloĝon](/eo/design-your-clock)
+- [Elŝuti bildojn](/eo/guide/releases)
 
-Oftaj distingivoj
-
-- Kindle Paperwhite 1 / 2 · 758 × 1024
-- Kindle Paperwhite 3 · 1072 × 1448
-
-[Desegni horloĝon](/eo/design-your-clock)
-
-```sh
-python3 clock.py --device paperwhite-1 sample --out kindle-preview --locales eo
-```
-
-[Python-antaŭrigardo](/eo/guide/preview)
-
-```sh
-python3 clock.py --device paperwhite-1 generate --locales eo --out LiteraryClock
-```
+::: info
+Se la kromprogramo estas aktuala, rekopiu ĝin nur post ĝisdatigo. Por instali aŭ ŝanĝi horloĝon kopiu ĝiajn bildojn kaj agordon.
+:::
 
 ## Paŝo 2 · Kopii al Kindle
 
-Konektu Kindle per USB kaj malfermu ĝian stokadon.
-
-Kopiu LiteraryClock al la radiko de Kindle. La dosiero estu ĉe /mnt/us/LiteraryClock/player.conf.
+Konektu Kindle per USB. Malfermu la elpakitan ZIP-dosierujon aŭ la eligan dosierujon de generado. Tie estas la du kopiotaj dosierujoj.
 
 ```text
-images/LiteraryClock/
-  instructions.txt
-  LiteraryClock/
+…/
+  LiteratureClock/
     play.sh
     player.conf
     manifest.json
     eo/
       0000.png
       ...
-  literaryclock.koplugin/
+  literatureclock.koplugin/
     main.lua
     _meta.lua
 ```
 
-## Tuŝa regado per KOReader
-
-Kopiu literaryclock.koplugin rekte al la plugins-dosierujo de KOReader. Elĵetu Kindle kaj restartigu KOReader. Elektu Literature Clock en la menuo. Tuŝu la ekranon por paŭzi, daŭrigi aŭ eliri. KUAL povas malfermi KOReader.
-
-<figure>
-  <img src="/kindle/koreader-clock-menu.png" alt="KOReader-menuo kun la antaŭa nomo." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>KOReader-menuo kun la antaŭa nomo.</figcaption>
-</figure>
-
 ```text
-/mnt/us/LiteraryClock/player.conf
-/mnt/us/koreader/plugins/literaryclock.koplugin/main.lua
+LiteratureClock/ → /mnt/us/LiteratureClock/
 ```
 
-## Ĉiutaga uzo
+Kopiu literatureclock.koplugin al koreader/plugins/ en la Kindle.
 
-Malfermu Literature Clock el la KOReader-menuo. La kromprogramo elektas bildon laŭ la Kindle-horo kaj ĝisdatigas ĝin ĉiuminute dum aktiva. Tuŝu por paŭzi, daŭrigi aŭ eliri. La komputilo povas esti malkonektita. Dormo povas interrompi ĝisdatigojn. Kontrolu ĉu la minuto ŝanĝiĝas.
+```text
+literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
+```
 
-<figure>
-  <img src="/kindle/paperwhite-1.jpg" alt="Kindle Paperwhite 1 montranta Literature Clock." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Kindle Paperwhite 1 montranta Literature Clock.</figcaption>
-</figure>
+## Paŝo 3 · Malfermi KOReader
 
-## Teni Kindle veka
+Sekure elĵetu Kindle el la komputilo. Malfermu KOReader el la hejma ekrano de Kindle. Se vi uzas KUAL, elektu KOReader tie. Se ĝi jam estis malfermita dum kopiado, fermu kaj remalfermu ĝin por trovi la kromprogramon.
 
-En KOReader malfermu Iloj (🔧) → Pliaj iloj → Keep alive. Tuŝu Stay alive por teni Kindle veka post fermo de la mesaĝo. Poste malfermu Literature Clock. Por restarigi normalan dormon malfermu Keep alive kaj elektu Close. Tio uzas pli da baterio. Se KOReader neatendite finiĝas, malfermu Keep alive kaj premu Close. Kontrolu ke la horo progresas sen tuŝo.
+## Paŝo 4 · Teni Kindle veka
+
+En KOReader malfermu Iloj (🔧) → Pliaj iloj → Keep alive. Tuŝu Stay alive por teni Kindle veka post fermo de la mesaĝo. Por restarigi normalan dormon malfermu Keep alive kaj elektu Close. Tio uzas pli da baterio. Se KOReader neatendite finiĝas, malfermu Keep alive kaj premu Close. Kontrolu ke la horo progresas sen tuŝo.
 
 <figure>
   <img src="/kindle/koreader-more-tools.png" alt="Malfermu More tools en la ilobreto." width="420" loading="lazy" style="max-width: 100%; height: auto;">
@@ -85,16 +61,27 @@ En KOReader malfermu Iloj (🔧) → Pliaj iloj → Keep alive. Tuŝu Stay alive
   <figcaption>Keep alive estas aktiva en la ilmenuo.</figcaption>
 </figure>
 
-## Agordi lingvojn
+## Paŝo 5 · Malfermi Literature Clock
 
-Kreu alian kolekton kun rotate por alternigi lingvojn. Konservu la nomon LiteraryClock ĉe Kindle.
+En la KOReader-menuo tuŝu Literature Clock. La horloĝo montras la bildon por la nuna Kindle-horo. Tuŝu la ekranon por paŭzi, daŭrigi aŭ eliri.
 
-```sh
-python3 clock.py --device paperwhite-1 generate --locales en-US ja-JP --mode rotate --out LiteraryClock-multi
-```
+<figure>
+  <img src="/kindle/koreader-clock-menu.png" alt="KOReader-menuo kun la antaŭa nomo." width="420" loading="lazy" style="max-width: 100%; height: auto;">
+  <figcaption>KOReader-menuo kun la antaŭa nomo.</figcaption>
+</figure>
 
-## Kontrolo kaj problemoj
+<figure>
+  <img src="/kindle/paperwhite-1.jpg" alt="Kindle Paperwhite 1 montranta Literature Clock." width="420" loading="lazy" style="max-width: 100%; height: auto;">
+  <figcaption>Kindle Paperwhite 1 montranta Literature Clock.</figcaption>
+</figure>
 
-Kontrolu LiteraryClock/player.conf kaj la bildojn ĉe la Kindle-radiko kaj la kromprogramon en KOReader plugins. Restartigu KOReader. Se la horo malĝustas kontrolu la aparatan horon en Kindle-agordoj. Se la bildo frostiĝas kontrolu dormon.
+Preta. La horloĝo funkcias sen konektita komputilo. Atendu kelkajn minutojn kaj kontrolu ke la horo progresas.
+
+<details>
+<summary>Kontrolo kaj problemoj</summary>
+
+Kontrolu LiteratureClock/player.conf kaj la bildojn ĉe la Kindle-radiko kaj la kromprogramon en KOReader plugins. Restartigu KOReader. Se la horo malĝustas kontrolu la aparatan horon en Kindle-agordoj. Se la bildo frostiĝas kontrolu dormon.
+
+</details>
 
 [Referenca lernilo · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)

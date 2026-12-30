@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import design_assets as assets
 from pathlib import Path
 
 LAYOUTS = {"vertical": (758, 1024), "horizontal": (1024, 758)}
@@ -36,7 +37,7 @@ def known_keys(value, allowed, name):
 
 def normalize_design(raw):
     d = object_value(raw, "design")
-    known_keys(d, ("layout", "width", "height", "header", "attribution", "ink", "highlight", "max_font_size", "font", "body_align", "font_weight", "theme", "display", "colors"), "design")
+    known_keys(d, ("layout", "width", "height", "header", "attribution", "ink", "highlight", "max_font_size", "font", "body_align", "font_weight", "theme", "display", "colors", "custom_font", "background_style", "background_photo", "border"), "design")
     layout = choice(d.get("layout", "vertical"), LAYOUTS, "layout")
     w, h = LAYOUTS[layout]
     w = number(d.get("width", w), 200, 4096, "width", True)
@@ -60,6 +61,19 @@ def normalize_design(raw):
         if value is not None and (not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value)):
             raise ValueError(f"colors.{key}: usá #RRGGBB o null")
         palette[key] = value.lower() if value else None
+    custom = d.get("custom_font")
+    if custom is not None:
+        custom = object_value(custom, "custom_font")
+        known_keys(custom, ("source", "value"), "custom_font")
+        source = choice(custom.get("source"), ("google", "local"), "custom_font.source")
+        value = custom.get("value")
+        pattern = r"[A-Za-z0-9][A-Za-z0-9 -]{0,79}" if source == "google" else r"[a-f0-9]{64}"
+        if not isinstance(value, str) or not re.fullmatch(pattern, value):
+            raise ValueError("custom_font.value inválido")
+        custom = {"source": source, "value": value}
+    photo = d.get("background_photo")
+    if photo is not None and (not isinstance(photo, str) or not re.fullmatch(r"[a-f0-9]{64}", photo)):
+        raise ValueError("background_photo inválido")
     ink = number(d.get("ink", .36), 0, .85, "ink")
     highlight = number(d.get("highlight", 0), 0, .85, "highlight")
     if highlight > ink:
@@ -67,6 +81,10 @@ def normalize_design(raw):
     return {
         "layout": layout, "width": w, "height": h,
         "font": choice(d.get("font", "serif"), FONTS, "font"),
+        "custom_font": custom,
+        "background_style": choice(d.get("background_style", "plain"), assets.BACKGROUNDS, "background_style"),
+        "background_photo": photo,
+        "border": choice(d.get("border", "none"), assets.BORDERS, "border"),
         "body_align": choice(d.get("body_align", "auto"), ("auto", *ALIGNS), "body_align"),
         "font_weight": choice(d.get("font_weight", "regular"), ("regular", "bold"), "font_weight"),
         "theme": choice(d.get("theme", "light"), THEMES, "theme"),

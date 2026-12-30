@@ -1,0 +1,29 @@
+# Bilder erzeugen
+
+## Mit dem Basisdesign erzeugen
+
+Führe diesen Befehl im Projektordner aus, um Bilder mit dem Standarddesign zu erzeugen. Für die gewählte Sprache entsteht pro Minute ein Bild in images/.
+
+Generation opens one temporary sample in your browser and prints its file path. Press Enter to continue; enter n to cancel and remove the sample. Use --no-review to skip this step.
+
+```sh
+python3 clock.py generate --locales de-DE
+```
+
+## Optional · Design anpassen
+
+[Uhr gestalten](/de-DE/design-your-clock)
+
+Wähle im Showcase ein Design und kopiere den Befehl. Pro Minute und Sprache wird ein Bild erstellt.
+
+<a id="python-preview"></a>
+
+## Python-Vorschau
+
+Die Python-Vorschau zeigt das PNG mit den auf deinem Computer installierten Schriften. Prüfe es vor der gesamten Erzeugung.
+
+```sh
+python3 clock.py preview
+```
+
+[http://127.0.0.1:8765](http://127.0.0.1:8765) · Ctrl+C
