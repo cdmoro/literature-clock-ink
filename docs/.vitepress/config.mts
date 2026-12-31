@@ -53,5 +53,10 @@ export default defineConfig({
   base: process.env.DOCS_BASE || '/',
   cleanUrls: true,
   locales,
-  themeConfig: { search: { provider: 'local' } }
+  themeConfig: {
+    search: { provider: 'local' },
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/cdmoro/literature-clock-ink' }
+    ]
+  }
 })
