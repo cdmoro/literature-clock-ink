@@ -113,12 +113,12 @@ def render_job(job):
         texture = ImageOps.colorize(texture, background, foreground)
         image = Image.blend(image, texture, .055)
     elif style != "plain":
-        strength = PAPER_TEXTURE_STRENGTH if style == "paper" else .075 if style == "botanical" else .055
+        strength = PAPER_TEXTURE_STRENGTH if style == "paper" else .10 if style == "botanical" else .075
         mask = assets.texture_mask(style, width, height).point(lambda v: round(v * strength))
         image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
     border = design.get("border", "none")
     if border in ("ornament", "deco"):
-        mask = assets.texture_mask(border, width, height, True).point(lambda v: round(v * .35))
+        mask = assets.texture_mask(border, width, height, True).point(lambda v: round(v * .50))
         image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
     draw = ImageDraw.Draw(image)
     if border in ("thin", "rounded", "double"):
