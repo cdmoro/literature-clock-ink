@@ -1,3 +1,3 @@
-# Предпросмотр Python
+# Интерактивный локальный предпросмотр
 
-[Создать изображения](/ru-RU/guide/generate#python-preview)
+[Создать изображения](/ru-RU/guide/generate#interactive-preview)

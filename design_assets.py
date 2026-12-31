@@ -15,7 +15,8 @@ ASSETS = ROOT / ".cache" / "design-assets"
 TEXTURES = ROOT / "assets" / "textures"
 GOOGLE_PRESETS = tuple(json.loads((ROOT / "google-font-presets.json").read_text(encoding="utf-8")))
 BACKGROUNDS = ("plain", "paper", "lines", "dots", "botanical", "waves", "landscape")
-BORDERS = ("none", "thin", "double", "ornament", "deco")
+BORDERS = ("none", "thin", "rounded", "double", "ornament", "deco")
+PAPER_TILE_SIZE = 128
 
 
 def save_asset(data, kind):
@@ -141,9 +142,11 @@ def texture_mask(name, width, height, frame=False):
     if name not in allowed:
         raise ValueError("Textura desconocida.")
     with Image.open(TEXTURES / (name + ".png")) as source:
-        alpha = source.getchannel("A")
+        alpha = source.getchannel("A") if "A" in source.getbands() else source.convert("L")
         size = (width, height)
         if name == "paper" and not frame:
+            if alpha.size != (PAPER_TILE_SIZE, PAPER_TILE_SIZE):
+                alpha = alpha.resize((PAPER_TILE_SIZE, PAPER_TILE_SIZE), Image.Resampling.LANCZOS)
             tile = Image.new("L", size)
             for y in range(0, height, alpha.height):
                 for x in range(0, width, alpha.width):

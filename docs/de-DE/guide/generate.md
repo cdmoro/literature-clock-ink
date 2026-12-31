@@ -16,11 +16,11 @@ python3 clock.py generate --locales de-DE
 
 Wähle im Showcase ein Design und kopiere den Befehl. Pro Minute und Sprache wird ein Bild erstellt.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Python-Vorschau
+## Interaktive lokale Vorschau
 
-Die Python-Vorschau zeigt das PNG mit den auf deinem Computer installierten Schriften. Prüfe es vor der gesamten Erzeugung.
+Zusätzlich zur schnellen Stichprobe bei `generate` öffnet `python3 clock.py preview` eine interaktive lokale Vorschau zum Ausprobieren der Einstellungen und Anzeigen des echten PNG.
 
 ```sh
 python3 clock.py preview

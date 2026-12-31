@@ -68,7 +68,7 @@ python3 clock.py generate --locales {code}
 
 {guide["generate"]}
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
 ## {ui["preview"]}
 
@@ -82,7 +82,7 @@ python3 clock.py preview
 """,
         "preview": f"""# {ui["preview"]}
 
-[{generate}]({prefix}/guide/generate#python-preview)
+[{generate}]({prefix}/guide/generate#interactive-preview)
 """,
     }
     for slug, content in pages.items():

@@ -1,3 +1,3 @@
-# Python-antaŭrigardo
+# Interaga loka antaŭrigardo
 
-[Generi bildojn](/eo/guide/generate#python-preview)
+[Generi bildojn](/eo/guide/generate#interactive-preview)

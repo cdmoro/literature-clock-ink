@@ -35,7 +35,7 @@ watch(() => [props.parts, props.direction, props.family, props.alignment, props.
 </script>
 <template>
   <div ref="area" class="passage-area">
-    <div ref="passage" class="passage" :dir="direction" :style="{ fontFamily: family, textAlign: alignment as any, fontWeight: bold ? 700 : 400 }">
+    <div ref="passage" class="passage" :dir="direction" :style="{ fontFamily: family, textAlign: alignment as any, fontWeight: bold ? 700 : 400, fontSynthesis: 'weight' }">
       <span>{{ parts[0] }}</span><span class="highlight">{{ parts[1] }}</span><span>{{ parts[2] }}</span>
     </div>
   </div>

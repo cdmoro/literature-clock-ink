@@ -16,11 +16,11 @@ python3 clock.py generate --locales pl-PL
 
 Wybierz projekt w showcase i skopiuj polecenie. Powstaje obraz na każdą minutę i język.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Podgląd Python
+## Interaktywny podgląd lokalny
 
-Podgląd Python pokazuje PNG z czcionkami zainstalowanymi na komputerze. Sprawdź go przed wygenerowaniem kolekcji.
+Oprócz szybkiej próbki w `generate` polecenie `python3 clock.py preview` otwiera interaktywny podgląd lokalny, w którym można sprawdzać ustawienia i oglądać rzeczywisty PNG.
 
 ```sh
 python3 clock.py preview

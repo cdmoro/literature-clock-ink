@@ -1,3 +1,3 @@
-# معاينة بايثون
+# معاينة تفاعلية محلية
 
-[توليد الصور](/ar-AE/guide/generate#python-preview)
+[توليد الصور](/ar-AE/guide/generate#interactive-preview)

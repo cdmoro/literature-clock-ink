@@ -49,7 +49,7 @@ def leaf(canvas, x, y, angle, length, breadth, width=.9):
 
 def paper_texture():
     """Periodic multiscale grain. Every noise layer wraps on both axes."""
-    size = 512
+    size = 128
     rng = random.Random(37)
     def noise(cols, rows, diagonal=False):
         grid = [[rng.uniform(-1, 1) for _ in range(cols)] for _ in range(rows)]
@@ -78,11 +78,11 @@ def paper_texture():
             i = y*size+x
             relief = height[i] - height[((y-1) % size)*size + (x-1) % size]
             pixels.append(max(0, min(255, round(125 + 105*height[i] + 42*relief))))
+    # A small, quantized grayscale tile is enough: the renderer uses only its
+    # alpha-like intensity and repeats it across the screen.
     alpha = Image.new("L", (size, size))
-    alpha.putdata(pixels)
-    tile = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    tile.putalpha(alpha)
-    tile.save(OUT / "paper.png", optimize=True)
+    alpha.putdata([round(value / 16) * 16 for value in pixels])
+    alpha.save(OUT / "paper.png", optimize=True)
 
 
 def make():

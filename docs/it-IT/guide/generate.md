@@ -16,11 +16,11 @@ python3 clock.py generate --locales it-IT
 
 Scegli un design nello showcase e copia il comando. Viene generata un’immagine per minuto e lingua.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Anteprima Python
+## Anteprima interattiva locale
 
-L’anteprima Python mostra il PNG con i caratteri installati sul computer. Verificalo prima di generare tutta la raccolta.
+Oltre al campione rapido di `generate`, `python3 clock.py preview` apre un’anteprima interattiva locale per provare le impostazioni e vedere il PNG effettivo.
 
 ```sh
 python3 clock.py preview

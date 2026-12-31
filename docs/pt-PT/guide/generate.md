@@ -16,11 +16,11 @@ python3 clock.py generate --locales pt-PT
 
 Escolha um desenho no showcase e copie o comando. É gerada uma imagem por minuto e idioma.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Pré-visualização Python
+## Pré-visualização interativa local
 
-A pré-visualização Python mostra o PNG com os tipos de letra instalados no computador. Verifique antes de gerar a coleção.
+Além da amostra rápida de `generate`, `python3 clock.py preview` abre uma pré-visualização interativa local para experimentar definições e ver o PNG real.
 
 ```sh
 python3 clock.py preview

@@ -1,3 +1,3 @@
-# Προεπισκόπηση Python
+# Διαδραστική τοπική προεπισκόπηση
 
-[Δημιουργία εικόνων](/el-GR/guide/generate#python-preview)
+[Δημιουργία εικόνων](/el-GR/guide/generate#interactive-preview)

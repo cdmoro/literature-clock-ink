@@ -1,0 +1,19 @@
+{
+  "ar-AE": {"font":"لإضافة خطوط Google Fonts أو ملفات محلية، راجع","background":"لاستخدام صورة خلفية محلية، راجع","link":"خيارات CLI","interfaceOnly":"لغة الواجهة فقط"},
+  "de-DE": {"font":"Weitere Google Fonts oder lokale Dateien findest du unter","background":"Ein eigenes Hintergrundbild ist unter","link":"den CLI-Optionen","interfaceOnly":"Nur die Sprache der Oberfläche"},
+  "el-GR": {"font":"Για επιπλέον γραμματοσειρές Google Fonts ή τοπικά αρχεία, δείτε","background":"Για δική σας εικόνα φόντου, δείτε","link":"τις επιλογές CLI","interfaceOnly":"Μόνο τη γλώσσα διεπαφής"},
+  "en-GB": {"font":"For additional Google Fonts or local font files, see","background":"For your own background image, see","link":"the CLI options","interfaceOnly":"Interface language only"},
+  "en-US": {"font":"For additional Google Fonts or local font files, see","background":"For your own background image, see","link":"the CLI options","interfaceOnly":"Interface language only"},
+  "eo": {"font":"Por pliaj Google Fonts aŭ lokaj tipardosieroj, vidu","background":"Por propra fonbildo, vidu","link":"la CLI-opciojn","interfaceOnly":"Nur la interfaca lingvo"},
+  "es-ES": {"font":"Para usar otra fuente de Google Fonts o un archivo local, consultá los","background":"Para usar una imagen propia como fondo, consultá los","link":"parámetros de CLI","interfaceOnly":"Solo idioma de la interfaz"},
+  "fr-FR": {"font":"Pour utiliser d’autres polices Google Fonts ou des fichiers locaux, consultez","background":"Pour utiliser votre propre image de fond, consultez","link":"les options CLI","interfaceOnly":"Langue de l’interface uniquement"},
+  "he-IL": {"font":"לשימוש בגופנים נוספים מ־Google Fonts או בקבצים מקומיים, ראו","background":"לשימוש בתמונת רקע משלכם, ראו","link":"את אפשרויות CLI","interfaceOnly":"שפת הממשק בלבד"},
+  "it-IT": {"font":"Per usare altri caratteri Google Fonts o file locali, consulta","background":"Per usare una tua immagine di sfondo, consulta","link":"le opzioni CLI","interfaceOnly":"Solo la lingua dell’interfaccia"},
+  "ja-JP": {"font":"他の Google Fonts やローカルフォントの指定方法は","background":"独自の背景画像の指定方法は","link":"CLI オプションを参照","interfaceOnly":"インターフェースの言語のみ"},
+  "ko-KR": {"font":"다른 Google Fonts나 로컬 글꼴 파일을 사용하려면","background":"사용자 지정 배경 이미지를 사용하려면","link":"CLI 옵션을 참고하세요","interfaceOnly":"인터페이스 언어만"},
+  "pl-PL": {"font":"Więcej czcionek Google Fonts i pliki lokalne opisują","background":"Własny obraz tła opisują","link":"opcje CLI","interfaceOnly":"Tylko język interfejsu"},
+  "pt-BR": {"font":"Para usar outras fontes do Google Fonts ou arquivos locais, consulte","background":"Para usar sua própria imagem de fundo, consulte","link":"as opções de CLI","interfaceOnly":"Só o idioma da interface"},
+  "pt-PT": {"font":"Para usar outros tipos de letra Google Fonts ou ficheiros locais, consulte","background":"Para usar a sua própria imagem de fundo, consulte","link":"as opções da CLI","interfaceOnly":"Só o idioma da interface"},
+  "ru-RU": {"font":"О других шрифтах Google Fonts и локальных файлах см. раздел","background":"О собственном фоновом изображении см. раздел","link":"параметров CLI","interfaceOnly":"Только язык интерфейса"},
+  "zh-CN": {"font":"如需使用其他 Google Fonts 字体或本地字体文件，请参阅","background":"如需使用自定义背景图片，请参阅","link":"CLI 选项","interfaceOnly":"仅选择界面语言"}
+}

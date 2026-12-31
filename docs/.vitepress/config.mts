@@ -3,6 +3,13 @@ import data from './i18n.json'
 import flowLabels from '../../scripts/guide-flow-labels.json'
 import groups from '../../scripts/navigation-groups.json'
 
+const cliLabels: Record<string, string> = {
+  'ar-AE':'خيارات CLI','de-DE':'CLI-Optionen','el-GR':'Επιλογές CLI','en-GB':'CLI options','en-US':'CLI options',
+  eo:'CLI-opcioj','es-ES':'Parámetros de CLI','fr-FR':'Options CLI','he-IL':'אפשרויות CLI','it-IT':'Opzioni CLI',
+  'ja-JP':'CLI オプション','ko-KR':'CLI 옵션','pl-PL':'Opcje CLI','pt-BR':'Opções de CLI','pt-PT':'Opções da CLI',
+  'ru-RU':'Параметры CLI','zh-CN':'CLI 选项'
+}
+
 const locales = Object.fromEntries(Object.entries(data).map(([id, entry]) => {
   const u = entry.ui
   const prefix = entry.route ? '/' + entry.route : ''
@@ -24,7 +31,8 @@ const locales = Object.fromEntries(Object.entries(data).map(([id, entry]) => {
         { text: u.guide, items: [
           { text: groups[id as keyof typeof groups][0], items: [
             { text: flowLabels[id as keyof typeof flowLabels][1], link: link('guide/environment') },
-            { text: flowLabels[id as keyof typeof flowLabels][2], link: link('guide/generate') }
+            { text: flowLabels[id as keyof typeof flowLabels][2], link: link('guide/generate') },
+            { text: cliLabels[id], link: link('guide/cli') }
           ] },
           { text: groups[id as keyof typeof groups][1], items: [
             { text: 'E-reader', link: link('guide/ereader') },

@@ -74,7 +74,7 @@ npm ci
 npm run docs:dev
 ```
 
-La web ofrece un diseñador interactivo con comandos copiables y guías en español e inglés. La vista del diseñador es aproximada. Para comprobar el PNG real usá `clock.py sample` o la vista local con `python3 clock.py preview`.
+La web ofrece un diseñador interactivo con comandos copiables y guías en español e inglés. La vista del diseñador es aproximada. `clock.py generate` muestra una imagen real antes de generar la colección; `python3 clock.py preview` abre una vista interactiva local para probar ajustes.
 
 ```sh
 npm run docs:build
@@ -120,10 +120,11 @@ Los CSV proceden de [Literature Clock](https://github.com/cdmoro/literature-cloc
 
 ## Color y releases
 
-El showcase permite elegir colores de texto, resaltado y fondo, y comparar la vista monocromática con la de color. La salida `--display color` conserva RGB para pantallas compatibles. `--display mono` convierte a grises. La simulación web es aproximada.
+El showcase permite elegir colores de texto, resaltado y fondo, y comparar la vista monocromática con la de color. Por defecto se genera una imagen por minuto (`--image-set one`). `--image-set all` guarda también las citas alternativas de cada minuto, para más variedad a cambio de un bundle más grande. `--display color` conserva RGB para pantallas compatibles. `--display mono` convierte a grises. `--mono-quality 1-8` configura los niveles de gris guardados (por defecto 8): 1 reduce más el tamaño y 8 conserva los 256 niveles. Antes de generar, el CLI estima el peso de las imágenes usando el conteo real de citas y las mediciones en `image-size-benchmarks.csv`; es una referencia basada en una cita representativa.
 
 ```sh
 python3 clock.py --display color --text-color '#17365d' --highlight-color '#c03d21' --background-color '#f7e8c5' generate --locales es-ES
+python3 clock.py generate --mono-quality 6 --locales es-ES
 ```
 
 `VERSION` controla la publicación. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes básicos está en `releases/basic.json`. Cada idioma se entrega en un ZIP que incluye el plugin. También se publica `literatureclock-koplugin-v<VERSION>.zip` por separado para imágenes generadas con otras herramientas. `SHA256SUMS` incluye todos los ZIP.
@@ -134,15 +135,23 @@ python3 scripts/build-release.py --out release-assets
 python3 scripts/build-release.py --plugin-only --out plugin-assets
 ```
 
+Para instalar una compilación del plugin directamente desde el proyecto, sin generar imágenes ni un ZIP, copiá la carpeta al Kindle conectado:
+
+```sh
+python3 scripts/build-release.py --plugin-folder /Volumes/Kindle/koreader/plugins
+```
+
+El comando actualiza `literatureclock.koplugin` en la carpeta indicada. Reiniciá KOReader después de copiarlo.
+
 El workflow genera los paquetes en Ubuntu e instala fuentes para la renderización. No usa artefactos temporales de Actions para almacenar los ZIP. Consultá las guías de releases en la web para límites y costos. No se ha ejecutado una publicación remota.
 
-## Vista previa de Python
+## Vista previa interactiva local
 
 ```sh
 python3 clock.py preview
 ```
 
-Abre un servidor local en http://127.0.0.1:8765. Renderiza el PNG con Pillow y las fuentes instaladas en el equipo. Sirve para comprobar la tipografía, el ajuste y los colores antes de generar la colección. La web VitePress ofrece una maqueta interactiva y comandos copiables.
+Abre un servidor local en http://127.0.0.1:8765. Renderiza el PNG con Pillow y las fuentes instaladas en el equipo. Sirve para explorar tipografías, fondos, bordes y colores en vivo. Para una revisión rápida del resultado final antes de crear la colección, usá `generate`, que muestra una imagen temporal y espera confirmación.
 
 La documentación está disponible en los idiomas del reloj. Las guías se generan desde `docs/.vitepress/i18n.json` mediante `python3 scripts/update-doc-locales.py`. Las guías principales en español e inglés se mantienen por separado.
 

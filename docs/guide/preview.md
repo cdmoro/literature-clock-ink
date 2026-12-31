@@ -1,3 +1,3 @@
-# Vista previa de Python
+# Vista previa interactiva local
 
-[Generar imágenes](/guide/generate#python-preview)
+[Generar imágenes](/guide/generate#interactive-preview)

@@ -5,31 +5,38 @@ local ButtonDialog = require("ui/widget/buttondialog")
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local Screen = require("device").screen
-local lfs = require("lfs")
-local _ = require("gettext")
 
 -- Keep generated images separate from the plugin so they can be replaced.
 local ROOT = "/mnt/us/LiteratureClock"
 
 local labels = {
-    ["es-ES"] = {"Iniciar reloj", "Pausar", "Reanudar", "Salir", "Cerrar menú", "No se encontraron las imágenes del reloj."},
-    ["en-US"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found."},
-    ["en-GB"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found."},
-    ["de-DE"] = {"Uhr starten", "Pausieren", "Fortsetzen", "Beenden", "Menü schließen", "Uhrbilder fehlen."},
-    ["fr-FR"] = {"Démarrer l’horloge", "Pause", "Reprendre", "Quitter", "Fermer le menu", "Images de l’horloge introuvables."},
-    ["it-IT"] = {"Avvia orologio", "Pausa", "Riprendi", "Esci", "Chiudi menu", "Immagini dell’orologio mancanti."},
-    ["pt-BR"] = {"Iniciar relógio", "Pausar", "Retomar", "Sair", "Fechar menu", "Imagens do relógio não encontradas."},
-    ["pt-PT"] = {"Iniciar relógio", "Pausar", "Retomar", "Sair", "Fechar menu", "Imagens do relógio não encontradas."},
-    ["pl-PL"] = {"Uruchom zegar", "Pauza", "Wznów", "Wyjdź", "Zamknij menu", "Brak obrazów zegara."},
-    ["ru-RU"] = {"Запустить часы", "Пауза", "Продолжить", "Выход", "Закрыть меню", "Изображения часов не найдены."},
-    ["ar-AE"] = {"تشغيل الساعة", "إيقاف مؤقت", "استئناف", "خروج", "إغلاق القائمة", "صور الساعة غير موجودة."},
-    ["he-IL"] = {"הפעלת השעון", "השהיה", "המשך", "יציאה", "סגירת תפריט", "תמונות השעון לא נמצאו."},
-    ["ja-JP"] = {"時計を開始", "一時停止", "再開", "終了", "メニューを閉じる", "時計の画像が見つかりません。"},
-    ["ko-KR"] = {"시계 시작", "일시 정지", "재개", "종료", "메뉴 닫기", "시계 이미지를 찾을 수 없습니다."},
-    ["zh-CN"] = {"启动时钟", "暂停", "继续", "退出", "关闭菜单", "找不到时钟图片。"},
-    ["el-GR"] = {"Έναρξη ρολογιού", "Παύση", "Συνέχιση", "Έξοδος", "Κλείσιμο μενού", "Δεν βρέθηκαν εικόνες ρολογιού."},
-    ["eo"] = {"Lanĉi horloĝon", "Paŭzi", "Daŭrigi", "Eliri", "Fermi menuon", "Bildoj de la horloĝo mankas."},
+    ["es-ES"] = {"Iniciar reloj", "Pausar", "Reanudar", "Salir", "Cerrar menú", "No se encontraron las imágenes del reloj.", "Cambiar reloj", "Anterior", "Siguiente", "Cerrar", "Elegir un reloj", "Literature Clock", "No hay relojes instalados."},
+    ["en-US"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
+    ["en-GB"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
+    ["de-DE"] = {"Uhr starten", "Pausieren", "Fortsetzen", "Beenden", "Menü schließen", "Uhrbilder fehlen.", "Uhr wechseln", "Zurück", "Weiter", "Schließen", "Uhr auswählen", "Literature Clock", "Keine Uhren installiert."},
+    ["fr-FR"] = {"Démarrer l’horloge", "Pause", "Reprendre", "Quitter", "Fermer le menu", "Images de l’horloge introuvables.", "Changer d’horloge", "Précédent", "Suivant", "Fermer", "Choisir une horloge", "Literature Clock", "Aucune horloge installée."},
+    ["it-IT"] = {"Avvia orologio", "Pausa", "Riprendi", "Esci", "Chiudi menu", "Immagini dell’orologio mancanti.", "Cambia orologio", "Precedente", "Successivo", "Chiudi", "Scegli un orologio", "Literature Clock", "Nessun orologio installato."},
+    ["pt-BR"] = {"Iniciar relógio", "Pausar", "Retomar", "Sair", "Fechar menu", "Imagens do relógio não encontradas.", "Trocar relógio", "Anterior", "Próximo", "Fechar", "Escolher relógio", "Literature Clock", "Nenhum relógio instalado."},
+    ["pt-PT"] = {"Iniciar relógio", "Pausar", "Retomar", "Sair", "Fechar menu", "Imagens do relógio não encontradas.", "Mudar de relógio", "Anterior", "Seguinte", "Fechar", "Escolher relógio", "Literature Clock", "Nenhum relógio instalado."},
+    ["pl-PL"] = {"Uruchom zegar", "Pauza", "Wznów", "Wyjdź", "Zamknij menu", "Brak obrazów zegara.", "Zmień zegar", "Wstecz", "Dalej", "Zamknij", "Wybierz zegar", "Literature Clock", "Brak zainstalowanych zegarów."},
+    ["ru-RU"] = {"Запустить часы", "Пауза", "Продолжить", "Выход", "Закрыть меню", "Изображения часов не найдены.", "Сменить часы", "Назад", "Далее", "Закрыть", "Выберите часы", "Literature Clock", "Нет установленных часов."},
+    ["ar-AE"] = {"تشغيل الساعة", "إيقاف مؤقت", "استئناف", "خروج", "إغلاق القائمة", "صور الساعة غير موجودة.", "تغيير الساعة", "السابق", "التالي", "إغلاق", "اختيار ساعة", "Literature Clock", "لا توجد ساعات مثبتة."},
+    ["he-IL"] = {"הפעלת השעון", "השהיה", "המשך", "יציאה", "סגירת תפריט", "תמונות השעון לא נמצאו.", "החלפת שעון", "הקודם", "הבא", "סגירה", "בחירת שעון", "Literature Clock", "לא הותקנו שעונים."},
+    ["ja-JP"] = {"時計を開始", "一時停止", "再開", "終了", "メニューを閉じる", "時計の画像が見つかりません。", "時計を変更", "前へ", "次へ", "閉じる", "時計を選択", "Literature Clock", "時計がインストールされていません。"},
+    ["ko-KR"] = {"시계 시작", "일시 정지", "재개", "종료", "메뉴 닫기", "시계 이미지를 찾을 수 없습니다.", "시계 변경", "이전", "다음", "닫기", "시계 선택", "Literature Clock", "설치된 시계가 없습니다."},
+    ["zh-CN"] = {"启动时钟", "暂停", "继续", "退出", "关闭菜单", "找不到时钟图片。", "切换时钟", "上一页", "下一页", "关闭", "选择时钟", "Literature Clock", "未安装时钟。"},
+    ["el-GR"] = {"Έναρξη ρολογιού", "Παύση", "Συνέχιση", "Έξοδος", "Κλείσιμο μενού", "Δεν βρέθηκαν εικόνες ρολογιού.", "Αλλαγή ρολογιού", "Προηγούμενο", "Επόμενο", "Κλείσιμο", "Επιλογή ρολογιού", "Literature Clock", "Δεν υπάρχουν εγκατεστημένα ρολόγια."},
+    ["eo"] = {"Lanĉi horloĝon", "Paŭzi", "Daŭrigi", "Eliri", "Fermi menuon", "Bildoj de la horloĝo mankas.", "Ŝanĝi horloĝon", "Antaŭa", "Sekva", "Fermi", "Elekti horloĝon", "Literature Clock", "Neniu horloĝo instalita."},
 }
+
+local function deviceTexts()
+    local language = G_reader_settings and G_reader_settings:readSetting("language") or "en"
+    language = tostring(language):lower():gsub("_", "-")
+    for locale, texts in pairs(labels) do
+        if locale:lower() == language or locale:sub(1, 2):lower() == language:sub(1, 2) then return texts end
+    end
+    return labels["en-US"]
+end
 
 local function readConfig(root)
     local file = io.open(root .. "/player.conf", "r")
@@ -47,7 +54,7 @@ local function readConfig(root)
     return { mode = mode, locales = locales, root = root }
 end
 
-local function imagePath(config, date)
+local function imagePaths(config, date)
     local index = 1
     if config.mode == "rotate" then
         index = (date.hour * 60 + date.min) % #config.locales + 1
@@ -72,10 +79,31 @@ local function imagePath(config, date)
     local seed = ((date.year * 366 + (date.yday or 1)) * 1440 + minute) % 2147483647
     seed = (seed * 48271) % 2147483647
     seed = (seed * 48271) % 2147483647
-    local variant = seed % count + 1
-    local suffix = "-" .. variant
-    return string.format("%s/%s/%02d%02d%s.png", config.root, locale, date.hour, date.min, suffix)
+    local base = string.format("%s/%s/%02d%02d", config.root, locale, date.hour, date.min)
+    local paths = {}
+    local first = seed % count + 1
+    for offset = 0, count - 1 do
+        local variant = (first - 1 + offset) % count + 1
+        paths[#paths + 1] = base .. "-" .. variant .. ".png"
+    end
+    -- Older collections used an unnumbered image for the first quote.
+    if count == 1 then paths[#paths + 1] = base .. ".png" end
+    return paths
 end
+
+local function findImage(config, date)
+    local paths = imagePaths(config, date)
+    for _, path in ipairs(paths) do
+        local file = io.open(path, "rb")
+        if file then
+            file:close()
+            return path, paths[1]
+        end
+    end
+    return nil, paths[1]
+end
+
+local installedClocks, chooseClock
 
 local ClockView = InputContainer:extend{
     covers_fullscreen = true,
@@ -105,16 +133,23 @@ end
 
 function ClockView:refresh(initial)
     local date = os.date("*t")
-    local path = imagePath(self.config, date)
-    if path == self.current_path then return end
-    local file = io.open(path, "rb")
-    if not file then
-        self.running = false
-        UIManager:close(self)
-        UIManager:show(InfoMessage:new{ text = self.texts[6] .. "\n" .. path })
+    local path, missing = findImage(self.config, date)
+    local target = path or ("missing:" .. missing)
+    if path and target == self.current_path then return end
+    if not path then
+        if target == self.current_path and self.missing_message then return end
+        if self[1] then self[1]:free(); self[1] = nil end
+        if not self.missing_message then
+            self.missing_message = InfoMessage:new{ text = self.texts[6] .. "\n" .. missing }
+            UIManager:show(self.missing_message)
+        end
+        self.current_path = target
         return
     end
-    file:close()
+    if self.missing_message then
+        UIManager:close(self.missing_message)
+        self.missing_message = nil
+    end
     if self[1] then self[1]:free() end
     self[1] = ImageWidget:new{
         file = path,
@@ -123,7 +158,9 @@ function ClockView:refresh(initial)
         scale_factor = 0,
     }
     self.current_path = path
-    if not initial then UIManager:setDirty(self, "partial") end
+    -- Force a full first paint: older e-ink devices can otherwise show the
+    -- previous screen until a later partial refresh happens.
+    UIManager:setDirty(self, initial and "flashui" or "ui")
 end
 
 function ClockView:showControls()
@@ -135,7 +172,7 @@ function ClockView:showControls()
         self.menu_open = false
     end
     dialog = ButtonDialog:new{
-        title = "Literature Clock",
+        title = self.texts[12],
         buttons = {
             {{ text = self.running and self.texts[2] or self.texts[3], callback = function()
                 self.running = not self.running
@@ -152,6 +189,12 @@ function ClockView:showControls()
                 dismiss()
                 UIManager:close(self)
             end }},
+            {{ text = self.texts[7], callback = function()
+                dismiss()
+                UIManager:close(self)
+                local clocks = installedClocks()
+                if #clocks > 0 then chooseClock(clocks, 1) end
+            end }},
             {{ text = self.texts[5], callback = dismiss }},
         },
         dismissable = false,
@@ -166,6 +209,13 @@ function ClockView:onCloseWidget()
         self[1]:free()
         self[1] = nil
     end
+    if self.missing_message then
+        UIManager:close(self.missing_message)
+        self.missing_message = nil
+    end
+    -- The clock covers the full screen; repaint the interface underneath it
+    -- with a full e-ink refresh when the clock is closed or switched.
+    UIManager:setDirty(nil, "full")
 end
 
 local LiteratureClock = WidgetContainer:extend{ name = "literatureclock" }
@@ -176,7 +226,7 @@ end
 
 -- Each collection owns its player.conf and locale folders. The original
 -- root-level collection remains usable for installations made before clocks/.
-local function installedClocks()
+installedClocks = function()
     local clocks = {}
     local function add(root, fallback)
         local config = readConfig(root)
@@ -184,16 +234,18 @@ local function installedClocks()
         local name = fallback
         clocks[#clocks + 1] = { name = name, config = config }
     end
-    add(ROOT, _("Default clock"))
+    add(ROOT, "Default clock")
     local directory = ROOT .. "/clocks"
-    if lfs.attributes(directory, "mode") == "directory" then
+    -- Discover collections without LuaFileSystem, which is not bundled by
+    -- every KOReader build. A directory listing is enough; readConfig filters
+    -- out entries that are not clock collections.
+    local pipe = io.popen('ls -1 "' .. directory .. '" 2>/dev/null')
+    if pipe then
         local names = {}
-        for name in lfs.dir(directory) do
-            if name ~= "." and name ~= ".." and
-                lfs.attributes(directory .. "/" .. name, "mode") == "directory" then
-                names[#names + 1] = name
-            end
+        for name in pipe:lines() do
+            if name ~= "." and name ~= ".." then names[#names + 1] = name end
         end
+        pipe:close()
         table.sort(names)
         for _, name in ipairs(names) do
             local readable = name:gsub("[-_]+", " "):match("^%s*(.-)%s*$")
@@ -204,20 +256,13 @@ local function installedClocks()
 end
 
 local function openClock(config)
-    local path = imagePath(config, os.date("*t"))
-    local file = io.open(path, "rb")
-    if not file then
-        UIManager:show(InfoMessage:new{ text = labels[config.locales[1]][6] .. "\n" .. path })
-        return
-    end
-    file:close()
     UIManager:show(ClockView:new{
         config = config,
-        texts = labels[config.locales[1]],
+        texts = deviceTexts(),
     })
 end
 
-local function chooseClock(clocks, page)
+chooseClock = function(clocks, page)
     -- Page the list so it also fits small e-ink screens.
     local per_page = 6
     local dialog
@@ -231,31 +276,31 @@ local function chooseClock(clocks, page)
     end
     local navigation = {}
     if page > 1 then
-        navigation[#navigation + 1] = { text = _("Previous"), callback = function()
+        navigation[#navigation + 1] = { text = deviceTexts()[8], callback = function()
             UIManager:close(dialog)
             chooseClock(clocks, page - 1)
         end }
     end
     if page * per_page < #clocks then
-        navigation[#navigation + 1] = { text = _("Next"), callback = function()
+        navigation[#navigation + 1] = { text = deviceTexts()[9], callback = function()
             UIManager:close(dialog)
             chooseClock(clocks, page + 1)
         end }
     end
     if #navigation > 0 then buttons[#buttons + 1] = navigation end
-    buttons[#buttons + 1] = {{ text = _("Close"), callback = function() UIManager:close(dialog) end }}
-    dialog = ButtonDialog:new{ title = _("Choose a clock"), buttons = buttons }
+    buttons[#buttons + 1] = {{ text = deviceTexts()[10], callback = function() UIManager:close(dialog) end }}
+    dialog = ButtonDialog:new{ title = deviceTexts()[11], buttons = buttons }
     UIManager:show(dialog)
 end
 
 function LiteratureClock:addToMainMenu(items)
     items.literatureclock = {
-        text = "Literature Clock",
+        text = deviceTexts()[12],
         callback = function()
             local clocks = installedClocks()
             if #clocks == 0 then
                 UIManager:show(InfoMessage:new{
-                    text = "Literature Clock: " .. ROOT .. "/clocks/",
+                    text = deviceTexts()[13] .. "\n" .. ROOT .. "/clocks/",
                 })
             elseif #clocks == 1 then
                 openClock(clocks[1].config)

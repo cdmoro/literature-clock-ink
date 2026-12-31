@@ -47,8 +47,14 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "release-assets")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--plugin-only", action="store_true", help="Build only the KOReader plugin ZIP")
+    parser.add_argument("--plugin-folder", type=Path,
+                        help="Copy only literatureclock.koplugin to this destination")
     args = parser.parse_args()
     v = version()
+    if args.plugin_folder:
+        clock.copy_koreader_plugin(args.plugin_folder / "literatureclock.koplugin")
+        print(args.plugin_folder / "literatureclock.koplugin")
+        return
     project = clock.config.load(args.config, clock.LOCALES)
     locales = project["languages"]["locales"]
     print(json.dumps({"version": v, "plugin": f"literatureclock-koplugin-v{v}.zip",

@@ -1,3 +1,3 @@
-# Python-Vorschau
+# Interaktive lokale Vorschau
 
-[Bilder erzeugen](/de-DE/guide/generate#python-preview)
+[Bilder erzeugen](/de-DE/guide/generate#interactive-preview)

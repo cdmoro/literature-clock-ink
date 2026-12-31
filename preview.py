@@ -30,17 +30,21 @@ def review_image(project, legacy=None):
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
         url = f"http://127.0.0.1:{server.server_port}/sample.png"
-        print(f"Review image: {url}")
-        print(f"Image file: {image}")
-        print("Opening the image in your browser...")
+        print()
+        print(clock.terminal_style("╭─ Image review ─────────────────╮", "1;35"))
+        print(clock.terminal_style("│ Preview: ", "1") + clock.terminal_style(url, "36;4"))
+        print(clock.terminal_style("│ File:    ", "2") + str(image))
         try:
             try:
-                webbrowser.open(url)
+                opened = webbrowser.open(url)
             except OSError:
-                print("Could not open the browser automatically; use the review link above.")
-            answer = input("Continue with generation? [Y/n] ").strip().lower()
+                opened = False
+            if not opened:
+                print(clock.terminal_style("│ Browser did not open; use the preview link or open the image file.", "33"))
+            print(clock.terminal_style("╰────────────────────────────────╯", "35"))
+            answer = input(clock.terminal_style("Continue with generation? [Y/n] ", "1;32")).strip().lower()
             if answer in {"n", "no"}:
-                print("Generation cancelled; temporary sample removed.")
+                print(clock.terminal_style("Generation cancelled; temporary sample removed.", "33"))
                 return False
             return True
         except (KeyboardInterrupt, EOFError):

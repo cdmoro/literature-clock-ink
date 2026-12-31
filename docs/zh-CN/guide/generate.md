@@ -16,11 +16,11 @@ python3 clock.py generate --locales zh-CN
 
 在展示页选择设计并复制命令。每种语言每分钟生成一张图像。
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Python 预览
+## 本地交互式预览
 
-Python 预览使用电脑上安装的字体显示 PNG。生成整个合集前请先检查。
+除了 `generate` 的快速样图，`python3 clock.py preview` 还会打开本地交互式预览，供你调整设置并查看实际 PNG。
 
 ```sh
 python3 clock.py preview

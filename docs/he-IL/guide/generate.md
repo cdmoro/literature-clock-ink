@@ -16,11 +16,11 @@ python3 clock.py generate --locales he-IL
 
 בחרו עיצוב בחלון ההדגמה והעתיקו את הפקודה. נוצרת תמונה לכל דקה ושפה.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## תצוגת Python
+## תצוגה מקדימה מקומית אינטראקטיבית
 
-התצוגה המקדימה של Python מציגה את ה-PNG בגופנים המותקנים במחשב. בדקו לפני יצירת האוסף כולו.
+בנוסף לדוגמה המהירה של `generate`, הפקודה `python3 clock.py preview` פותחת תצוגה מקדימה מקומית ואינטראקטיבית לניסוי הגדרות ולצפייה ב־PNG בפועל.
 
 ```sh
 python3 clock.py preview

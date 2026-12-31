@@ -16,11 +16,11 @@ python3 clock.py generate --locales ja-JP
 
 ショーケースでデザインを選び、コマンドをコピーします。言語ごとに毎分の画像を生成します。
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Python プレビュー
+## ローカルの対話型プレビュー
 
-Python プレビューは端末にあるフォントで PNG を表示します。全画像を生成する前に確認してください。
+`generate` の簡易サンプルに加えて、`python3 clock.py preview` は設定を試して実際の PNG を確認できるローカルの対話型プレビューを開きます。
 
 ```sh
 python3 clock.py preview

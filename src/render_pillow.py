@@ -8,6 +8,8 @@ import unicodedata
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps, features
 import design_assets as assets
 
+PAPER_TEXTURE_STRENGTH = .10
+
 
 @lru_cache(maxsize=256)
 def custom_font_at(path, size):
@@ -111,7 +113,7 @@ def render_job(job):
         texture = ImageOps.colorize(texture, background, foreground)
         image = Image.blend(image, texture, .055)
     elif style != "plain":
-        strength = .12 if style == "paper" else .055
+        strength = PAPER_TEXTURE_STRENGTH if style == "paper" else .075 if style == "botanical" else .055
         mask = assets.texture_mask(style, width, height).point(lambda v: round(v * strength))
         image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
     border = design.get("border", "none")
@@ -119,10 +121,14 @@ def render_job(job):
         mask = assets.texture_mask(border, width, height, True).point(lambda v: round(v * .35))
         image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
     draw = ImageDraw.Draw(image)
-    if border in ("thin", "double"):
+    if border in ("thin", "rounded", "double"):
         edge = tuple(round(a * .65 + b * .35) for a, b in zip(background, foreground))
         inset = max(6, round(min(width, height) * .018))
-        draw.rectangle((inset, inset, width-inset-1, height-inset-1), outline=edge, width=1)
+        box = (inset, inset, width-inset-1, height-inset-1)
+        if border == "rounded":
+            draw.rounded_rectangle(box, radius=round(min(width, height) * .02), outline=edge, width=1)
+        else:
+            draw.rectangle(box, outline=edge, width=1)
         if border == "double":
             inset += max(3, round(min(width, height) * .005))
             draw.rectangle((inset, inset, width-inset-1, height-inset-1), outline=edge, width=1)
@@ -196,19 +202,22 @@ def render_job(job):
 
     content = header.get("content")
     if design and content != "none":
-        label = {"time": job["time"], "locale": locale, "language": job.get("localeName", locale),
-                 "time_locale": job["time"] + " · " + locale,
-                 "time_language": job["time"] + " · " + job.get("localeName", locale)}.get(content, header.get("text", ""))
-        for key, value in {"time": job["time"], "locale": locale, "language": job.get("localeName", locale)}.items():
+        header_y = height * (.055 if border != "none" else .035)
+        hour, minute = map(int, job["time"].split(":"))
+        shown_time = f"{hour % 12 or 12}:{minute:02d} {'AM' if hour < 12 else 'PM'}" if header.get("time_format", "24") == "12" else job["time"]
+        label = {"time": shown_time, "locale": locale, "language": job.get("localeName", locale),
+                 "time_locale": shown_time + " · " + locale,
+                 "time_language": shown_time + " · " + job.get("localeName", locale)}.get(content, header.get("text", ""))
+        for key, value in {"time": shown_time, "locale": locale, "language": job.get("localeName", locale)}.items():
             label = label.replace("{{" + key + "}}", value)
         size = max(14, round(min(width, height) * .045))
         parts = label.split("||") if content == "text" else [label]
         if len(parts) == 2:
             half = (span - 12) // 2
-            text_block(parts[0].strip(), left, height * .035, half, size, foreground, "left")
-            text_block(parts[1].strip(), left + half + 12, height * .035, half, size, foreground, "right")
+            text_block(parts[0].strip(), left, header_y, half, size, foreground, "left")
+            text_block(parts[1].strip(), left + half + 12, header_y, half, size, foreground, "right")
         else:
-            text_block(label, left, height * .035, span, size, foreground, header.get("align", "center"))
+            text_block(label, left, header_y, span, size, foreground, header.get("align", "center"))
     elif not design and reference:
         text_block(job["time"], left, 36, span, 30, foreground)
 
@@ -278,7 +287,7 @@ def render_job(job):
     credit = ", ".join(filter(None, (title, author)))
     if design:
         style = attribution.get("style")
-        values = (author, title) if style == "author_title" else (title, author) if style == "title_author" else (credit,) if style == "inline" else ()
+        values = (author, title) if style == "author_title" else (title, author) if style == "title_author" else (credit,) if style == "inline" else (author,) if style == "author" else (title,) if style == "title" else ()
         for index, value in enumerate(values):
             text_block(value, left, height * (.82 + index * .055), span, max(14, round(min(width, height) * .05)),
                        foreground, attribution.get("align", "right"), max_height=height * .055)

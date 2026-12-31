@@ -6,9 +6,11 @@ from functools import lru_cache
 import hashlib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import sys
+import time
 
 from PIL import Image
 import project_config as config
@@ -22,6 +24,12 @@ LOCALE_NAMES = json.loads((ROOT / "locale-names.json").read_text(encoding="utf-8
 LOCALES = sorted(p.name[7:-4] for p in (ROOT / "quotes").glob("quotes.*.csv"))
 FOOTER_STYLES = ("inline", "stacked", "centered", "split", "reference", "reference-landscape")
 INCLUDE_UNSAFE = False
+
+def terminal_style(text, code):
+    """Apply ANSI styling only when stdout is a colour-capable terminal."""
+    if sys.stdout.isatty() and not os.environ.get("NO_COLOR"):
+        return f"\033[{code}m{text}\033[0m"
+    return text
 
 def clean_text(value):
     value = html.unescape(value or "")
@@ -181,7 +189,19 @@ def render(jobs):
         render_job(job)
         path = Path(job["path"])
         with Image.open(path) as image:
-            output = image.convert("RGB" if job.get("design", {}).get("display") == "color" else "L")
+            if job.get("design", {}).get("display") == "color":
+                output = image.convert("RGB")
+            else:
+                grayscale = image.convert("L")
+                quality = job.get("design", {}).get("mono_quality", 8)
+                if quality < 8:
+                    # Quantize without dithering to avoid speckled text edges.
+                    output = grayscale.quantize(
+                        colors=1 << quality,
+                        method=Image.Quantize.FASTOCTREE,
+                        dither=Image.Dither.NONE)
+                else:
+                    output = grayscale
             output.save(path, optimize=True)
 
 @lru_cache(maxsize=1)
@@ -262,7 +282,7 @@ def clock_folder_name(name):
     return name
 
 
-def generate(project, out, overwrite=False, legacy_style=None, clock_name=None):
+def generate(project, out, overwrite=False, legacy_style=None, clock_name=None, image_set="one"):
     warn_font_coverage(project, legacy_style)
     out = image_output(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -289,21 +309,78 @@ def generate(project, out, overwrite=False, legacy_style=None, clock_name=None):
     shutil.copyfile(ROOT / "kindle/play.sh", assets / "play.sh")
     copy_koreader_plugin(out / "literatureclock.koplugin")
     shutil.copyfile(ROOT / "kindle/instructions.txt", out / "instructions.txt")
-    for loc in project["languages"]["locales"]:
+    locales = project["languages"]["locales"]
+    locale_jobs = []
+    total = 0
+    for loc in locales:
         folder = assets / loc
         folder.mkdir(exist_ok=True)
         counts = variant_counts(loc, project["include_unsafe"])
+        if image_set == "one":
+            counts = [1] * len(counts)
         pending = []
         for t, count in zip(times(), counts):
             for variant in range(count):
                 path = folder / image_name(t, variant)
                 if overwrite or not path.exists():
                     pending.append(make_job(loc, t, path, project, legacy_style, variant))
+        locale_jobs.append((loc, folder, counts, pending))
+        total += len(counts) if overwrite else sum(counts)
+
+    started = time.monotonic()
+    completed = total - sum(len(pending) for _, _, _, pending in locale_jobs)
+    percent = int(completed * 100 / total) if total else 100
+    rendered = 0
+    for locale_index, (loc, folder, counts, pending) in enumerate(locale_jobs, start=1):
+        locale_total = sum(counts)
+        locale_completed = locale_total - len(pending)
+        if locale_index > 1 and pending:
+            print(flush=True)
         for i in range(0, len(pending), 50):
             render(pending[i:i+50])
-            print(loc, min(i+50, len(pending)), "/", len(pending), flush=True)
+            batch_size = min(50, len(pending) - i)
+            completed += batch_size
+            locale_completed += batch_size
+            rendered += batch_size
+            percent = completed * 100 / total if total else 100
+            elapsed = time.monotonic() - started
+            rate = rendered / elapsed if elapsed else 0
+            remaining = (total - completed) / rate if rate > 0 else 0
+            minutes, seconds = divmod(int(remaining + 0.5), 60)
+            eta = f"{minutes}m {seconds:02d}s" if minutes else f"{seconds}s"
+            print(f"[{locale_index}/{len(locales)}] {loc} {locale_completed} / {locale_total} "
+                  f"({percent:.1f}% - ETA {eta})", flush=True)
         (folder / "counts.txt").write_text("".join(f"{n}\n" for n in counts), encoding="utf-8")
     return out
+
+def estimate_bundle(project, legacy_style=None, image_set="one"):
+    """Estimate PNG payload using checked-in render measurements and real quote counts."""
+    import csv
+    table = ROOT / "image-size-benchmarks.csv"
+    rows = list(csv.DictReader(table.open(encoding="utf-8")))
+    design = project["design"]
+    key = (design.get("font", "serif"), design.get("background_style", "plain"), design.get("border", "none"),
+           design.get("display", "mono"), str(design.get("mono_quality", 8)))
+    row = next((r for r in rows if (r["font"], r["background"], r["border"], r["display"], r["quality"]) == key), None)
+    if row is None and key[3] == "mono":
+        quality = int(key[4])
+        low = next((r for r in rows if (r["font"], r["background"], r["border"], r["display"], r["quality"]) == (*key[:4], str(quality - 1))), None)
+        high = next((r for r in rows if (r["font"], r["background"], r["border"], r["display"], r["quality"]) == (*key[:4], str(quality + 1))), None)
+        if low and high:
+            interpolated = round((int(low["bytes"]) + int(high["bytes"])) / 2)
+            row = {"bytes": str(interpolated)}
+    if row is None:
+        row = next(r for r in rows if (r["font"], r["background"], r["border"], r["display"], r["quality"]) == ("serif", "plain", "none", "mono", "8"))
+    per_image = int(row["bytes"])
+    count = sum(sum(1 if image_set == "one" else n for n in variant_counts(loc, project["include_unsafe"])) for loc in project["languages"]["locales"])
+    total = count * per_image
+    print()
+    print(terminal_style("╭─ Literary Clock · Generation ─╮", "1;36"), flush=True)
+    print(terminal_style("│ Image size estimate", "1") +
+          f": {total / 1024 / 1024:.1f} MiB ({count:,} PNG; about {per_image / 1024:.1f} KiB each).", flush=True)
+    print("│ Estimate covers images; the final package also includes supporting files.", flush=True)
+    print(terminal_style("╰───────────────────────────────╯", "36"), flush=True)
+    return total
 
 def variant_counts(locale, include_unsafe=False):
     variants = quote_variants(locale, include_unsafe)
@@ -338,11 +415,14 @@ def main():
     parser.add_argument("--font-weight", choices=("regular", "bold"))
     parser.add_argument("--theme", choices=config.THEMES)
     parser.add_argument("--display", choices=config.DISPLAYS)
+    parser.add_argument("--mono-quality", type=int, choices=range(1, 9), metavar="1-8",
+                        help="Niveles de gris monocromos (1 ahorra más; 8 conserva todos; por defecto 8)")
     parser.add_argument("--text-color")
     parser.add_argument("--highlight-color")
     parser.add_argument("--background-color")
     parser.add_argument("--header", choices=config.HEADERS)
     parser.add_argument("--header-align", choices=config.ALIGNS)
+    parser.add_argument("--time-format", choices=("12", "24"), help="Formato de hora en la cabecera")
     parser.add_argument("--header-text")
     parser.add_argument("--attribution", choices=config.ATTRIBUTIONS)
     parser.add_argument("--attribution-align", choices=config.ALIGNS)
@@ -354,13 +434,43 @@ def main():
         p = sub.add_parser(name)
         p.add_argument("--locales", nargs="+", help="Códigos de idioma o all")
         p.add_argument("--mode", choices=["single", "fixed", "rotate"])
+        if name == "generate":
+            p.add_argument("--image-set", choices=("all", "one"), default="one", help="Por defecto una imagen por minuto; all conserva todas las citas disponibles")
+        # Accept design switches on either side of the subcommand. Suppressed
+        # subparser defaults preserve values supplied before the subcommand.
+        p.add_argument("--device", choices=DEVICES, default=argparse.SUPPRESS)
+        p.add_argument("--layout", choices=config.LAYOUTS, default=argparse.SUPPRESS)
+        p.add_argument("--width", type=int, default=argparse.SUPPRESS)
+        p.add_argument("--height", type=int, default=argparse.SUPPRESS)
+        p.add_argument("--font", choices=config.FONTS, default=argparse.SUPPRESS)
+        font_source = p.add_mutually_exclusive_group()
+        font_source.add_argument("--google-font", default=argparse.SUPPRESS)
+        font_source.add_argument("--local-font", type=Path, default=argparse.SUPPRESS)
+        p.add_argument("--background-style", choices=assets.BACKGROUNDS, default=argparse.SUPPRESS)
+        p.add_argument("--background-photo", type=Path, default=argparse.SUPPRESS)
+        p.add_argument("--border", choices=assets.BORDERS, default=argparse.SUPPRESS)
+        p.add_argument("--body-align", choices=("auto", *config.ALIGNS), default=argparse.SUPPRESS)
+        p.add_argument("--font-weight", choices=("regular", "bold"), default=argparse.SUPPRESS)
+        p.add_argument("--theme", choices=config.THEMES, default=argparse.SUPPRESS)
+        p.add_argument("--display", choices=config.DISPLAYS, default=argparse.SUPPRESS)
+        p.add_argument("--text-color", default=argparse.SUPPRESS)
+        p.add_argument("--highlight-color", default=argparse.SUPPRESS)
+        p.add_argument("--background-color", default=argparse.SUPPRESS)
+        p.add_argument("--header", choices=config.HEADERS, default=argparse.SUPPRESS)
+        p.add_argument("--header-align", choices=config.ALIGNS, default=argparse.SUPPRESS)
+        p.add_argument("--header-text", default=argparse.SUPPRESS)
+        p.add_argument("--attribution", choices=config.ATTRIBUTIONS, default=argparse.SUPPRESS)
+        p.add_argument("--attribution-align", choices=config.ALIGNS, default=argparse.SUPPRESS)
+        p.add_argument("--mono-quality", type=int, choices=range(1, 9), metavar="1-8",
+                       default=argparse.SUPPRESS,
+                       help="Niveles de gris monocromos (por defecto 8)")
         if name == "sample":
             p.add_argument("--out", type=Path, help="Carpeta dentro de images/ (por defecto samples)")
             p.add_argument("--time", default="12:00")
         elif name == "generate":
             p.add_argument("--out", type=Path, help="Carpeta dentro de images/")
             p.add_argument("--overwrite", action="store_true")
-            p.add_argument("--clock-name", help="Carpeta del reloj dentro de LiteratureClock/clocks/")
+            p.add_argument("--clock-name", help="Nombre para instalar este reloj junto a otros en LiteratureClock/clocks/")
             p.add_argument("--no-review", action="store_true", help="Genera la colección sin revisar una imagen de muestra")
         elif name == "export":
             p.add_argument("--out", type=Path, default=ROOT / "catalogue.json")
@@ -371,7 +481,16 @@ def main():
     p.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
     try:
+        raw_config = json.loads(args.config.read_text(encoding="utf-8"))
+        lang_config = raw_config.get("languages", {}) if isinstance(raw_config, dict) else {}
+        auto_locale = isinstance(lang_config, dict) and lang_config.get("locales", ["auto"]) == ["auto"]
         project = config.load(args.config, LOCALES)
+        if auto_locale and getattr(args, "locales", None) is None and args.command in ("sample", "generate", "export", "frame"):
+            selected, system_tag, matched = config.detect_locale(LOCALES)
+            if matched:
+                print(f"Using system locale: {selected}")
+            else:
+                print(f"System locale {system_tag} is not supported; using {selected}.")
         design = project["design"]
         if args.device:
             device = DEVICES[args.device]
@@ -388,6 +507,8 @@ def main():
                 design[key] = value
                 if key == "font":
                     design["custom_font"] = None
+        if args.mono_quality is not None:
+            design["mono_quality"] = args.mono_quality
         if args.google_font:
             design["custom_font"] = {"source": "google", "value": args.google_font}
         if args.local_font:
@@ -403,7 +524,7 @@ def main():
             value = getattr(args, key + "_color")
             if value is not None:
                 design["colors"][key] = value
-        for key, value in (("content", args.header), ("align", args.header_align), ("text", args.header_text)):
+        for key, value in (("content", args.header), ("align", args.header_align), ("text", args.header_text), ("time_format", args.time_format)):
             if value is not None:
                 design["header"][key] = value
         if args.attribution is not None:
@@ -435,10 +556,11 @@ def main():
                     for loc in project["languages"]["locales"]])
             print(folder)
         elif args.command == "generate":
+            estimate_bundle(project, legacy, args.image_set)
             from preview import review_image
             if not args.no_review and not review_image(project, legacy):
                 return
-            print(generate(project, generation_output(args.out, project, legacy), args.overwrite, legacy, args.clock_name).resolve())
+            print(generate(project, generation_output(args.out, project, legacy), args.overwrite, legacy, args.clock_name, args.image_set).resolve())
         elif args.command == "frame":
             loc = choose_locale(args.time, project["languages"]["locales"], project["languages"]["mode"])
             folder = image_output(args.dir) if args.dir is not None else default_output(project, legacy)

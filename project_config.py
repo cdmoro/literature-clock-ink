@@ -1,6 +1,8 @@
 """Validation and normalization of portable clock project configurations."""
 import hashlib
 import json
+import locale
+import os
 import re
 import design_assets as assets
 from pathlib import Path
@@ -8,7 +10,7 @@ from pathlib import Path
 LAYOUTS = {"vertical": (758, 1024), "horizontal": (1024, 758)}
 HEADERS = ("none", "time", "locale", "language", "time_locale", "time_language", "text")
 ALIGNS = ("left", "center", "right")
-ATTRIBUTIONS = ("none", "author_title", "title_author", "inline")
+ATTRIBUTIONS = ("none", "author_title", "title_author", "inline", "author", "title")
 FONTS = ("serif", "sans", "monospace")
 THEMES = ("light", "dark")
 DISPLAYS = ("mono", "color")
@@ -35,9 +37,41 @@ def known_keys(value, allowed, name):
     if extra:
         raise ValueError(f"{name}: campos desconocidos: {', '.join(sorted(extra))}")
 
+def detect_locale(available):
+    """Return the best supported locale for the current OS, plus detection details."""
+    candidates = []
+    for key in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "LANG"):
+        candidates.extend(os.environ.get(key, "").split(":"))
+    try:
+        detected = locale.getlocale(locale.LC_MESSAGES)[0]
+        if detected:
+            candidates.append(detected)
+    except (AttributeError, locale.Error, ValueError):
+        pass
+
+    for candidate in candidates:
+        tag = candidate.split(".", 1)[0].split("@", 1)[0].replace("_", "-").strip()
+        if not tag or tag.lower() in {"c", "posix"}:
+            continue
+        exact = next((item for item in available if item.lower() == tag.lower()), None)
+        if exact:
+            return exact, tag, True
+        language = tag.split("-", 1)[0].lower()
+        same_language = next((item for item in available if item.split("-", 1)[0].lower() == language), None)
+        if same_language:
+            return same_language, tag, True
+
+    english = next((item for item in available if item.lower() == "en-gb"), None)
+    if english is None:
+        english = next((item for item in available if item.split("-", 1)[0].lower() == "en"), None)
+    if english is None:
+        english = available[0]
+    system_tag = next((c.split(".", 1)[0].split("@", 1)[0].replace("_", "-") for c in candidates if c.strip()), "unknown")
+    return english, system_tag, False
+
 def normalize_design(raw):
     d = object_value(raw, "design")
-    known_keys(d, ("layout", "width", "height", "header", "attribution", "ink", "highlight", "max_font_size", "font", "body_align", "font_weight", "theme", "display", "colors", "custom_font", "background_style", "background_photo", "border"), "design")
+    known_keys(d, ("layout", "width", "height", "header", "attribution", "ink", "highlight", "max_font_size", "font", "body_align", "font_weight", "theme", "display", "mono_quality", "colors", "custom_font", "background_style", "background_photo", "border"), "design")
     layout = choice(d.get("layout", "vertical"), LAYOUTS, "layout")
     w, h = LAYOUTS[layout]
     w = number(d.get("width", w), 200, 4096, "width", True)
@@ -46,7 +80,7 @@ def normalize_design(raw):
         raise ValueError("Las dimensiones no coinciden con el layout")
     header = object_value(d.get("header", {}), "header")
     attribution = object_value(d.get("attribution", {}), "attribution")
-    known_keys(header, ("content", "align", "text"), "header")
+    known_keys(header, ("content", "align", "text", "time_format"), "header")
     known_keys(attribution, ("style", "align"), "attribution")
     label = header.get("text", "")
     if not isinstance(label, str) or len(label) > 120:
@@ -88,10 +122,13 @@ def normalize_design(raw):
         "body_align": choice(d.get("body_align", "auto"), ("auto", *ALIGNS), "body_align"),
         "font_weight": choice(d.get("font_weight", "regular"), ("regular", "bold"), "font_weight"),
         "theme": choice(d.get("theme", "light"), THEMES, "theme"),
-        "display": choice(d.get("display", "mono"), DISPLAYS, "display"), "colors": palette,
+        "display": choice(d.get("display", "mono"), DISPLAYS, "display"),
+        "mono_quality": number(d.get("mono_quality", 8), 1, 8, "mono_quality", True),
+        "colors": palette,
         "header": {"content": choice(header.get("content", "time"), HEADERS, "header.content"),
-                   "align": choice(header.get("align", "center"), ALIGNS, "header.align"), "text": label},
-        "attribution": {"style": choice(attribution.get("style", "author_title"), ATTRIBUTIONS, "attribution.style"),
+                   "align": choice(header.get("align", "center"), ALIGNS, "header.align"), "text": label,
+                   "time_format": choice(header.get("time_format", "24"), ("12", "24"), "header.time_format")},
+        "attribution": {"style": choice(attribution.get("style", "title_author"), ATTRIBUTIONS, "attribution.style"),
                         "align": choice(attribution.get("align", "right"), ALIGNS, "attribution.align")},
         "ink": ink, "highlight": highlight,
         "max_font_size": number(d.get("max_font_size", 160), 16, 300, "max_font_size", True)
@@ -108,7 +145,9 @@ def normalize(raw, available):
     lang = object_value(p.get("languages", {}), "languages")
     known_keys(lang, ("mode", "locales"), "languages")
     mode = choice(lang.get("mode", "single"), ("single", "rotate"), "languages.mode")
-    locales = lang.get("locales", ["es-ES"])
+    locales = lang.get("locales", ["auto"])
+    if locales == ["auto"]:
+        locales = [detect_locale(available)[0]]
     if not isinstance(locales, list) or not locales or any(not isinstance(x, str) or x not in available for x in locales):
         raise ValueError("languages.locales debe contener idiomas disponibles")
     if len(set(locales)) != len(locales):

@@ -16,11 +16,11 @@ python3 clock.py generate --locales ko-KR
 
 쇼케이스에서 디자인을 선택하고 명령을 복사하세요. 언어별로 매분 이미지가 생성됩니다.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Python 미리 보기
+## 로컬 대화형 미리 보기
 
-Python 미리 보기는 컴퓨터에 설치된 글꼴로 PNG를 표시합니다. 전체 모음 생성 전에 확인하세요.
+`generate`의 빠른 샘플 외에도 `python3 clock.py preview`를 실행하면 설정을 시험하고 실제 PNG를 확인할 수 있는 로컬 대화형 미리 보기가 열립니다.
 
 ```sh
 python3 clock.py preview

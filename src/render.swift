@@ -152,22 +152,23 @@ func render(_ job: Job) throws {
                 .replacingOccurrences(of: "{{language}}", with: job.localeName ?? job.locale)
         }
         let fontSize = max(14, CGFloat(min(width, height)) * 0.045)
-        func drawHeader(_ value: String, _ align: String, _ x: CGFloat, _ w: CGFloat) {
+        func drawHeader(_ value: String, _ align: String, _ x: CGFloat, _ w: CGFloat, y: CGFloat) {
             let p = NSMutableParagraphStyle()
             p.alignment = alignment(align)
             p.lineBreakMode = .byTruncatingTail
             let text = NSAttributedString(string: value, attributes: [
                 .font: fontFor(job.locale, fontSize), .foregroundColor: foreground, .paragraphStyle: p
             ])
-            drawText(text, in: NSRect(x: x, y: CGFloat(height) * 0.035, width: w, height: CGFloat(height) * 0.10))
+            drawText(text, in: NSRect(x: x, y: y, width: w, height: CGFloat(height) * 0.10))
         }
         let sides = design.header.content == "text" ? label.components(separatedBy: "||") : [label]
+        let headerY = CGFloat(height) * (design.border == "none" ? 0.035 : 0.055)
         if sides.count == 2 {
             let half = (textWidth - 12) / 2
-            drawHeader(sides[0].trimmingCharacters(in: .whitespaces), "left", left, half)
-            drawHeader(sides[1].trimmingCharacters(in: .whitespaces), "right", left + half + 12, half)
+            drawHeader(sides[0].trimmingCharacters(in: .whitespaces), "left", left, half, y: headerY)
+            drawHeader(sides[1].trimmingCharacters(in: .whitespaces), "right", left + half + 12, half, y: headerY)
         } else {
-            drawHeader(label, design.header.align, left, textWidth)
+            drawHeader(label, design.header.align, left, textWidth, y: headerY)
         }
     } else if design == nil && reference {
         let p = NSMutableParagraphStyle()
@@ -302,6 +303,10 @@ func render(_ job: Job) throws {
             fitted(author, y: creditTop + creditHeight)
         case "inline":
             fitted(creditText, y: creditTop)
+        case "author":
+            fitted(author, y: creditTop)
+        case "title":
+            fitted(title, y: creditTop)
         default: break
         }
     } else {

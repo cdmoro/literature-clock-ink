@@ -1,7 +1,8 @@
 export type SavedFont = { key: string; source: 'google' | 'local'; name: string }
 
-export function googleCss(name: string) {
-  return 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(name).replace(/%20/g, '+') + '&display=swap'
+export function googleCss(name: string, includeBold = false) {
+  const family = encodeURIComponent(name).replace(/%20/g, '+')
+  return 'https://fonts.googleapis.com/css2?family=' + family + (includeBold ? ':wght@400;700' : '') + '&display=swap'
 }
 
 export function fontFile(key: string, file?: File): Promise<ArrayBuffer | undefined> {

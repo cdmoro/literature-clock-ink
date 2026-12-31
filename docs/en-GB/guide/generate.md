@@ -16,11 +16,11 @@ python3 clock.py generate --locales en-GB
 
 Choose a design in the showcase and copy the command. It generates one image per minute and language.
 
-<a id="python-preview"></a>
+<a id="interactive-preview"></a>
 
-## Python preview
+## Interactive local preview
 
-The Python preview shows the PNG using the fonts installed on your computer. Check it before generating the full collection.
+Alongside the quick sample in `generate`, `python3 clock.py preview` opens an interactive local preview for trying settings and viewing the actual PNG.
 
 ```sh
 python3 clock.py preview

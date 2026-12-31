@@ -10,6 +10,8 @@ import FitPassage from './FitPassage.vue'
 import { googleCss, cssCoverage, type SavedFont } from '../customFonts'
 import { designLabel, artLabel } from '../designLabels'
 import localeCharacters from '../locale-characters.json'
+import cliHints from '../../cli-hints.json'
+import sizeEstimates from '../size-estimates.json'
 
 const props = withDefaults(defineProps<{ lang?: string }>(), { lang: 'es-ES' })
 type Entry = { native: string; route: string; lang: string; dir: string; ui: Record<string,string> }
@@ -45,35 +47,68 @@ const sizeValid = computed(() => {
 const centered = ref(false), bold = ref(false)
 const bodyAlign = computed(() => centered.value ? 'center' : 'auto')
 const header = ref('time'), headerText = ref('')
-const headerAlign = ref('center'), attribution = ref('title_author'), creditAlign = ref('right')
-const mode = ref('single'), locale = ref(props.lang), selected = ref([props.lang])
-const inspect = ref(props.lang), custom = ref(false)
+const headerAlign = ref('center'), timeFormat = ref('24'), attribution = ref('title_author'), creditAlign = ref('right')
+const selected = ref([props.lang])
+const mode = computed(() => selected.value.length > 1 ? 'rotate' : 'single')
+const custom = ref(false)
+const themeMode = computed({
+  get: () => custom.value ? 'color' : theme.value,
+  set: (value: string) => {
+    custom.value = value === 'color'
+    if (value === 'light' || value === 'dark') theme.value = value
+  }
+})
 type Palette = [string,string,string]
 const palettes: Palette[] = [
   ['#17365d','#c03d21','#f7e8c5'], ['#253b31','#a33b20','#e4ecdb'],
-  ['#e8d9b5','#ffffff','#17212d'], ['#424242','#000000','#ffffff'],
+  ['#e8d9b5','#ffffff','#17212d'], ['#145b63','#c7462d','#f3d9a3'],
   ['#ead9e8','#ffcc80','#241b35'], ['#70425c','#a31550','#fce8f2']
 ]
 const colors = ref<Palette>([...palettes[0]])
+const activePalette = computed(() => palettes.findIndex(palette => palette.every((color, index) => color.toLowerCase() === colors.value[index].toLowerCase())))
 function applyPalette(p: Palette) { colors.value = [...p]; custom.value = true }
+const cliDocLink = computed(() => withBase((languages[props.lang].route ? '/' + languages[props.lang].route : '') + '/guide/cli'))
+const cliHint = computed(() => (cliHints as Record<string, {font: string; background: string; link: string; interfaceOnly: string}>)[props.lang] || (cliHints as Record<string, {font: string; background: string; link: string; interfaceOnly: string}>)['en-US'])
+const fontHint = computed(() => cliHint.value.font)
+const backgroundHint = computed(() => cliHint.value.background)
+const languagePicker = ref<HTMLDetailsElement | null>(null)
+const fontPicker = ref<HTMLDetailsElement | null>(null)
+function closePickersOutside(event: PointerEvent) {
+  const target = event.target as Node
+  if (languagePicker.value && !languagePicker.value.contains(target)) languagePicker.value.open = false
+  if (fontPicker.value && !fontPicker.value.contains(target)) fontPicker.value.open = false
+}
 function label(l: string) {
   try { return new Intl.DisplayNames([props.lang], { type: 'language' }).of(l) + ' · ' + l }
   catch { return languages[l]?.native || l }
+}
+function flagCode(l: string) {
+  const region = l.split('-')[1]?.toUpperCase()
+  return region && /^[A-Z]{2}$/.test(region) ? region.toLowerCase() : ''
 }
 const paletteStyle = computed(() => {
   const [ink,strong,paper] = custom.value ? colors.value : theme.value === 'dark'
     ? ['#a3a3a3','#ffffff','#000000'] : ['#707070','#000000','#ffffff']
   return { '--ink': ink, '--strong': strong, '--paper': paper, '--decoration': custom.value ? ink : theme.value === 'dark' ? '#ffffff' : '#000000' }
 })
-watch(selected, list => { if (!list.includes(inspect.value)) inspect.value = list[0] || props.lang }, { deep: true })
-watch(mode, value => {
-  if (value === 'rotate') {
-    if (!selected.value.includes(locale.value)) selected.value = [locale.value, ...selected.value]
-    inspect.value = locale.value
-  }
-})
-const active = computed(() => mode.value === 'single' ? locale.value : selected.value.includes(inspect.value) ? inspect.value : selected.value[0] || locale.value)
+const active = computed(() => selected.value[0] || props.lang)
+const selectedSummary = computed(() => selected.value.length
+  ? selected.value.map(label).join(', ')
+  : t('languages'))
+function toggleLanguage(locale: string) {
+  if (selected.value.includes(locale)) {
+    if (selected.value.length > 1) selected.value = selected.value.filter(value => value !== locale)
+  } else selected.value = [...selected.value, locale]
+}
+function selectAllLanguages() {
+  const first = selected.value[0] || props.lang
+  selected.value = [first, ...locales.filter(locale => locale !== first)]
+}
+function selectInterfaceLanguage() {
+  selected.value = [props.lang]
+}
 const sample = computed(() => data['12:00'][active.value])
+const shownTime = computed(() => timeFormat.value === '12' ? '12:00 PM' : '12:00')
 const direction = computed<'rtl'|'ltr'>(() => languages[active.value].dir as 'rtl'|'ltr')
 const parts = computed(() => {
   const s = sample.value
@@ -82,7 +117,7 @@ const parts = computed(() => {
 })
 function expandHeader(value: string) {
   return value.replace(/\{\{time\}\}|\{\{locale\}\}|\{\{language\}\}/g, token => (({
-    '{{time}}': '12:00', '{{locale}}': active.value, '{{language}}': languages[active.value].native
+    '{{time}}': shownTime.value, '{{locale}}': active.value, '{{language}}': languages[active.value].native
   } as Record<string, string>)[token] || token))
 }
 const headerSides = computed(() => header.value === 'text' && headerText.value.split('||').length === 2
@@ -90,11 +125,11 @@ const headerSides = computed(() => header.value === 'text' && headerText.value.s
 const headerValid = computed(() => header.value !== 'text' || headerText.value.split('||').length <= 2)
 const head = computed(() => {
   switch (header.value) {
-    case 'time': return '12:00'
+    case 'time': return shownTime.value
     case 'locale': return active.value
     case 'language': return languages[active.value].native
-    case 'time_locale': return '12:00 · ' + active.value
-    case 'time_language': return '12:00 · ' + languages[active.value].native
+    case 'time_locale': return shownTime.value + ' · ' + active.value
+    case 'time_language': return shownTime.value + ' · ' + languages[active.value].native
     case 'text': return expandHeader(headerText.value)
     default: return ''
   }
@@ -105,7 +140,6 @@ const textureFiles = import.meta.glob<string>('../../../../assets/textures/*.png
 function textureUrl(name: string) { return textureFiles['../../../../assets/textures/' + name + '.png'] }
 const presets = fontPresets
 const library = ref<SavedFont[]>(presets.map(name => ({key: 'google:' + name, source: 'google', name})))
-const googleName = ref('')
 const fontNotice = ref('')
 const fontLoading = ref(false)
 const fontFailed = ref(false)
@@ -115,10 +149,13 @@ const cssCache = new Map<string, Promise<string>>()
 function cachedGoogleCss(name: string) {
   let request = cssCache.get(name)
   if (!request) {
-    request = fetch(googleCss(name)).then(r => {
+    request = fetch(googleCss(name, true)).then(r => {
+      if (!r.ok) throw Error('Google Fonts weights')
+      return r.text()
+    }).catch(() => fetch(googleCss(name)).then(r => {
       if (!r.ok) throw Error('Google Fonts')
       return r.text()
-    }).catch(error => { cssCache.delete(name); throw error })
+    })).catch(error => { cssCache.delete(name); throw error })
     cssCache.set(name, request)
   }
   return request
@@ -126,7 +163,35 @@ function cachedGoogleCss(name: string) {
 const coverage = ref<((char: string) => boolean) | null>(null)
 const ready = ref(false)
 const customFamily = ref('')
+const background = ref('plain'), border = ref('none')
+const imageSet = ref('one'), monoQuality = ref(8)
+const estimateData = sizeEstimates as {measurements: Record<string,number>; counts: Record<string,{one:number;all:number}>}
 const chosenFont = computed(() => library.value.find(f => f.key === font.value))
+const bundleEstimate = computed(() => {
+  const estimatedFont = chosenFont.value ? 'serif' : font.value
+  const display = custom.value ? 'color' : 'mono'
+  const quality = custom.value ? 8 : monoQuality.value
+  const key = [estimatedFont, background.value, border.value, display, quality].join('|')
+  const perImage = estimateData.measurements[key] || estimateData.measurements['serif|plain|none|mono|8']
+  const count = selected.value.reduce((sum, locale) => sum + (estimateData.counts[locale]?.[imageSet.value as 'one'|'all'] || 0), 0)
+  const bytes = count * perImage
+  const number = new Intl.NumberFormat(props.lang, {maximumFractionDigits: 1})
+  const size = bytes >= 1024 * 1024 ? `${number.format(bytes / 1024 / 1024)} MiB` : `${number.format(bytes / 1024)} KiB`
+  return props.lang === 'es-ES'
+    ? `Tamaño estimado de las imágenes: ${size} (${number.format(count)} PNG). Es orientativo; el paquete final suma archivos auxiliares.`
+    : `Estimated image size: ${size} (${number.format(count)} PNGs). This is approximate; the final package also includes small support files.`
+})
+const fontOptions = computed(() => [
+  {value:'serif', label:t('serif')}, {value:'sans', label:t('sans')},
+  {value:'monospace', label:t('mono')}, ...library.value.map(spec => ({value:spec.key, label:spec.name}))
+])
+function fontOptionFamily(value: string) {
+  if (value === 'serif') return 'Georgia, "Noto Serif", serif'
+  if (value === 'sans') return 'system-ui, sans-serif'
+  if (value === 'monospace') return 'ui-monospace, monospace'
+  const spec = library.value.find(f => f.key === value)
+  return spec ? '"' + spec.name.replace(/["\\]/g, '') + '", serif' : 'serif'
+}
 const family = computed(() => chosenFont.value ? customFamily.value || 'serif' : ({
   serif:'Georgia, "Noto Serif", "Noto Serif CJK SC", serif',
   sans:'system-ui, "Noto Sans CJK SC", sans-serif',
@@ -134,8 +199,31 @@ const family = computed(() => chosenFont.value ? customFamily.value || 'serif' :
 }[font.value] || 'serif'))
 let fontStyle: HTMLStyleElement | undefined
 let loadedFace: FontFace | undefined
+const menuFontStyles = new Map<string, HTMLStyleElement>()
 let loadVersion = 0
+async function loadFontMenuStyles() {
+  await Promise.all(library.value.map(async spec => {
+    if (menuFontStyles.has(spec.key)) return
+    try {
+      const css = await cachedGoogleCss(spec.name)
+      const style = document.createElement('style')
+      style.textContent = css
+      document.head.appendChild(style)
+      menuFontStyles.set(spec.key, style)
+      const family = spec.name.replace(/["\\]/g, '')
+      await Promise.all([document.fonts.load('16px "' + family + '"'), document.fonts.load('700 16px "' + family + '"')])
+    } catch { /* Keep the option visible with its fallback font. */ }
+  }))
+}
+function onFontPickerToggle(event: Event) {
+  if ((event.currentTarget as HTMLDetailsElement).open) void loadFontMenuStyles()
+}
+function chooseFont(value: string) {
+  font.value = value
+  if (fontPicker.value) fontPicker.value.open = false
+}
 onMounted(() => {
+  document.addEventListener('pointerdown', closePickersOutside)
   try {
     const saved = JSON.parse(localStorage.getItem('literary-clock-fonts') || '{}')
     if (Array.isArray(saved.fonts)) {
@@ -152,10 +240,10 @@ onMounted(() => {
 function currentOptions() {
   return { device: device.value, customWidth: customWidth.value, customHeight: customHeight.value,
     layout: layout.value, font: font.value, theme: theme.value, centered: centered.value, bold: bold.value,
-    header: header.value, headerText: headerText.value, headerAlign: headerAlign.value,
-    attribution: attribution.value, creditAlign: creditAlign.value, mode: mode.value, locale: locale.value,
-    selected: selected.value, inspect: inspect.value, custom: custom.value, colors: colors.value,
-    background: background.value, border: border.value }
+    header: header.value, headerText: headerText.value, headerAlign: headerAlign.value, timeFormat: timeFormat.value,
+    attribution: attribution.value, creditAlign: creditAlign.value, mode: mode.value, locale: selected.value[0] || props.lang,
+    selected: selected.value, custom: custom.value, colors: colors.value,
+  background: background.value, border: border.value, imageSet: imageSet.value, monoQuality: monoQuality.value }
 }
 function restoreOptions(o: Record<string, any>) {
   if (typeof o.device === 'string' && (o.device === 'custom' || devices[o.device])) device.value = o.device
@@ -169,19 +257,22 @@ function restoreOptions(o: Record<string, any>) {
   if (['time','language','locale','time_language','time_locale','text','none'].includes(o.header)) header.value = o.header
   if (typeof o.headerText === 'string') headerText.value = o.headerText
   if (['left','center','right'].includes(o.headerAlign)) headerAlign.value = o.headerAlign
+  if (['12','24'].includes(o.timeFormat)) timeFormat.value = o.timeFormat
   if (['title_author','author_title','inline','none'].includes(o.attribution)) attribution.value = o.attribution
   if (['left','center','right'].includes(o.creditAlign)) creditAlign.value = o.creditAlign
-  if (['single','rotate'].includes(o.mode)) mode.value = o.mode
-  if (locales.includes(o.locale)) locale.value = o.locale
-  if (Array.isArray(o.selected)) selected.value = o.selected.filter((l: unknown): l is string => typeof l === 'string' && locales.includes(l))
-  if (locales.includes(o.inspect)) inspect.value = o.inspect
+  if (Array.isArray(o.selected)) {
+    const restored = o.selected.filter((l: unknown): l is string => typeof l === 'string' && locales.includes(l))
+    selected.value = restored.length ? restored : [props.lang]
+  } else if (locales.includes(o.locale)) selected.value = [o.locale]
   if (typeof o.custom === 'boolean') custom.value = o.custom
   if (Array.isArray(o.colors) && o.colors.length === 3 && o.colors.every((c: unknown) => typeof c === 'string' && /^#[\da-f]{6}$/i.test(c))) colors.value = [...o.colors] as Palette
   if (['plain','paper','lines','dots','botanical','waves','landscape'].includes(o.background)) background.value = o.background
-  if (['none','thin','double','ornament','deco'].includes(o.border)) border.value = o.border
+  if (['none','thin','rounded','double','ornament','deco'].includes(o.border)) border.value = o.border
+  if (['all','one'].includes(o.imageSet)) imageSet.value = o.imageSet
+  if (Number.isInteger(o.monoQuality) && o.monoQuality >= 1 && o.monoQuality <= 8) monoQuality.value = o.monoQuality
 }
-watch([library, device, customWidth, customHeight, layout, font, theme, centered, bold, header, headerText,
-  headerAlign, attribution, creditAlign, mode, locale, selected, inspect, custom, colors, background, border], () => {
+watch([library, device, customWidth, customHeight, layout, font, theme, centered, bold, header, headerText, timeFormat, imageSet, monoQuality,
+  headerAlign, attribution, creditAlign, selected, custom, colors, background, border], () => {
   if (ready.value) try { localStorage.setItem('literary-clock-fonts', JSON.stringify({fonts: library.value, selected: font.value, options: currentOptions()})) } catch {}
 }, {deep: true})
 watch([chosenFont, ready, fontAttempt], async ([f, isReady]) => {
@@ -201,6 +292,7 @@ watch([chosenFont, ready, fontAttempt], async ([f, isReady]) => {
       customFamily.value = '"' + f.name.replace(/["\\]/g, '') + '", serif'
       coverage.value = cssCoverage(css) || null
       await document.fonts.load('16px "' + f.name + '"', sample.value.quote)
+      await document.fonts.load('700 16px "' + f.name + '"', sample.value.quote)
     }
   } catch {
     if (version === loadVersion) {
@@ -213,7 +305,7 @@ watch([chosenFont, ready, fontAttempt], async ([f, isReady]) => {
 }, {immediate: true})
 const affected = computed(() => {
   if (!chosenFont.value || !coverage.value) return []
-  const list = mode.value === 'single' ? [locale.value] : selected.value
+  const list = selected.value
   const chars = localeCharacters as Record<string, {quote: string; title: string; author: string}>
   return list.filter(l => {
     const fields = chars[l]
@@ -224,33 +316,14 @@ const affected = computed(() => {
     return [...text].some(c => !/[\s\p{C}]/u.test(c) && !coverage.value!(c))
   })
 })
-function addGoogle() {
-  const name = googleName.value.trim()
-  if (!/^[A-Za-z0-9][A-Za-z0-9 -]{0,79}$/.test(name)) return
-  const key = 'google:' + name
-  if (!library.value.some(f => f.key === key)) library.value.push({key, source:'google', name})
-  font.value = key; googleName.value = ''
-}
-const background = ref('plain'), border = ref('none')
-const photo = ref<File | null>(null), photoUrl = ref('')
-function removePhoto() {
-  if (photoUrl.value) URL.revokeObjectURL(photoUrl.value)
-  photoUrl.value = ''; photo.value = null
-}
-function addPhoto(event: Event) {
-  const input = event.target as HTMLInputElement, file = input.files?.[0]
-  if (file) { removePhoto(); photo.value = file; photoUrl.value = URL.createObjectURL(file) }
-  input.value = ''
-}
 const textureStyle = computed(() => {
-  if (photoUrl.value) return {backgroundImage: 'url("' + photoUrl.value + '")', backgroundSize:'cover', backgroundPosition:'center', filter:'grayscale(1)', opacity: .055}
   const url = textureUrl(background.value)
   if (background.value === 'paper' && url) {
     return {backgroundColor:'var(--decoration)', maskImage:'url("' + url + '")',
       maskSize:(512 / dimensions.value[0] * 100) + '% auto', maskRepeat:'repeat', maskPosition:'left top', opacity:.12}
   }
   return url ? {backgroundColor:'var(--decoration)', maskImage:'url("' + url + '")',
-    maskSize:'cover', maskPosition:'center', opacity:.055} : {display:'none'}
+    maskSize:'cover', maskPosition:'center', opacity:background.value === 'botanical' ? .075 : .055} : {display:'none'}
 })
 const frameStyle = computed(() => {
   const url = ['ornament','deco'].includes(border.value) ? textureUrl(border.value) : ''
@@ -259,39 +332,55 @@ const frameStyle = computed(() => {
 })
 
 onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', closePickersOutside)
   ++loadVersion; fontStyle?.remove()
+  for (const style of menuFontStyles.values()) style.remove()
   if (loadedFace) document.fonts.delete(loadedFace)
-  removePhoto()
 })
 
 const opts = (pairs: [string,string,string?][]) => pairs.map(([value,key,icon]) => ({value,label:t(key),icon}))
 const orientations = computed(() => opts([['vertical','portrait','vertical'],['horizontal','landscape','horizontal']]))
 const alignments = computed(() => opts([['left','left','left'],['center','center','center'],['right','right','right']]))
-const themes = computed(() => opts([['light','light','light'],['dark','dark','dark']]))
+const themes = computed(() => opts([['light','light','light'],['dark','dark','dark'],['color','color','color']]))
 function quoteShell(s: string) { return "'" + s.replace(/'/g, "'\\''") + "'" }
 const command = computed(() => {
-  const lines = ['python3 clock.py', '--layout ' + layout.value, ...(!chosenFont.value ? ['--font ' + font.value] : []),
-    '--body-align ' + bodyAlign.value, '--font-weight ' + (bold.value ? 'bold' : 'regular'),
-    '--display ' + (custom.value ? 'color' : 'mono'), '--header ' + header.value,
-    '--header-align ' + headerAlign.value, '--attribution ' + attribution.value,
-    '--attribution-align ' + creditAlign.value]
+  if (!selected.value.length) return ''
+  const lines = ['python3 clock.py generate']
+  if (layout.value !== 'vertical') lines.push('--layout ' + layout.value)
+  if (device.value === 'custom') lines.push('--width ' + customWidth.value, '--height ' + customHeight.value)
+  else if (device.value !== 'paperwhite-1') lines.push('--device ' + device.value)
   if (chosenFont.value) {
     lines.push('--google-font ' + quoteShell(chosenFont.value.name))
+  } else if (font.value !== 'serif') {
+    lines.push('--font ' + font.value)
   }
-  lines.push('--background-style ' + background.value, '--border ' + border.value)
-  if (photo.value) lines.push('--background-photo ' + quoteShell(photo.value.name))
-  if (device.value === 'custom') lines.splice(2, 0, '--width ' + customWidth.value, '--height ' + customHeight.value)
-  else lines.splice(2, 0, '--device ' + device.value)
-  if (!custom.value) lines.splice(3, 0, '--theme ' + theme.value)
+  if (!custom.value && theme.value !== 'light') lines.push('--theme ' + theme.value)
+  if (bodyAlign.value !== 'auto') lines.push('--body-align ' + bodyAlign.value)
+  if (bold.value) lines.push('--font-weight bold')
+  if (custom.value) lines.push('--display color')
+  if (header.value !== 'time') lines.push('--header ' + header.value)
+  if (timeFormat.value !== '24') lines.push('--time-format ' + timeFormat.value)
+  if (headerAlign.value !== 'center') lines.push('--header-align ' + headerAlign.value)
+  if (attribution.value !== 'title_author') lines.push('--attribution ' + attribution.value)
+  if (creditAlign.value !== 'right') lines.push('--attribution-align ' + creditAlign.value)
+  if (background.value !== 'plain') lines.push('--background-style ' + background.value)
+  if (border.value !== 'none') lines.push('--border ' + border.value)
   if (custom.value) lines.push('--text-color ' + quoteShell(colors.value[0]),
     '--highlight-color ' + quoteShell(colors.value[1]), '--background-color ' + quoteShell(colors.value[2]))
+  if (imageSet.value === 'all') lines.push('--image-set all')
+  if (!custom.value && monoQuality.value !== 8) lines.push('--mono-quality ' + monoQuality.value)
   if (header.value === 'text') lines.push('--header-text=' + quoteShell(headerText.value))
-  const list = mode.value === 'single' ? [locale.value] : selected.value
-  lines.push('generate', '--locales ' + (list.length === locales.length ? 'all' : list.join(' ')), '--mode ' + mode.value)
+  const list = selected.value
+  lines.push('--locales ' + (list.length === locales.length ? 'all' : list.join(' ')))
+  if (lines.length <= 4) return lines.join(' ')
   return lines.join(' ' + String.fromCharCode(92) + '\n  ')
 })
-const commandShort = computed(() => command.value.split('\n').slice(0, 2).join(' ').trim() + ' …')
-const valid = computed(() => sizeValid.value && headerValid.value && (mode.value === 'single' || selected.value.length > 0))
+const commandShort = computed(() => {
+  if (!command.value) return t('languages')
+  if (!command.value.includes('\n')) return command.value
+  return command.value.split('\n').slice(0, 2).join(' ').trim() + ' …'
+})
+const valid = computed(() => sizeValid.value && headerValid.value && selected.value.length > 0)
 const copied = ref(false)
 function reset() {
   layout.value = 'vertical'
@@ -299,19 +388,18 @@ function reset() {
   customWidth.value = 758
   customHeight.value = 1024
   font.value = 'serif'
-  background.value = 'plain'; border.value = 'none'; removePhoto()
+  background.value = 'plain'; border.value = 'none'
+  imageSet.value = 'one'; monoQuality.value = 8
   centered.value = false
   bold.value = false
   theme.value = 'light'
   header.value = 'time'
+  timeFormat.value = '24'
   headerText.value = ''
   headerAlign.value = 'center'
   attribution.value = 'title_author'
   creditAlign.value = 'right'
-  mode.value = 'single'
-  locale.value = props.lang
   selected.value = [props.lang]
-  inspect.value = props.lang
   custom.value = false
   colors.value = [...palettes[0]]
   copied.value = false
@@ -329,7 +417,7 @@ async function copy() {
 }
 const previewLink = computed(() => {
   const route = languages[props.lang].route
-  return withBase((route ? '/' + route : '') + '/guide/generate#python-preview')
+  return withBase((route ? '/' + route : '') + '/guide/generate#interactive-preview')
 })
 </script>
 
@@ -343,7 +431,8 @@ const previewLink = computed(() => {
           <button type="button" class="copy-button" :disabled="!valid" @click="copy">{{ t(copied ? 'copied' : 'copy') }}</button>
         </div>
       </div>
-      <details class="command-details">
+      <div v-if="command && !command.includes('\n')" class="command-inline" dir="ltr" :aria-label="t('command')"><code>{{ command }}</code></div>
+      <details v-else class="command-details">
         <summary :aria-label="t('command')"><code dir="ltr">{{ commandShort }}</code></summary>
         <pre dir="ltr" :aria-label="t('command')"><code>{{ command }}</code></pre>
       </details>
@@ -366,16 +455,35 @@ const previewLink = computed(() => {
             <Segmented v-model="layout" :label="t('orientation')" :options="orientations" icon-only />
           </fieldset>
         </div>
-        <div class="layout-theme">
-          <fieldset :disabled="custom"><legend>{{ t('theme') }}</legend>
-            <Segmented v-model="theme" :label="t('theme')" :options="themes" />
-          </fieldset>
+        <fieldset class="theme-field"><legend>{{ t('theme') }}</legend>
+          <Segmented v-model="themeMode" :label="t('theme')" :options="themes" />
+        </fieldset>
+        <fieldset v-if="custom" class="palette-field">
+          <p class="note">{{ t('colorNote') }}</p>
+          <p>{{ t('presets') }}</p>
+          <div class="swatches">
+            <button v-for="(p,i) in palettes" :key="i" class="swatch" :class="{active:activePalette === i}" :aria-label="t('presets') + ' ' + (i+1)" :aria-pressed="activePalette === i" @click="applyPalette(p)">
+              <span v-for="c in p" :key="c" :style="{ background:c }"></span>
+            </button>
+          </div>
+          <div class="colors">
+            <label>{{ t('textColor') }} <input type="color" v-model="colors[0]"></label>
+            <label>{{ t('highlightColor') }} <input type="color" v-model="colors[1]"></label>
+            <label>{{ t('backgroundColor') }} <input type="color" v-model="colors[2]"></label>
+          </div>
+        </fieldset>
+        <div class="font-field">
         <fieldset><legend>{{ t('font') }}</legend>
           <div class="font-controls">
-            <label class="select-wrap font-select"><select v-model="font" :aria-label="t('font')">
-              <option v-for="[v,k] in [['serif','serif'],['sans','sans'],['monospace','mono']]" :key="v" :value="v">{{ t(k) }}</option>
-              <option v-for="f in library" :key="f.key" :value="f.key">{{ f.name }}</option>
-            </select></label>
+            <details ref="fontPicker" class="font-picker font-select" @toggle="onFontPickerToggle">
+              <summary :aria-label="t('font')"><span :style="{fontFamily: fontOptionFamily(font)}">{{ chosenFont?.name || t(font === 'serif' ? 'serif' : font === 'sans' ? 'sans' : 'mono') }}</span></summary>
+              <div class="font-menu">
+                <button v-for="option in fontOptions" :key="option.value" type="button" class="font-option"
+                  :class="{active:font === option.value}" :style="{fontFamily:fontOptionFamily(option.value)}" @click="chooseFont(option.value)">
+                  <span>{{ option.label }}</span><span v-if="font === option.value" aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </details>
             <button type="button" class="bold-toggle" :class="{ active: centered }" :aria-pressed="centered"
               :aria-label="t('centerText')" :title="t('centerText')" @click="centered = !centered">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 10h12M3 15h18M6 20h12" /></svg>
@@ -383,8 +491,7 @@ const previewLink = computed(() => {
             <button type="button" class="bold-toggle" :class="{ active: bold }" :aria-pressed="bold"
               :aria-label="t('bold')" :title="t('bold')" @click="bold = !bold"><strong>B</strong></button>
           </div>
-          <div class="font-add"><input v-model="googleName" :placeholder="dl(0)" :aria-label="dl(0)" @keydown.enter.prevent="addGoogle">
-            <button type="button" @click="addGoogle">{{ dl(0) }}</button></div>
+          <p class="note cli-hint">{{ fontHint }} <a :href="cliDocLink">{{ cliHint.link }}</a>.</p>
           <p v-if="affected.length" class="font-warning" role="status">{{ dl(13) }} {{ affected.join(', ') }}. {{ dl(14) }}</p>
           <p v-if="fontNotice && !fontFailed" class="font-warning" role="status">{{ fontNotice }}</p>
           <p v-if="chosenFont" class="note">{{ dl(14) }} {{ dl(15) }}</p>
@@ -395,6 +502,7 @@ const previewLink = computed(() => {
           <label class="select-wrap"><select v-model="header" :aria-label="t('header')">
             <option v-for="[v,k] in [['time','time'],['language','language'],['locale','code'],['time_language','timeLanguage'],['time_locale','timeCode'],['text','text'],['none','none']]" :key="v" :value="v">{{ t(k) }}</option>
           </select></label>
+          <Segmented v-if="header !== 'none'" v-model="timeFormat" :label="t('timeFormat')" :options="[{value:'12',label:'12'},{value:'24',label:'24'}]" />
           <Segmented v-if="header !== 'none' && !headerSides" v-model="headerAlign" :label="t('headerAlign')" :options="alignments" icon-only />
           </div>
           <template v-if="header === 'text'">
@@ -411,60 +519,46 @@ const previewLink = computed(() => {
           <Segmented v-if="attribution !== 'none'" v-model="creditAlign" :label="t('creditAlign')" :options="alignments" icon-only />
           </div>
         </fieldset>
-        <fieldset><legend>{{ t('mode') }}</legend>
-          <Segmented v-model="mode" :label="t('mode')" :options="opts([['single','single'],['rotate','rotate']])" />
-          <label v-if="mode === 'single'" class="select-wrap"><select v-model="locale" :aria-label="t('select')">
-            <option v-for="l in locales" :key="l" :value="l">{{ label(l) }}</option>
-          </select></label>
-          <template v-else>
-            <div class="actions"><button @click="selected = [...locales]">{{ t('all') }}</button><button @click="selected = []">{{ t('clear') }}</button></div>
-            <div class="languages"><label v-for="l in locales" :key="l"><input type="checkbox" v-model="selected" :value="l"> {{ label(l) }}</label></div>
-          </template>
-        </fieldset>
-        <fieldset><legend>{{ dl(2) }}</legend>
-          <label class="select-wrap"><select v-model="background" :aria-label="dl(2)" :disabled="!!photo">
-            <option v-for="[v,i] in [['plain',3],['paper',4],['lines',5],['dots',6]]" :key="v" :value="v">{{ dl(i) }}</option>
-            <option v-for="[v,i] in [['botanical',0],['waves',1],['landscape',2]]" :key="v" :value="v">{{ al(i) }}</option>
-          </select></label>
-          <details class="extra-options">
-            <summary>{{ dl(7) }} <span v-if="photo">· {{ photo.name }}</span></summary>
-            <label class="file-label"><input type="file" accept="image/png,image/jpeg,image/webp" @change="addPhoto"></label>
-            <button v-if="photo" type="button" @click="removePhoto">{{ dl(8) }}</button>
+        <fieldset><legend>{{ t('languages') }}</legend>
+          <details ref="languagePicker" class="language-picker">
+            <summary :aria-label="t('languages')"><span>{{ selectedSummary }}</span></summary>
+            <div class="language-menu">
+              <div class="actions"><button @click="selectAllLanguages">{{ t('all') }}</button><button @click="selectInterfaceLanguage">{{ cliHint.interfaceOnly }}</button></div>
+              <div class="languages"><label v-for="l in locales" :key="l"><input type="checkbox" :checked="selected.includes(l)" :disabled="selected.length === 1 && selected.includes(l)" @change="toggleLanguage(l)"><img v-if="flagCode(l)" class="language-flag" :src="withBase('/flags/' + flagCode(l) + '.png')" alt=""><span v-else class="language-flag" aria-hidden="true">🌐</span><span class="language-name">{{ label(l) }}</span></label></div>
+            </div>
           </details>
         </fieldset>
-        <details class="extra-options">
-          <summary>{{ dl(9) }}</summary>
-          <label class="select-wrap"><select v-model="border" :aria-label="dl(9)">
-            <option v-for="[v,i] in [['none',10],['thin',11],['double',12]]" :key="v" :value="v">{{ dl(i) }}</option>
-            <option v-for="[v,i] in [['ornament',3],['deco',4]]" :key="v" :value="v">{{ al(i) }}</option>
-          </select></label>
+        <div class="background-border">
+          <fieldset><legend>{{ dl(2) }}</legend>
+            <label class="select-wrap"><select v-model="background" :aria-label="dl(2)">
+              <option v-for="[v,i] in [['plain',3],['paper',4],['lines',5],['dots',6]]" :key="v" :value="v">{{ dl(i) }}</option>
+              <option v-for="[v,i] in [['botanical',0],['waves',1],['landscape',2]]" :key="v" :value="v">{{ al(i) }}</option>
+            </select></label>
+          </fieldset>
+          <fieldset><legend>{{ dl(9) }}</legend>
+            <label class="select-wrap"><select v-model="border" :aria-label="dl(9)">
+              <option v-for="[v,i] in [['none',10],['thin',11]]" :key="v" :value="v">{{ dl(i) }}</option>
+              <option value="rounded">{{ props.lang === 'es-ES' ? 'Fino redondeado' : 'Thin rounded' }}</option>
+              <option :value="'double'">{{ dl(12) }}</option>
+              <option v-for="[v,i] in [['ornament',3],['deco',4]]" :key="v" :value="v">{{ al(i) }}</option>
+            </select></label>
+          </fieldset>
+        </div>
+        <p class="note cli-hint">{{ backgroundHint }} <a :href="cliDocLink">{{ cliHint.link }}</a>.</p>
+        <details class="advanced">
+          <summary>{{ props.lang === 'es-ES' ? 'Opciones avanzadas' : 'Advanced options' }}</summary>
+          <p class="note">{{ props.lang === 'es-ES' ? 'Controlá cuántas imágenes se generan y el equilibrio entre detalle y tamaño.' : 'Choose how many images to generate and the balance between detail and file size.' }}</p>
+          <fieldset><legend>{{ props.lang === 'es-ES' ? 'Imágenes por minuto' : 'Images per minute' }}</legend>
+            <label class="select-wrap"><select v-model="imageSet"><option value="one">{{ props.lang === 'es-ES' ? 'Una imagen por minuto' : 'One image per minute' }}</option><option value="all">{{ props.lang === 'es-ES' ? 'Todas las citas disponibles' : 'All available quotes' }}</option></select></label>
+            <p class="note">{{ imageSet === 'all'
+              ? (props.lang === 'es-ES' ? 'Guarda las citas alternativas disponibles para cada minuto. El reloj puede mostrar más variedad; el costo es un bundle más grande.' : 'Keeps the available alternative quotes for each minute. The clock can show more variety, at the cost of a larger bundle.')
+              : (props.lang === 'es-ES' ? 'Guarda una sola cita para cada minuto. Es la opción más liviana.' : 'Keeps one quote for each minute. This is the smaller option.') }}</p>
+          </fieldset>
+          <fieldset v-if="!custom"><legend>{{ props.lang === 'es-ES' ? 'Calidad monocroma' : 'Monochrome quality' }} · {{ monoQuality }}/8</legend><input v-model.number="monoQuality" :style="{'--range-progress': ((monoQuality - 1) / 7 * 100) + '%'}" type="range" min="1" max="8" step="1" :aria-label="props.lang === 'es-ES' ? 'Calidad monocroma' : 'Monochrome quality'"><p class="note">{{ props.lang === 'es-ES' ? 'Menos niveles suelen reducir el tamaño; 8 conserva todos los tonos.' : 'Fewer levels usually reduce size; 8 keeps all tones.' }}</p></fieldset>
+          <p class="estimate-note" role="status" aria-live="polite">{{ bundleEstimate }}</p>
         </details>
-        <fieldset><legend>{{ t('palette') }}</legend>
-          <label><input type="checkbox" v-model="custom"> {{ t('custom') }}</label>
-          <template v-if="custom">
-            <p class="note">{{ t('colorNote') }}</p>
-            <p>{{ t('presets') }}</p>
-            <div class="swatches">
-              <button v-for="(p,i) in palettes" :key="i" class="swatch" :aria-label="t('presets') + ' ' + (i+1)" @click="applyPalette(p)">
-                <span v-for="c in p" :key="c" :style="{ background:c }"></span>
-              </button>
-            </div>
-            <div class="colors">
-              <label>{{ t('textColor') }} <input type="color" v-model="colors[0]"></label>
-              <label>{{ t('highlightColor') }} <input type="color" v-model="colors[1]"></label>
-              <label>{{ t('backgroundColor') }} <input type="color" v-model="colors[2]"></label>
-            </div>
-          </template>
-        </fieldset>
       </div>
       <aside class="preview">
-        <template v-if="mode === 'rotate' && selected.length">
-        <fieldset>
-          <label class="select-wrap">
-            <select v-model="inspect" :aria-label="t('select')"><option v-for="l in selected" :key="l" :value="l">{{ label(l) }}</option></select>
-          </label>
-        </fieldset>
-        </template>
         <div class="screen" :class="[layout, 'border-' + border, { 'font-pending': fontLoading || fontFailed }]" :style="[paletteStyle, { fontFamily: family, aspectRatio: dimensions[0] + ' / ' + dimensions[1], paddingTop: header === 'none' ? '7%' : undefined, '--short-side': Math.min(1, dimensions[1] / dimensions[0]) * 100 + 'cqw' }]">
           <div v-if="fontLoading || fontFailed" class="font-overlay" role="status" aria-live="polite">
             <template v-if="fontLoading">{{ fontStatusText('Cargando fuente…', 'Loading font…') }}</template>
@@ -499,41 +593,61 @@ const previewLink = computed(() => {
 button{cursor:pointer;border:1px solid var(--vp-c-divider);border-radius:8px;padding:6px 12px;color:var(--vp-c-text-1);background:var(--vp-c-bg)}
 .command-actions{display:flex;gap:8px;flex-wrap:wrap}.command-head .copy-button{background:var(--vp-c-brand-1);color:var(--vp-c-white);border-color:transparent}
 button:disabled{opacity:.5;cursor:not-allowed}
-.command-details{margin-top:10px;min-width:0}
-.command-details summary{cursor:pointer;display:list-item;list-style-position:inside;font-size:13px;padding:8px 10px;border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-2)}
+.command-details,.command-inline{margin-top:10px;min-width:0;font-size:13px;line-height:normal;border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-2)}
+.command-details summary,.command-inline{padding:8px 10px}
+.command-details summary{cursor:pointer;display:list-item;list-style-position:inside}
 .command-details summary code{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.command-inline code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 .command-details summary:focus-visible{outline:2px solid var(--vp-c-brand-1)}
 .command-details pre{margin:8px 0 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding:12px;background:var(--vp-c-bg);border-radius:8px;font-size:13px;text-align:left}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);gap:28px;align-items:start}
-.device-orientation,.layout-theme{display:grid;gap:8px;min-width:0;align-items:start}.device-orientation{grid-template-columns:minmax(0,1fr) auto}.layout-theme{grid-template-columns:minmax(90px,1fr) minmax(0,2fr)}.device-orientation .select-wrap{margin:4px 0 0}.device-orientation :deep(.segments button){min-width:36px}fieldset:disabled{opacity:.5}.controls{display:grid;gap:12px;min-width:0}fieldset{min-width:0;border:0;padding:0;margin:0}
+.device-orientation{display:grid;gap:8px;min-width:0;align-items:start;grid-template-columns:minmax(0,1fr) auto}.device-orientation .select-wrap{margin:4px 0 0}.device-orientation :deep(.segments button){min-width:36px}.controls{display:grid;gap:12px;min-width:0}fieldset{min-width:0;border:0;padding:0;margin:0}
 legend{font-size:13px;font-weight:650;padding:0;margin-bottom:4px;color:var(--vp-c-text-2)}
 .font-select{flex:1;min-width:100px}
-.font-add{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.font-add input{flex:1;min-width:100px}
+.font-picker{position:relative;min-width:0}.font-picker>summary{position:relative;display:flex;align-items:center;height:38px;padding:0 32px 0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);cursor:pointer;list-style:none;font-size:14px}
+.font-picker>summary::-webkit-details-marker{display:none}.font-picker>summary::after{content:"";position:absolute;inset-inline-end:13px;top:14px;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);color:var(--vp-c-text-2)}
+.font-picker>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.font-menu{position:absolute;z-index:6;inset-inline:0;top:calc(100% + 4px);max-height:260px;overflow-y:auto;padding:5px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);box-shadow:0 8px 24px #0002}
+.font-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--vp-c-text-1);font-size:15px;text-align:start}
+.font-option:hover,.font-option.active{background:var(--vp-c-bg-soft)}.font-option.active{color:var(--vp-c-brand-1)}
 .file-label{display:block;font-size:13px;margin:6px 0}.file-label input{height:auto!important;padding:5px!important;font-size:12px!important;appearance:auto!important}
 .font-warning{font-size:13px;color:var(--vp-c-warning-1);line-height:1.5}
 .font-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.layout-theme fieldset :deep(.segments){margin:0}
+.theme-field :deep(.segments){margin:0;flex-wrap:nowrap}
 .font-controls :deep(.segments){margin-top:0;flex:1 1 auto}
-.layout-theme .select-wrap,.layout-theme select{width:100%}
+.font-field .select-wrap,.font-field select{width:100%}
 .bold-toggle{height:38px;padding:0 10px;border-radius:8px}
 .bold-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .bold-toggle.active{background:var(--vp-c-brand-soft);color:var(--vp-c-brand-1)}
 .size-inputs{display:flex;gap:8px}.size-inputs label{flex:1;min-width:0;font-size:13px}
+.background-border{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.advanced{border:1px solid var(--vp-c-divider);border-radius:10px;padding:10px 12px}.advanced>summary{cursor:pointer;font-weight:600}.advanced fieldset{margin-top:12px}
+.advanced input[type=range]{appearance:none;width:100%;height:24px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;accent-color:var(--vp-c-brand-1)}
+.advanced input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--vp-c-brand-1) 0,var(--vp-c-brand-1) var(--range-progress),var(--vp-c-divider) var(--range-progress),var(--vp-c-divider) 100%)}
+.advanced input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6px;border:2px solid var(--vp-c-bg);border-radius:50%;background:var(--vp-c-brand-1);box-shadow:0 0 0 1px var(--vp-c-brand-1)}
+.advanced input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--vp-c-brand-1) 0,var(--vp-c-brand-1) var(--range-progress),var(--vp-c-divider) var(--range-progress),var(--vp-c-divider) 100%)}
+.advanced input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--vp-c-bg);border-radius:50%;background:var(--vp-c-brand-1)}
+.estimate-note{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--vp-c-bg-soft);font-size:13px;line-height:1.5;color:var(--vp-c-text-2)}
 .select-alignment{display:flex;align-items:center;gap:8px;min-width:0}
 .select-alignment .select-wrap{flex:1;min-width:0}
 .select-alignment .select-wrap{margin:4px 0 0}
 .select-alignment :deep(.segments){margin:4px 0 0}
-.layout-theme .select-wrap{margin:4px 0 0}
+.font-field .select-wrap{margin:4px 0 0}
 .select-alignment :deep(.segments){flex-wrap:nowrap}
 .select-alignment :deep(.segments button){padding:8px;min-width:30px}
 .select-wrap{position:relative;display:block;margin:5px 0;min-width:0}
 .select-wrap::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-65%) rotate(45deg);pointer-events:none;color:var(--vp-c-text-2)}
-select,input:not([type=checkbox]):not([type=color]){appearance:none;width:100%;height:38px;border:1px solid var(--vp-c-divider);border-radius:8px;padding:0 32px 0 10px;background:var(--vp-c-bg);color:var(--vp-c-text-1);font:inherit}
-fieldset :deep(.segments){margin-top:4px}.languages{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:4px;font-size:13px;margin-top:8px}
+select,input:not([type=checkbox]):not([type=color]):not([type=range]){appearance:none;width:100%;height:38px;border:1px solid var(--vp-c-divider);border-radius:8px;padding:0 32px 0 10px;background:var(--vp-c-bg);color:var(--vp-c-text-1);font:inherit}
+fieldset :deep(.segments){margin-top:4px}.language-picker{position:relative;margin:5px 0;min-width:0}
+.language-picker>summary{position:relative;display:flex;align-items:center;height:38px;padding:0 32px 0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);cursor:pointer;list-style:none;font-size:14px}
+.language-picker>summary::-webkit-details-marker{display:none}.language-picker>summary::after{content:"";position:absolute;inset-inline-end:13px;top:14px;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);color:var(--vp-c-text-2)}
+.language-picker>summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.language-menu{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);max-height:260px;overflow-y:auto;padding:8px 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);box-shadow:0 8px 24px #0002}
+.language-menu .actions{margin:0 0 6px}.languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;font-size:13px}
+.languages label{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}.language-flag{width:20px;height:15px;flex:none;object-fit:cover;text-align:center}.language-name{overflow:hidden;text-overflow:ellipsis}
 .actions,.swatches,.colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.swatch{display:flex;padding:3px;gap:2px}.swatch span{width:17px;height:22px;border-radius:3px;border:1px solid #8885}
-.colors label{font-size:13px}.colors input{display:block;width:45px;height:30px}
+.swatch{display:flex;padding:4px;gap:3px;border-radius:10px;border-color:var(--vp-c-divider);transition:border-color .15s,box-shadow .15s}.swatch.active{border-color:var(--vp-c-brand-1);box-shadow:0 0 0 1px var(--vp-c-brand-1)}.swatch span{width:19px;height:24px;border-radius:5px;border:1px solid #8885}
+.colors{gap:12px;margin-top:12px}.colors label{display:grid;gap:5px;font-size:12px;color:var(--vp-c-text-2)}.colors input{appearance:none;display:block;width:46px;height:36px;padding:3px;border:1px solid var(--vp-c-divider);border-radius:9px;background:var(--vp-c-bg);cursor:pointer}
+.colors input::-webkit-color-swatch-wrapper{padding:0}.colors input::-webkit-color-swatch{border:0;border-radius:5px}.colors input::-moz-color-swatch{border:0;border-radius:5px}
 .preview{position:sticky;top:85px;min-width:0}
 .screen{position:relative;container-type:inline-size;isolation:isolate;display:flex;flex-direction:column;gap:4%;padding:5% 6%;border:8px solid #393939;border-radius:13px;margin:14px auto 8px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 4px 15px #0002;min-width:0}
 .font-pending > :not(.font-overlay){visibility:hidden}
@@ -545,7 +659,7 @@ fieldset :deep(.segments){margin-top:4px}.languages{display:grid;grid-template-c
 .extra-options summary{cursor:pointer;font-weight:650;padding:4px 0}
 .extra-options select{color:var(--vp-c-text-1)}
 .screen::after{content:"";position:absolute;inset:2%;pointer-events:none;border:0 solid var(--ink);opacity:.35}
-.screen.border-thin::after{border-width:1px}.screen.border-double::after{border:3px double var(--ink)}
+.screen.border-thin::after{border-width:1px}.screen.border-rounded::after{border-width:1px;border-radius:2%}.screen.border-double::after{border:3px double var(--ink)}
 .screen.vertical{aspect-ratio:758/1024;max-width:380px}.screen.horizontal{aspect-ratio:1024/758;max-width:600px}
 .header-hint,.header-error{font-size:12px;line-height:1.5;margin:5px 0;color:var(--vp-c-text-2)}
 .header-error{color:var(--vp-c-danger-1)}
@@ -555,5 +669,7 @@ fieldset :deep(.segments){margin-top:4px}.languages{display:grid;grid-template-c
 .head{color:var(--strong);font-size:calc(var(--short-side) * .045);flex:none;min-height:8%}
 .credit{flex:none;color:var(--strong);font-size:calc(var(--short-side) * .05);line-height:1.25;overflow-wrap:anywhere}
 .note{font-size:13px;line-height:1.45;color:var(--vp-c-text-2)}
+.cli-hint{margin:8px 0 0}
+.note a{text-decoration:underline;text-underline-offset:2px;color:var(--vp-c-brand-1)}
 @media(max-width:760px){.layout-theme{grid-template-columns:1fr 1fr}.workspace{display:flex;flex-direction:column-reverse;gap:16px}.preview{position:static;width:100%}.controls{width:100%}.showcase{padding:12px}.screen.vertical{max-width:300px}}
 </style>
