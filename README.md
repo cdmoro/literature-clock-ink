@@ -84,15 +84,15 @@ npm run docs:preview
 
 `npm run docs:build` ejecuta `scripts/build-site.py`. Primero genera los catálogos y recursos gráficos del diseñador en `docs/public/clock-downloads/` y después compila VitePress. Los archivos descargables quedan incluidos en `docs/.vitepress/dist`.
 
-Para Netlify, `netlify.toml` configura `npm run docs:build` como comando de compilación y `docs/.vitepress/dist` como directorio de publicación. Netlify instala las dependencias de `package.json` y `requirements.txt` durante la preparación. El sitio publicado es estático y arma cada reloj en el navegador.
+El workflow `.github/workflows/pages.yml` compila y publica el sitio en GitHub Pages cuando se publica una release. El workflow de releases crea una nueva versión solo cuando cambia `VERSION` en `main`; si esa versión ya existe, la omite. Usa `/literary-clock-ink/` como base para la URL del repositorio. En la configuración de Pages del repositorio, la fuente de publicación debe ser GitHub Actions.
 
-Para publicar bajo una ruta de GitHub Pages, configurá la base con el nombre del repositorio al construir
+Para generar localmente una compilación con la misma base:
 
 ```sh
-DOCS_BASE=/nombre-del-repo/ npm run docs:build
+DOCS_BASE=/literary-clock-ink/ npm run docs:build
 ```
 
-El sitio generado puede publicarse como contenido estático. La configuración de Netlify define la compilación y publicación para un sitio conectado al repositorio.
+El sitio publicado es estático y arma cada reloj personalizado en el navegador.
 
 ## Configuración
 
