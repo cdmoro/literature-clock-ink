@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -36,7 +37,9 @@ def build_plugin(out, v):
                 if file.is_file():
                     z.write(file, (Path(folder.name) / file.relative_to(folder)).as_posix())
             z.write(ROOT / "kindle/plugin-readme.txt", "README.txt")
-    return archive
+    latest_archive = out / "literatureclock-koplugin.zip"
+    shutil.copy2(archive, latest_archive)
+    return archive, latest_archive
 
 def write_checksums(out, archives):
     (out / "SHA256SUMS").write_text(
@@ -86,7 +89,7 @@ def main():
     if args.dry_run:
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    archives = [build_plugin(args.out, v)]
+    archives = list(build_plugin(args.out, v))
     if args.plugin_only:
         write_checksums(args.out, archives)
         return

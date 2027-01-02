@@ -9,7 +9,7 @@ Elegí el ZIP de texto de tu idioma y descargá también el plugin de KOReader.
 Extraé el ZIP del reloj y combiná LiteratureClock con la carpeta del Kindle. Copiá literatureclock.koplugin del ZIP del plugin a /mnt/us/koreader/plugins/. Reiniciá KOReader y abrí Literature Clock. Para combinar idiomas, copiá el JSON del segundo reloj junto a manifest.json del primero. Si preferís relojes separados, conservá ambas carpetas.
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 Si querés personalizar el reloj, usá el diseñador web.

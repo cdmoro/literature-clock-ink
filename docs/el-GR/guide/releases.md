@@ -9,7 +9,7 @@
 Αποσυμπίεσε το ZIP του ρολογιού και συγχώνευσε το LiteratureClock στον χώρο του Kindle. Αντέγραψε το literatureclock.koplugin στο /mnt/us/koreader/plugins/. Επανεκκίνησε το KOReader και άνοιξε το Literature Clock. Για συνδυασμό γλωσσών αντέγραψε το JSON του δεύτερου ρολογιού δίπλα στο manifest.json του πρώτου. Κράτησε και τους δύο φακέλους για χωριστά ρολόγια.
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 Για προσαρμογή χρησιμοποίησε τον σχεδιαστή ιστού.

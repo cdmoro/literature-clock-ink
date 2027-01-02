@@ -9,7 +9,7 @@
 חלצו את ZIP השעון ומזגו את LiteratureClock לאחסון Kindle. העתיקו literatureclock.koplugin אל /mnt/us/koreader/plugins/. הפעילו מחדש את KOReader ופתחו Literature Clock. לשילוב שפות העתיקו את JSON השעון השני לצד manifest.json של הראשון. לשעונים נפרדים שמרו את שתי התיקיות.
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 להתאמת השעון השתמשו במעצב באתר.

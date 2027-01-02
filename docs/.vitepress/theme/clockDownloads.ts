@@ -1,8 +1,8 @@
 import { withBase } from 'vitepress'
 
 const root = () => withBase('/clock-downloads/')
-export const pluginDownload = (version: string) =>
-  'https://github.com/cdmoro/literature-clock-ink/releases/download/v' + version + '/literatureclock-koplugin-v' + version + '.zip'
+export const pluginDownload = () =>
+  'https://github.com/cdmoro/literature-clock-ink/releases/latest/download/literatureclock-koplugin.zip'
 async function get(path: string) {
   const response = await fetch(root() + path)
   if (!response.ok) throw new Error('Download unavailable')

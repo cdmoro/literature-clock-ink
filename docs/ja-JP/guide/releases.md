@@ -9,7 +9,7 @@
 時計の ZIP を展開し LiteratureClock を Kindle のストレージに統合します。literatureclock.koplugin を /mnt/us/koreader/plugins/ にコピーします。KOReader を再起動し Literature Clock を開きます。 言語をまとめるには、2 番目の時計の JSON を最初の manifest.json と同じ場所にコピーします。別々の時計には両方のフォルダーを残します。
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 時計をカスタマイズするにはウェブデザイナーを使ってください。

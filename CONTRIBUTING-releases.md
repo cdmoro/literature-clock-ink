@@ -1,22 +1,20 @@
-# Publicación de versiones
+# Release process
 
-La versión de publicación se define en `VERSION`. Un cambio de ese archivo en un push a `main` activa el workflow de GitHub Actions. Si ya existe una release con esa versión, se omite la generación.
+The release version lives in `VERSION`. A push to `main` that changes this file starts the GitHub Actions release workflow. If a release with that version already exists, the workflow skips it.
 
-## Publicar una versión
+## Publish a release
 
-1. Ajustá `releases/basic.json` para elegir diseño e idiomas incluidos.
-2. Probá la configuración con `python3 scripts/build-release.py --dry-run`.
-3. Cambiá `VERSION` a una versión nueva, por ejemplo `0.2.0`.
-4. Subí los cambios a `main` y consultá el resultado en Actions y Releases.
+1. Update `releases/basic.json` with the languages and design to include.
+2. Check the package configuration with `python3 scripts/build-release.py --dry-run`.
+3. Set `VERSION` to a new version, such as `0.3.0`.
+4. Push the change to `main`, then check the run in Actions and the published assets in Releases.
 
-El workflow genera un ZIP por idioma y un archivo `SHA256SUMS`. El perfil inicial incluye español e inglés estadounidense en formato vertical monocromático. Podés cambiarlo antes de publicar.
+The workflow publishes two text-clock ZIPs per language: `one-quote` contains one quote per minute and is smaller; `all-quotes` contains every available variant. It also publishes a versioned KOReader plugin ZIP, the stable `literatureclock-koplugin.zip` alias used by the website, and `SHA256SUMS` for all ZIP files.
 
-## Tamaño y costos
+## Package size
 
-GitHub documenta un máximo de 1.000 archivos por release y menos de 2 GiB por archivo. No establece un límite total de tamaño o ancho de banda para Releases. El workflow comprueba el tamaño de cada ZIP.
+GitHub documents a limit of 1,000 files per release and less than 2 GiB per file. Release assets are uploaded directly to GitHub Releases. GitHub Actions artifact storage has separate quotas and billing rules.
 
-Como referencia, una muestra local de 36 páginas por idioma dio una estimación de unos 57 MiB por idioma para 1.440 páginas. El tamaño final depende del texto y diseño.
+The workflow checks the size of each ZIP. Estimates depend on the selected languages and the actual quote data. Use the generated packages to inspect the final size before publishing when changing the default release configuration.
 
-Los ZIP se suben directamente a Releases. Los artefactos de Actions tienen cuotas de almacenamiento distintas. Los ejecutores macOS estándar son gratuitos en repositorios públicos; en repositorios privados consumen la cuota o generan cargos según el plan. El tiempo de generación también cuenta.
-
-Fuentes: [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), [facturación de Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+References: [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).

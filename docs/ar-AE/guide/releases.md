@@ -9,7 +9,7 @@
 فك ضغط ZIP الساعة وادمج LiteratureClock مع تخزين Kindle. انسخ literatureclock.koplugin إلى /mnt/us/koreader/plugins/. أعد تشغيل KOReader وافتح Literature Clock. لجمع اللغات انسخ ملف JSON للساعة الثانية بجانب manifest.json للأولى. احتفظ بالمجلدين للساعتين المنفصلتين.
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 لتخصيص الساعة استخدم المصمم على الويب.

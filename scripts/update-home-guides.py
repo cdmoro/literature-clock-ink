@@ -73,7 +73,7 @@ features:
 {plugin_notes[code][1]}
 
 \u0060\u0060\u0060text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 \u0060\u0060\u0060
 
 {ui["downloadMissing"]}

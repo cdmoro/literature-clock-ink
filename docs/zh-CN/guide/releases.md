@@ -9,7 +9,7 @@
 解压时钟 ZIP，将 LiteratureClock 合并到 Kindle 存储中。将 literatureclock.koplugin 复制到 /mnt/us/koreader/plugins/。重启 KOReader 并打开 Literature Clock。 要合并语言，将第二个时钟的 JSON 复制到第一个时钟的 manifest.json 旁。保留两个文件夹即可使用独立时钟。
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 如需自定义时钟，请使用网页设计器。

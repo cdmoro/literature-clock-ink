@@ -424,7 +424,7 @@ const previewLink = computed(() => {
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" /></svg>
             {{ props.lang === 'es-ES' ? 'Descargar reloj' : 'Download clock' }}
           </button>
-          <a class="download-button secondary" :href="pluginDownload(downloadMetadata.plugin_version)">
+          <a class="download-button secondary" :href="pluginDownload()">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H5a2 2 0 0 0-2 2v4h1a2 2 0 1 1 0 4H3v4a2 2 0 0 0 2 2h4v-1a2 2 0 1 1 4 0v1h4a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4Z" /></svg>
             {{ props.lang === 'es-ES' ? 'Descargar solo el plugin' : 'Download plugin only' }}
           </a>

@@ -1,44 +1,33 @@
-# Literature Clock Text · prototipo
+# Literature Clock Text prototype
 
-Esta prueba independiente quedó archivada. El reproductor de texto se integró
-en `kindle/koreader/literatureclock.koplugin`. Para generar e instalar relojes
-nuevos, consultá la [guía integrada](../../docs/guide/text-clock.md).
+This standalone prototype is archived. Text playback was integrated into `kindle/koreader/literatureclock.koplugin`. For current setup and usage, see the [integrated text clock guide](../../docs/en/guide/text-clock.md).
 
-Plugin experimental independiente del reproductor de imágenes. Lee un catálogo JSON y compone la pantalla con widgets de texto de KOReader. Ambos plugins pueden instalarse juntos.
+## Prototype setup
 
-## Preparación
-
-Desde la raíz del proyecto:
+From the project root, generate the prototype data:
 
 ```sh
 python3 scripts/export-text-clock.py \
   --output prototypes/koreader/literatureclocktext.koplugin/data \
-  --mode rotate --locales es-ES en-US
+  --mode rotate --locales en-US es-ES
 ```
 
-Para un solo idioma, usar `--mode single --locales es-ES`. Los datos generados se excluyen de Git y se pueden regenerar en cualquier momento. Por defecto se omiten las citas marcadas como no aptas para todo público, igual que en el reloj de imágenes.
+For one language, use `--mode single --locales en-US`. Generated data is excluded from Git and can be recreated at any time. Quotes marked as unsuitable for all audiences are omitted by default, as they are for the image clock.
 
-Copiar la carpeta completa `literatureclocktext.koplugin`, incluido `data/`, al directorio `plugins/` de KOReader. Reiniciar KOReader y abrir **Literature Clock Text (prototype)** desde el menú principal. Tocar la pantalla del reloj abre los controles para pausar, elegir un idioma, volver al modo automático o salir. El selector muestra los idiomas disponibles y la opción automática. En automático se aplica el modo definido en el catálogo. Los controles se muestran en español si KOReader está configurado en español y en inglés en los demás casos.
+Copy the complete `literatureclocktext.koplugin` folder, including `data/`, to KOReader's `plugins/` directory. Restart KOReader and open **Literature Clock Text (prototype)** from the main menu. Tap the clock to pause, choose a language, switch back to automatic selection, or exit. The controls use Spanish when KOReader is set to Spanish and English otherwise.
 
-La pantalla se pinta con fondo blanco y solicita un refresco con destello al cambiar de minuto o cerrar los controles para reducir las marcas residuales en e-ink.
+## Data format
 
-## Datos
+`data/manifest.json` contains the version, mode, and language order. Each `<locale>.json` file contains `HHMM` keys and lists of quote variants. A variant includes `quote`, `title`, `author`, `highlight`, and `fallback`. The exporter reuses quote selection, attribution, and fallback text from the project. Variant selection stays stable during a minute and can vary by day. In rotating mode, the language changes by minute of the day.
 
-`data/manifest.json` contiene la versión, el modo y el orden de idiomas. Cada archivo `<idioma>.json` contiene claves HHMM con listas de variantes. Cada variante incluye `quote`, `title`, `author`, `highlight` y `fallback`. El exportador reutiliza la selección, las atribuciones y los textos alternativos del proyecto. La selección de variante es estable durante el minuto y puede variar por día. En modo rotativo, el idioma cambia según el minuto del día.
+## Prototype limitations
 
-## Alcance de esta prueba
+- The header appears at the top, the quote is vertically centered, and attribution appears below.
+- The quote uses gray `#5c5c5c`; the highlighted time uses black. Both use regular weight.
+- The quote font shrinks to a minimum of 20 points. If it still does not fit, the text is shortened with an ellipsis while trying to preserve the time phrase.
+- Automatic quote alignment is left for left-to-right scripts and right for Arabic and Hebrew. Header alignment is centered; title and author are right-aligned.
+- There are no backgrounds or ornaments in this prototype.
+- Font coverage and complex-script layout depend on KOReader and installed fonts. Arabic, Hebrew, and CJK need device testing.
+- Long quotes may still overflow at the minimum size. Screen composition and e-ink refresh behavior need physical-device validation.
 
-- Hora de cabecera arriba, cita con tamaño adaptable centrada verticalmente en el espacio intermedio y atribución en dos líneas abajo.
-- Rotación de idiomas y selección manual durante la sesión.
-- La cita usa gris `#5c5c5c` y la expresión horaria negro, ambos con peso normal. El cuerpo se compone con el widget HTML de KOReader.
-- La fuente se reduce hasta un mínimo de 20 puntos o el tamaño inicial si es menor. Si la cita aún no cabe, se acorta con puntos suspensivos procurando conservar la expresión horaria.
-- La alineación automática del cuerpo es izquierda para escritura LTR y derecha para árabe y hebreo. La cabecera queda centrada y título y autor alineados a la derecha. Se pueden cambiar las alineaciones del cuerpo y la atribución con `--body-align auto|left|center|right` y `--attribution-align left|center|right` al exportar.
-- Sin fondos ni ornamentos todavía.
-- La fuente y la composición de escrituras complejas dependen de KOReader y de las fuentes disponibles. Árabe, hebreo y CJK requieren pruebas en el dispositivo.
-- Las citas muy largas pueden exceder el espacio incluso al tamaño mínimo. Falta validar la composición visual y el refresco en una pantalla e-ink real.
-
-## Dirección del proyecto
-
-El catálogo versionado puede ser compartido por otros lectores. KOReader es un primer destino práctico, mientras que el generador de imágenes sigue disponible para dispositivos que muestran archivos gráficos.
-
-Una futura prueba con ESP32 y un panel e-paper necesitaría una placa, el panel y su controlador compatible, una fuente de alimentación y una forma de mantener la hora. El firmware tendría que resolver almacenamiento, fuentes, salto de línea y refresco del panel. Conviene elegir el panel antes de fijar el diseño del firmware y probar primero una sola cita y la actualización por minuto. No se ha implementado ni probado firmware en este prototipo.
+The prototype has no firmware or e-paper controller implementation.

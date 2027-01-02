@@ -9,7 +9,7 @@ Elektu la tekstan ZIP por via lingvo kaj elŝutu ankaŭ la kromprogramon KOReade
 Malpaku la horloĝan ZIP kaj kunigu LiteratureClock kun la Kindle-stokado. Kopiu literatureclock.koplugin al /mnt/us/koreader/plugins/. Restartigu KOReader kaj malfermu Literature Clock. Por kunigi lingvojn kopiu la JSON de la dua horloĝo apud manifest.json de la unua. Konservu ambaŭ dosierujojn por apartaj horloĝoj.
 
 ```text
-literatureclock-koplugin-vX.Y.Z.zip
+literatureclock-koplugin.zip
 ```
 
 Por agordi la horloĝon uzu la retan dizajnilon.
