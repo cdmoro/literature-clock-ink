@@ -1,0 +1,70 @@
+{
+  "es-ES": [
+    "CLI avanzado",
+    "Instalación"
+  ],
+  "en-US": [
+    "Advanced CLI",
+    "Installation"
+  ],
+  "en-GB": [
+    "Advanced CLI",
+    "Installation"
+  ],
+  "de-DE": [
+    "Erweiterte CLI",
+    "Installation"
+  ],
+  "fr-FR": [
+    "CLI avancée",
+    "Installation"
+  ],
+  "it-IT": [
+    "CLI avanzata",
+    "Installazione"
+  ],
+  "pt-BR": [
+    "CLI avançada",
+    "Instalação"
+  ],
+  "pt-PT": [
+    "CLI avançada",
+    "Instalação"
+  ],
+  "pl-PL": [
+    "Zaawansowane CLI",
+    "Instalacja"
+  ],
+  "ru-RU": [
+    "Дополнительные команды CLI",
+    "Установка"
+  ],
+  "ar-AE": [
+    "خيارات CLI المتقدمة",
+    "التثبيت"
+  ],
+  "he-IL": [
+    "אפשרויות CLI מתקדמות",
+    "התקנה"
+  ],
+  "ja-JP": [
+    "CLI の詳細",
+    "インストール"
+  ],
+  "ko-KR": [
+    "고급 CLI",
+    "설치"
+  ],
+  "zh-CN": [
+    "高级 CLI",
+    "安装"
+  ],
+  "el-GR": [
+    "Προηγμένες επιλογές CLI",
+    "Εγκατάσταση"
+  ],
+  "eo": [
+    "Altnivela CLI",
+    "Instalado"
+  ]
+}

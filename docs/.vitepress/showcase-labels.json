@@ -1,0 +1,53 @@
+{
+  "ar-AE": {
+    "interfaceOnly": "لغة الواجهة فقط"
+  },
+  "de-DE": {
+    "interfaceOnly": "Nur die Sprache der Oberfläche"
+  },
+  "el-GR": {
+    "interfaceOnly": "Μόνο τη γλώσσα διεπαφής"
+  },
+  "en-GB": {
+    "interfaceOnly": "Interface language only"
+  },
+  "en-US": {
+    "interfaceOnly": "Interface language only"
+  },
+  "eo": {
+    "interfaceOnly": "Nur la interfaca lingvo"
+  },
+  "es-ES": {
+    "interfaceOnly": "Solo idioma de la interfaz"
+  },
+  "fr-FR": {
+    "interfaceOnly": "Langue de l’interface uniquement"
+  },
+  "he-IL": {
+    "interfaceOnly": "שפת הממשק בלבד"
+  },
+  "it-IT": {
+    "interfaceOnly": "Solo la lingua dell’interfaccia"
+  },
+  "ja-JP": {
+    "interfaceOnly": "インターフェースの言語のみ"
+  },
+  "ko-KR": {
+    "interfaceOnly": "인터페이스 언어만"
+  },
+  "pl-PL": {
+    "interfaceOnly": "Tylko język interfejsu"
+  },
+  "pt-BR": {
+    "interfaceOnly": "Só o idioma da interface"
+  },
+  "pt-PT": {
+    "interfaceOnly": "Só o idioma da interface"
+  },
+  "ru-RU": {
+    "interfaceOnly": "Только язык интерфейса"
+  },
+  "zh-CN": {
+    "interfaceOnly": "仅选择界面语言"
+  }
+}

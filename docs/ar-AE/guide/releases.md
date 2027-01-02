@@ -1,9 +1,19 @@
-# تنزيل الصور
+# تنزيل الساعات
 
-افتح الإصدارات المنشورة على GitHub. إذا توفر ملف، اختر اللغة ونزّل ملف ZIP. فك ضغطه وتحقق من صورة قبل نسخها إلى الجهاز.
+اختر ملف النص ZIP بلغتك ونزّل إضافة KOReader أيضًا.
 
-[GitHub · تنزيل الصور](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · تنزيل الساعات](https://github.com/cdmoro/literature-clock-ink/releases)
 
-إذا لم تجد لغتك أو تصميمك، استخدم تصميم الساعة لإنشاء الصور.
+## إضافة KOReader
+
+فك ضغط ZIP الساعة وادمج LiteratureClock مع تخزين Kindle. انسخ literatureclock.koplugin إلى /mnt/us/koreader/plugins/. أعد تشغيل KOReader وافتح Literature Clock. لجمع اللغات انسخ ملف JSON للساعة الثانية بجانب manifest.json للأولى. احتفظ بالمجلدين للساعتين المنفصلتين.
+
+```text
+literatureclock-koplugin.zip
+```
+
+لتخصيص الساعة استخدم المصمم على الويب.
 
 [تصميم الساعة](/ar-AE/design-your-clock)
+
+- [E-reader](/ar-AE/guide/ereader)

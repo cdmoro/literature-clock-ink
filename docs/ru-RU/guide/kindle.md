@@ -1,100 +1,81 @@
 # Kindle
 
+## Текстовые часы для KOReader
+
+Настройте текстовые часы и скачайте их для KOReader. Python не нужен.
+
+[Текстовые часы для KOReader](/en/guide/text-clock)
+
+<details>
+<summary>Дополнительные команды CLI · Kindle</summary>
+
 ## Перед началом
 
-Нужны Kindle с работающим KOReader, кабель USB для данных и компьютер с проектом. Зарядите Kindle и сохраните личные файлы.
+Нужны Kindle с работающим KOReader, кабель USB для данных и компьютер. Зарядите Kindle и сохраните копии файлов.
 
-## Шаг 1 · Выберите изображения
+## Шаг 1 · Получить изображения
 
-[Начало работы](/ru-RU/guide/start)
+[Дополнительные команды CLI](/ru-RU/guide/cli) · [Скачать часы](/ru-RU/guide/releases)
 
-Подготовьте Python и зависимости по инструкции первых шагов. Выберите профиль модели. Для Paperwhite 2 или 3 замените paperwhite-1 на paperwhite-2 или paperwhite-3. Полная генерация создаёт 1440 изображений на язык. Проверьте свободное место.
-
-Частые разрешения
-
-- Kindle Paperwhite 1 / 2 · 758 × 1024
-- Kindle Paperwhite 3 · 1072 × 1448
-
-[Создать часы](/ru-RU/design-your-clock)
-
-```sh
-python3 clock.py --device paperwhite-1 sample --out kindle-preview --locales ru-RU
-```
-
-[Предпросмотр Python](/ru-RU/guide/preview)
-
-```sh
-python3 clock.py --device paperwhite-1 generate --locales ru-RU --out LiteraryClock
-```
+::: info
+Если плагин уже актуален, скопируйте его снова только после обновления. Для установки или изменения часов скопируйте их изображения и настройки.
+:::
 
 ## Шаг 2 · Скопируйте на Kindle
 
-Подключите Kindle по USB и откройте его память.
-
-Скопируйте LiteraryClock в корень Kindle. Файл должен быть в /mnt/us/LiteraryClock/player.conf.
+Подключите Kindle по USB. Откройте папку распакованного ZIP или папку результата генерации. Там находятся обе папки для копирования.
 
 ```text
-images/LiteraryClock/
-  instructions.txt
-  LiteraryClock/
+…/
+  LiteratureClock/
     play.sh
     player.conf
     manifest.json
     ru-RU/
       0000.png
       ...
-  literaryclock.koplugin/
+  literatureclock.koplugin/
     main.lua
     _meta.lua
 ```
 
-## Сенсорное управление в KOReader
+```text
+LiteratureClock/ → /mnt/us/LiteratureClock/
+```
 
-Скопируйте literaryclock.koplugin прямо в папку plugins KOReader. Извлеките Kindle и перезапустите KOReader. Выберите Literature Clock в меню. Коснитесь экрана для паузы, продолжения или выхода. KUAL может открыть KOReader.
+Скопируйте literatureclock.koplugin в koreader/plugins/ на Kindle.
+
+```text
+literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
+```
+
+## Шаг 3 · Открыть KOReader
+
+Извлеките Kindle из компьютера. Откройте KOReader с главного экрана Kindle. Если используете KUAL, выберите там KOReader. Если он был открыт при копировании, закройте и откройте его снова для обнаружения плагина.
+
+## Шаг 4 · Открыть Literature Clock
+
+В меню KOReader нажмите Literature Clock. Часы показывают изображение для текущего времени Kindle. Коснитесь экрана для паузы, продолжения или выхода.
 
 <figure>
   <img src="/kindle/koreader-clock-menu.png" alt="Меню KOReader с прежним названием." width="420" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption>Меню KOReader с прежним названием.</figcaption>
 </figure>
 
-```text
-/mnt/us/LiteraryClock/player.conf
-/mnt/us/koreader/plugins/literaryclock.koplugin/main.lua
-```
-
-## Ежедневное использование
-
-Откройте Literature Clock в меню KOReader. Плагин выбирает изображение по часам Kindle и обновляет его каждую минуту, пока активен. Коснитесь экрана для паузы, продолжения или выхода. Компьютер можно отключить. Сон может прервать обновления. Проверьте, меняется ли минута.
-
 <figure>
   <img src="/kindle/paperwhite-1.jpg" alt="Kindle Paperwhite 1 с Literature Clock." width="420" loading="lazy" style="max-width: 100%; height: auto;">
   <figcaption>Kindle Paperwhite 1 с Literature Clock.</figcaption>
 </figure>
 
-## Не давать Kindle засыпать
+Готово. Часы работают без подключённого компьютера. Подождите несколько минут и проверьте, меняется ли время.
 
-В KOReader откройте Инструменты (🔧) → Другие инструменты → Keep alive. Нажмите Stay alive, чтобы Kindle не засыпал после закрытия окна. Затем откройте Literature Clock. Для обычного сна откройте Keep alive и выберите Close. Расход батареи возрастает. Если KOReader неожиданно завершился, откройте Keep alive и нажмите Close. Проверьте, идёт ли время без касаний.
+<details>
+<summary>Проверка и устранение проблем</summary>
 
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="Откройте More tools во вкладке инструментов." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Откройте More tools во вкладке инструментов.</figcaption>
-</figure>
+Проверьте LiteratureClock/player.conf и изображения в корне Kindle, а плагин в plugins KOReader. Перезапустите KOReader. При неверном времени проверьте время устройства в настройках Kindle. Если кадр замер, проверьте режим сна.
 
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Keep alive включён в меню инструментов." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Keep alive включён в меню инструментов.</figcaption>
-</figure>
-
-## Выбор языков
-
-Создайте другую коллекцию с rotate для чередования языков. На Kindle сохраните имя LiteraryClock.
-
-```sh
-python3 clock.py --device paperwhite-1 generate --locales en-US ja-JP --mode rotate --out LiteraryClock-multi
-```
-
-## Проверка и устранение проблем
-
-Проверьте LiteraryClock/player.conf и изображения в корне Kindle, а плагин в plugins KOReader. Перезапустите KOReader. При неверном времени проверьте время устройства в настройках Kindle. Если кадр замер, проверьте режим сна.
+</details>
 
 [Справочный учебник · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

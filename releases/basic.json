@@ -29,8 +29,23 @@
   "languages": {
     "mode": "rotate",
     "locales": [
+      "ar-AE",
+      "de-DE",
+      "el-GR",
+      "en-GB",
+      "en-US",
+      "eo",
       "es-ES",
-      "en-US"
+      "fr-FR",
+      "he-IL",
+      "it-IT",
+      "ja-JP",
+      "ko-KR",
+      "pl-PL",
+      "pt-BR",
+      "pt-PT",
+      "ru-RU",
+      "zh-CN"
     ]
   },
   "include_unsafe": false

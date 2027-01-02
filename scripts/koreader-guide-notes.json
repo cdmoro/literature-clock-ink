@@ -1,0 +1,87 @@
+{
+  "es-ES": [
+    "Para instalar Literature Clock en un lector electrónico, el reloj utiliza un complemento de KOReader. Necesitás un dispositivo con KOReader instalado y funcionando, como un Kindle, Kobo o PocketBook.",
+    "Este ejemplo se probó con un Kindle. El complemento actual usa la ruta /mnt/us/LiteratureClock. En Kobo y PocketBook todavía hay que adaptar y validar la ruta y el comportamiento de suspensión.",
+    "Ejemplo de instalación en Kindle"
+  ],
+  "en-US": [
+    "To install Literature Clock on an e-reader, the clock uses a KOReader plugin. You need a device with KOReader installed and working, such as a Kindle, Kobo or PocketBook.",
+    "This example was tested on a Kindle. The current plugin uses /mnt/us/LiteratureClock. The path and sleep behavior still need adaptation and validation on Kobo and PocketBook.",
+    "Kindle installation example"
+  ],
+  "en-GB": [
+    "To install Literature Clock on an e-reader, the clock uses a KOReader plugin. You need a device with KOReader installed and working, such as a Kindle, Kobo or PocketBook.",
+    "This example was tested on a Kindle. The current plugin uses /mnt/us/LiteratureClock. The path and sleep behaviour still need adaptation and validation on Kobo and PocketBook.",
+    "Kindle installation example"
+  ],
+  "de-DE": [
+    "Für die Installation von Literature Clock auf einem E-Reader verwendet die Uhr ein KOReader-Plugin. Du benötigst ein Gerät mit installiertem und funktionierendem KOReader, etwa Kindle, Kobo oder PocketBook.",
+    "Dieses Beispiel wurde auf einem Kindle getestet. Das Plugin verwendet /mnt/us/LiteratureClock. Pfad und Ruheverhalten müssen für Kobo und PocketBook noch angepasst und geprüft werden.",
+    "Installationsbeispiel für Kindle"
+  ],
+  "fr-FR": [
+    "Pour installer Literature Clock sur une liseuse, l’horloge utilise un plugin KOReader. Il vous faut un appareil avec KOReader installé et fonctionnel, comme Kindle, Kobo ou PocketBook.",
+    "Cet exemple a été testé sur un Kindle. Le plugin utilise /mnt/us/LiteratureClock. Le chemin et la veille restent à adapter et à vérifier sur Kobo et PocketBook.",
+    "Exemple d’installation sur Kindle"
+  ],
+  "it-IT": [
+    "Per installare Literature Clock su un e-reader, l’orologio usa un plugin di KOReader. Serve un dispositivo con KOReader installato e funzionante, come Kindle, Kobo o PocketBook.",
+    "Questo esempio è stato provato su Kindle. Il plugin usa /mnt/us/LiteratureClock. Percorso e sospensione vanno ancora adattati e verificati su Kobo e PocketBook.",
+    "Esempio di installazione su Kindle"
+  ],
+  "pt-BR": [
+    "Para instalar o Literature Clock em um leitor digital, o relógio usa um plugin do KOReader. Você precisa de um dispositivo com KOReader instalado e funcionando, como Kindle, Kobo ou PocketBook.",
+    "Este exemplo foi testado em um Kindle. O plugin usa /mnt/us/LiteratureClock. O caminho e a suspensão ainda precisam ser adaptados e validados no Kobo e PocketBook.",
+    "Exemplo de instalação no Kindle"
+  ],
+  "pt-PT": [
+    "Para instalar o Literature Clock num leitor digital, o relógio utiliza um plugin do KOReader. Precisa de um dispositivo com KOReader instalado e funcional, como Kindle, Kobo ou PocketBook.",
+    "Este exemplo foi testado num Kindle. O plugin utiliza /mnt/us/LiteratureClock. O caminho e a suspensão ainda precisam de ser adaptados e validados no Kobo e PocketBook.",
+    "Exemplo de instalação no Kindle"
+  ],
+  "pl-PL": [
+    "Aby zainstalować Literature Clock na czytniku, zegar korzysta z wtyczki KOReader. Potrzebujesz urządzenia z zainstalowanym i działającym KOReader, na przykład Kindle, Kobo lub PocketBook.",
+    "Ten przykład przetestowano na Kindle. Wtyczka używa /mnt/us/LiteratureClock. Ścieżka i uśpienie wymagają dostosowania i sprawdzenia na Kobo i PocketBook.",
+    "Przykład instalacji na Kindle"
+  ],
+  "ru-RU": [
+    "Для установки Literature Clock на электронную читалку часы используют плагин KOReader. Нужен прибор с установленным и работающим KOReader, например Kindle, Kobo или PocketBook.",
+    "Этот пример проверен на Kindle. Плагин использует /mnt/us/LiteratureClock. Путь и режим сна ещё требуют адаптации и проверки на Kobo и PocketBook.",
+    "Пример установки на Kindle"
+  ],
+  "ar-AE": [
+    "لتثبيت Literature Clock على قارئ إلكتروني، تستخدم الساعة إضافة KOReader. تحتاج إلى جهاز يعمل عليه KOReader، مثل Kindle أو Kobo أو PocketBook.",
+    "تم اختبار هذا المثال على Kindle. تستخدم الإضافة المسار /mnt/us/LiteratureClock. لا يزال المسار وسلوك السكون بحاجة إلى التكييف والتحقق على Kobo وPocketBook.",
+    "مثال التثبيت على Kindle"
+  ],
+  "he-IL": [
+    "להתקנת Literature Clock על קורא אלקטרוני, השעון משתמש בתוסף של KOReader. נדרש מכשיר עם KOReader מותקן ופועל, כגון Kindle, Kobo או PocketBook.",
+    "דוגמה זו נבדקה על Kindle. התוסף משתמש בנתיב /mnt/us/LiteratureClock. הנתיב והשהיה עדיין דורשים התאמה ובדיקה ב-Kobo וב-PocketBook.",
+    "דוגמת התקנה ב-Kindle"
+  ],
+  "ja-JP": [
+    "電子書籍リーダーに Literature Clock をインストールするには、KOReader のプラグインを使います。Kindle、Kobo、PocketBook など、KOReader がインストールされ正常に動作する端末が必要です。",
+    "この例は Kindle でテストしました。プラグインは /mnt/us/LiteratureClock を使用します。Kobo と PocketBook ではパスとスリープ動作の調整と検証が必要です。",
+    "Kindle でのインストール例"
+  ],
+  "ko-KR": [
+    "전자책 리더에 Literature Clock을 설치할 때 시계는 KOReader 플러그인을 사용합니다. Kindle, Kobo, PocketBook 등 KOReader가 설치되어 작동하는 기기가 필요합니다.",
+    "이 예는 Kindle에서 시험했습니다. 플러그인은 /mnt/us/LiteratureClock을 사용합니다. Kobo와 PocketBook에서는 경로와 절전 동작의 조정 및 검증이 필요합니다.",
+    "Kindle 설치 예시"
+  ],
+  "zh-CN": [
+    "在电子阅读器上安装 Literature Clock 时，时钟使用 KOReader 插件。需要已安装且能正常运行 KOReader 的设备，例如 Kindle、Kobo 或 PocketBook。",
+    "此示例已在 Kindle 上测试。插件使用 /mnt/us/LiteratureClock。Kobo 和 PocketBook 上的路径和休眠行为仍需适配和验证。",
+    "Kindle 安装示例"
+  ],
+  "el-GR": [
+    "Για την εγκατάσταση του Literature Clock σε ηλεκτρονικό αναγνώστη, το ρολόι χρησιμοποιεί πρόσθετο KOReader. Χρειάζεσαι συσκευή με εγκατεστημένο και λειτουργικό KOReader, όπως Kindle, Kobo ή PocketBook.",
+    "Το παράδειγμα δοκιμάστηκε σε Kindle. Το πρόσθετο χρησιμοποιεί /mnt/us/LiteratureClock. Η διαδρομή και η αναστολή χρειάζονται προσαρμογή και έλεγχο σε Kobo και PocketBook.",
+    "Παράδειγμα εγκατάστασης σε Kindle"
+  ],
+  "eo": [
+    "Por instali Literature Clock sur elektronika legilo, la horloĝo uzas kromprogramon de KOReader. Vi bezonas aparaton kun instalita kaj funkcianta KOReader, kiel Kindle, Kobo aŭ PocketBook.",
+    "Ĉi tiu ekzemplo estis provita ĉe Kindle. La kromprogramo uzas /mnt/us/LiteratureClock. La vojo kaj dorma konduto ankoraŭ bezonas adapton kaj kontrolon ĉe Kobo kaj PocketBook.",
+    "Ekzemplo de instalado ĉe Kindle"
+  ]
+}

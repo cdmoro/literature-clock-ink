@@ -33,11 +33,10 @@ for locale, entry in data.items():
           'start':(u['start'],[g['setup'],setup,g['generate'],f'[{u["designClock"]}]({link("design-your-clock")})',
                               f'[{u["preview"]}]({link("guide/preview")})']),
           'kindle':(u['kindle'],[g['kindle'],g['generate'],f'```sh\npython3 clock.py generate --locales {locale}\n```',g['transfer'],g['player']]),
-          'eink':(u['eink'],[g['eink'],f'```sh\npython3 clock.py export --locales {locale} --out catalogue.json\n```',g['export']]),
           'releases':(u['releases'],[u['downloadSteps'], f'[GitHub · {u["releases"]}](https://github.com/cdmoro/literature-clock-ink/releases)', u['downloadMissing'], f'[{u["designClock"]}]({link("design-your-clock")})']),
         }
         for slug,(title,paragraphs) in pages.items():
-            if slug in ('kindle', 'eink'): continue
+            if slug == 'kindle': continue
             (folder/'guide'/f'{slug}.md').write_text('# '+title+'\n\n'+'\n\n'.join(paragraphs)+'\n',encoding='utf-8')
     (folder/'guide/preview.md').write_text('# '+u['preview']+'\n\n'+g['preview']+
         '\n\n```sh\npython3 clock.py preview\n```\n\n'+u['note']+
@@ -45,4 +44,6 @@ for locale, entry in data.items():
 
 import runpy
 runpy.run_path(str(root / 'scripts/update-kindle-guides.py'))
-runpy.run_path(str(root / 'scripts/update-eink-guides.py'))
+runpy.run_path(str(root / 'scripts/update-koreader-guides.py'))
+runpy.run_path(str(root / 'scripts/update-home-guides.py'))
+runpy.run_path(str(root / 'scripts/update-guide-flow.py'))

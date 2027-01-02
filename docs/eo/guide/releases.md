@@ -1,9 +1,19 @@
-# Elŝuti bildojn
+# Elŝuti horloĝojn
 
-Malfermu la publikigitajn versiojn ĉe GitHub. Se pakaĵo disponeblas, elektu lingvon kaj elŝutu la ZIP. Malpaku ĝin kaj kontrolu bildon antaŭ kopii ĝin al la aparato.
+Elektu la tekstan ZIP por via lingvo kaj elŝutu ankaŭ la kromprogramon KOReader.
 
-[GitHub · Elŝuti bildojn](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Elŝuti horloĝojn](https://github.com/cdmoro/literature-clock-ink/releases)
 
-Se mankas via lingvo aŭ dezajno, uzu la horloĝan desegnilon por krei bildojn.
+## Kromprogramo por KOReader
+
+Malpaku la horloĝan ZIP kaj kunigu LiteratureClock kun la Kindle-stokado. Kopiu literatureclock.koplugin al /mnt/us/koreader/plugins/. Restartigu KOReader kaj malfermu Literature Clock. Por kunigi lingvojn kopiu la JSON de la dua horloĝo apud manifest.json de la unua. Konservu ambaŭ dosierujojn por apartaj horloĝoj.
+
+```text
+literatureclock-koplugin.zip
+```
+
+Por agordi la horloĝon uzu la retan dizajnilon.
 
 [Desegni horloĝon](/eo/design-your-clock)
+
+- [E-reader](/eo/guide/ereader)

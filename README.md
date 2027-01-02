@@ -1,132 +1,94 @@
 # Literature Clock Ink
 
-Generador de relojes literarios para pantallas e-ink. Incluye un generador PNG para macOS, catálogos JSON y una web VitePress en 17 idiomas.
+Literature Clock Ink creates literary clocks for e-readers. It includes a browser-based designer for KOReader text clocks, a Python CLI for image clocks and catalogues, and an experimental KOReader plugin that displays both formats.
 
-## Empezar
+## Try the designer
 
-El generador requiere macOS, Python 3.9 o posterior y las herramientas de línea de comandos de Xcode. Usa las fuentes disponibles en macOS.
+Open the [clock designer](https://cdmoro.github.io/literature-clock-ink/). It builds a text clock in your browser from the published quote catalogues. You can choose languages, one quote per minute or all available quotes, layout, theme, typography, and presentation options, then download the clock with the KOReader plugin and setup instructions. The browser does not need Python, and the site does not generate image clocks.
+
+The plugin also lets you adjust text presentation while the clock is open. A custom font selected in the designer must be installed on the e-reader for KOReader to use it; otherwise, the plugin falls back to an available font. Serif, sans-serif, and monospace choices are available as generic alternatives.
+
+## Requirements
+
+- Python 3.9 or later for the CLI and release tools
+- Node.js 22 or later to develop or build the website
+- Dependencies from `requirements.txt` for Python features
+
+## Install and run the CLI
+
+On macOS or Linux:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 clock.py validate
-python3 clock.py sample
+python3 clock.py sample --locales en-US
 ```
 
-Para generar un idioma
+On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+./.venv/Scripts/Activate.ps1
+python -m pip install -r requirements.txt
+python clock.py validate
+python clock.py sample --locales en-US
+```
+
+Generate an image clock with the CLI:
 
 ```sh
-python3 clock.py generate --locales es-ES
+python3 clock.py generate --locales en-US
 ```
 
-Para generar una colección rotativa con otro diseño
+The CLI can generate one image for each quote, create a rotating collection, export text catalogues, and render previews. Use `python3 clock.py --help` and `python3 clock.py generate --help` for the available options. The [CLI guide](docs/en/guide/cli.md) covers layouts, screen profiles, fonts, backgrounds, colors, and output settings.
 
-```sh
-python3 clock.py --layout horizontal --font sans --theme dark --header time_locale generate --locales es-ES ja-JP el-GR --mode rotate
-```
+## KOReader
 
-Las imágenes se guardan en `images/<nombre>-<orientación>-<tema>-<fuente>-<idiomas>-<huella>/<idioma>/HHMM.png`. Por ejemplo, `images/literary-clock-vertical-light-serif-es-ES-<huella>/`. La huella permite reanudar la misma configuración. Los colores personalizados se identifican con `custom` y las selecciones de más de tres idiomas con `multi-N`. `--out mi-reloj` y `--out images/mi-reloj` apuntan a `images/mi-reloj`. La carpeta de salida debe permanecer dentro de `images/`. Las muestras de `sample` se guardan por defecto en `images/samples`. Cada idioma ocupa 1.440 archivos. El manifiesto describe la selección y el diseño. Se puede reanudar la generación y usar `--overwrite` para regenerar archivos existentes del mismo diseño.
+Install the `LiteratureClock/` folder at the root of Kindle storage and copy `literatureclock.koplugin/` to KOReader's `plugins` folder. Restart KOReader and open Literature Clock. The [text clock guide](docs/en/guide/text-clock.md) explains browser downloads, CLI generation, font availability, and plugin controls. The [e-reader guide](docs/en/guide/ereader.md) describes supported targets and current limitations.
 
-## Dispositivos y dimensiones
+The plugin is experimental and still needs validation on physical e-reader hardware. Keep Alive is supported on compatible devices and can use additional battery while enabled.
 
-Listá los perfiles de pantalla con `python3 clock.py devices`. El diseñador permite elegir un Kindle, Kobo, un panel Waveshare o un tamaño personalizado.
+## Releases and downloads
 
-```sh
-python3 clock.py --device kobo-clara-bw --layout horizontal generate --locales es-ES
-python3 clock.py --layout vertical --width 800 --height 1200 generate --locales es-ES
-```
+`VERSION` controls releases. Updating it on `main` starts the release workflow. The workflow skips a version that already exists, and publishes per-language text clock ZIPs in `one-quote` and `all-quotes` variants, a versioned plugin ZIP, a stable `literatureclock-koplugin.zip` alias, and `SHA256SUMS`.
 
-Los perfiles definen las dimensiones de las imágenes. El reproductor incluido es para Kindle y requiere pruebas en el dispositivo. Para Kobo y paneles independientes se necesita un método de visualización compatible con su sistema.
+GitHub Pages builds and deploys the static designer when a release is published. The site assembles personalized text-clock ZIPs in the browser, so no per-user build runs on the server. Image-clock generation remains available through the CLI.
 
-Referencias de dimensiones: [Paperwhite 1](https://kindle.s3.amazonaws.com/Kindle_Paperwhite_Users_Guide_enUS.pdf), [Paperwhite 2 y 3](https://blog.the-ebook-reader.com/2015/07/04/kindle-paperwhite-3-review-video/), [Kobo](https://www.kobo.com/blog/kobos-spring-2024-update-on-new-features-and-fixes), [Waveshare 7.5 V2](https://www.waveshare.com/wiki/7.5inch_e-Paper_HAT_Manual).
-
-## Usar el reloj en un Kindle
-
-Cada generación contiene dos carpetas independientes. Copiá `LiteraryClock` a la raíz del Kindle y `literaryclock.koplugin` a la carpeta `plugins` de KOReader. Consultá la [guía para Kindle](docs/guide/kindle.md).
-
-La guía explica cómo abrir Literature Clock desde el menú de KOReader. Al tocar la pantalla podés pausar, reanudar o salir. El complemento requiere validación en un Kindle físico.
-
-Como alternativa, desde una terminal disponible en el dispositivo, dentro de `LiteraryClock`, `sh play.sh --once` muestra la imagen del minuto actual y `sh play.sh` mantiene el reloj actualizado. Detenelo con Ctrl+C.
-
-El reproductor usa `eips`. La prueba en un Paperwhite físico sigue pendiente. La suspensión o la interfaz pueden interrumpir la pantalla. No se configura el inicio automático.
-
-## Diseñar el reloj
-
-Requiere Node.js 22 o posterior.
-
-```sh
-npm ci
-npm run docs:dev
-```
-
-La web ofrece un diseñador interactivo con comandos copiables y guías en español e inglés. La vista del diseñador es aproximada. Para comprobar el PNG real usá `clock.py sample` o la vista local con `python3 clock.py preview`.
-
-```sh
-npm run docs:build
-npm run docs:preview
-```
-
-El sitio estático se construye en `docs/.vitepress/dist`. Para publicar bajo una ruta de GitHub Pages, configurá la base con el nombre del repositorio al construir
-
-```sh
-DOCS_BASE=/nombre-del-repo/ npm run docs:build
-```
-
-El sitio generado puede publicarse como contenido estático. No se ha configurado un despliegue automático.
-
-## Configuración
-
-`project.json` define diseño, idiomas y filtros. Los parámetros de línea de comandos permiten sobrescribirlo. Las opciones globales van antes de la orden.
-
-```sh
-python3 clock.py --help
-python3 clock.py languages
-python3 clock.py --config examples/horizontal-rotate.json generate
-python3 clock.py export --locales es-ES ja-JP --out catalogue.json
-```
-
-Se admiten orientación y resolución, familias serif, sans y monospaced, tema claro u oscuro, cabecera, atribución y alineación. Las fuentes de sustitución del sistema cubren caracteres que una familia no incluya. Revisá las muestras de cada alfabeto. El tema oscuro es una opción visual y no garantiza ahorro energético en e-ink.
-
-La vista local permite editar la configuración y descargar el JSON resultante. La web estática copia comandos equivalentes para las opciones del showcase.
-
-## Estado de dispositivos
-
-El proyecto genera recursos y un manifiesto para Kindle e incluye un complemento experimental para KOReader. Su funcionamiento en un Kindle físico y los controladores de pantallas e-ink independientes quedan pendientes de pruebas en hardware.
-
-## Desarrollo
-
-```sh
-python3 -m unittest discover -s tests -v
-python3 scripts/update-showcase.py
-npm run docs:build
-```
-
-Los CSV proceden de [Literature Clock](https://github.com/cdmoro/literature-clock/tree/main/quotes). Las citas, traducciones y fuentes conservan sus derechos respectivos. Revisá las notas de terceros del repositorio original antes de redistribuirlas. No se ha elegido una licencia para el código de este prototipo.
-
-## Color y releases
-
-El showcase permite elegir colores de texto, resaltado y fondo, y comparar la vista monocromática con la de color. La salida `--display color` conserva RGB para pantallas compatibles. `--display mono` convierte a grises. La simulación web es aproximada.
-
-```sh
-python3 clock.py --display color --text-color '#17365d' --highlight-color '#c03d21' --background-color '#f7e8c5' generate --locales es-ES
-```
-
-`VERSION` controla la publicación de paquetes básicos. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes está en `releases/basic.json`. Cada idioma se entrega en un ZIP independiente junto con `SHA256SUMS`.
+To preview the release package locally:
 
 ```sh
 python3 scripts/build-release.py --dry-run
 python3 scripts/build-release.py --out release-assets
 ```
 
-El workflow usa un ejecutor macOS porque el renderizador depende de AppKit. No usa artefactos temporales de Actions para almacenar los ZIP. Consultá las guías de releases en la web para límites y costos. No se ha ejecutado una publicación remota.
+See [CONTRIBUTING-releases.md](CONTRIBUTING-releases.md) for the release process.
 
-## Vista previa de Python
+## Develop the website
 
 ```sh
-python3 clock.py preview
+npm ci
+python3 -m pip install -r requirements.txt
+npm run docs:dev
 ```
 
-Abre un servidor local en http://127.0.0.1:8765. Renderiza el PNG real con Swift y las fuentes de macOS bajo demanda. Sirve para comprobar la tipografía, el ajuste y los colores antes de generar la colección. La web VitePress ofrece una maqueta interactiva y comandos copiables.
+Build and preview the static site:
 
-La documentación está disponible en los idiomas del reloj. Las guías se generan desde `docs/.vitepress/i18n.json` mediante `python3 scripts/update-doc-locales.py`. Las guías principales en español e inglés se mantienen por separado.
+```sh
+npm run docs:build
+npm run docs:preview
+```
+
+The build prepares quote catalogues and visual assets in `docs/public/clock-downloads/`, then compiles VitePress to `docs/.vitepress/dist/`. To match the GitHub Pages project path locally, set `DOCS_BASE=/literary-clock-ink/` when building.
+
+## Project structure
+
+- `clock.py` and `text_clock.py`: CLI, image rendering, and text catalogue generation
+- `kindle/`: KOReader plugin and Kindle support files
+- `docs/`: VitePress designer and localized user guides
+- `scripts/`: website and release build tools
+- `releases/basic.json`: languages and configuration used for release packages
+- `VERSION`: release version
+
+Quote text, translations, and fonts retain their respective rights. The project has not selected a license for its code.

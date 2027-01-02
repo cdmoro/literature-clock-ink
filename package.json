@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "esbuild": "^0.21.5",
     "vitepress": "^1.6.4",
     "vue": "^3.5.48"
   },
@@ -11,8 +12,12 @@
     "node": ">=22"
   },
   "scripts": {
+    "clock:downloads": "python3 scripts/build-web-text.py",
+    "test:web-downloads": "npm run clock:downloads && node tests/web-downloads.mjs",
+    "predocs:dev": "npm run clock:downloads",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "python3 scripts/build-site.py",
+    "docs:compile": "vitepress build docs",
     "docs:preview": "vitepress preview docs"
   }
 }

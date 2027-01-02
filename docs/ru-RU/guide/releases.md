@@ -1,9 +1,19 @@
-# Скачать изображения
+# Скачать часы
 
-Откройте опубликованные версии на GitHub. Если пакет доступен, выберите язык и скачайте ZIP. Распакуйте его и проверьте изображение перед копированием на устройство.
+Выберите текстовый ZIP на своём языке и скачайте плагин KOReader.
 
-[GitHub · Скачать изображения](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Скачать часы](https://github.com/cdmoro/literature-clock-ink/releases)
 
-Если нужного языка или оформления нет, создайте свои изображения в редакторе часов.
+## Плагин KOReader
+
+Распакуйте ZIP часов и объедините LiteratureClock с хранилищем Kindle. Скопируйте literatureclock.koplugin в /mnt/us/koreader/plugins/. Перезапустите KOReader и откройте Literature Clock. Чтобы объединить языки, скопируйте JSON вторых часов рядом с manifest.json первых. Для отдельных часов сохраните обе папки.
+
+```text
+literatureclock-koplugin.zip
+```
+
+Для настройки часов воспользуйтесь веб-конструктором.
 
 [Создать часы](/ru-RU/design-your-clock)
+
+- [E-reader](/ru-RU/guide/ereader)

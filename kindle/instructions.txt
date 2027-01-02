@@ -1,15 +1,18 @@
-Literature Clock - Kindle installation
+Literature Clock - KOReader-compatible device installation
 
 Prerequisite: KOReader must already be installed and working on your Kindle.
 
-1. Copy the LiteraryClock folder to the root of your Kindle storage.
-   If the folder has another name, rename it to LiteraryClock.
-   The file should end up at /mnt/us/LiteraryClock/player.conf.
+1. Copy the LiteratureClock folder to the root of your Kindle storage.
+   If the folder has another name, rename it to LiteratureClock.
+   The file should end up at /mnt/us/LiteratureClock/player.conf.
+   If you already have another clock in LiteratureClock, put this clock's
+   folder inside /mnt/us/LiteratureClock/clocks/ instead, so both clocks
+   remain available.
 
-2. Copy the literaryclock.koplugin folder to the plugins folder
+2. Copy the literatureclock.koplugin folder to the plugins folder
    inside your KOReader installation.
    For a typical Kindle installation, the destination is
-   /mnt/us/koreader/plugins/literaryclock.koplugin/.
+   /mnt/us/koreader/plugins/literatureclock.koplugin/.
 
 3. Safely eject the Kindle. Restart KOReader if it is already running
    so it can detect the plugin.
@@ -18,4 +21,7 @@ Prerequisite: KOReader must already be installed and working on your Kindle.
    Tap the clock screen to pause, resume, or exit.
 
 Your computer can be disconnected after copying the files.
-The clock runs inside KOReader. Kindle sleep may interrupt updates.
+The clock runs inside KOReader and requests keep awake while running.
+Toggle it in the clock controls. It releases the request on pause or exit.
+If KOReader exits unexpectedly and Kindle remains awake, open Keep alive
+and choose Close to restore sleep.

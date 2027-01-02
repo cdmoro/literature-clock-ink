@@ -1,9 +1,19 @@
-# הורדת תמונות
+# הורדת שעונים
 
-פתחו את הגרסאות שפורסמו ב-GitHub. אם חבילה זמינה, בחרו שפה והורידו את קובץ ה-ZIP. חלצו ובדקו תמונה לפני ההעתקה למכשיר.
+בחרו ZIP טקסט בשפה שלכם והורידו גם את התוסף של KOReader.
 
-[GitHub · הורדת תמונות](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · הורדת שעונים](https://github.com/cdmoro/literature-clock-ink/releases)
 
-אם השפה או העיצוב חסרים, השתמשו בעיצוב השעון כדי ליצור תמונות.
+## תוסף KOReader
+
+חלצו את ZIP השעון ומזגו את LiteratureClock לאחסון Kindle. העתיקו literatureclock.koplugin אל /mnt/us/koreader/plugins/. הפעילו מחדש את KOReader ופתחו Literature Clock. לשילוב שפות העתיקו את JSON השעון השני לצד manifest.json של הראשון. לשעונים נפרדים שמרו את שתי התיקיות.
+
+```text
+literatureclock-koplugin.zip
+```
+
+להתאמת השעון השתמשו במעצב באתר.
 
 [עיצוב השעון](/he-IL/design-your-clock)
+
+- [E-reader](/he-IL/guide/ereader)

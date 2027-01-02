@@ -33,5 +33,15 @@
     "name": "Waveshare 7.5″ V2",
     "width": 480,
     "height": 800
+  },
+  "pocketbook-era": {
+    "name": "PocketBook Era",
+    "width": 1264,
+    "height": 1680
+  },
+  "pocketbook-inkpad-4": {
+    "name": "PocketBook InkPad 4",
+    "width": 1404,
+    "height": 1872
   }
 }

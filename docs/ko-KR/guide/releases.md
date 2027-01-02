@@ -1,9 +1,19 @@
-# 이미지 다운로드
+# 시계 다운로드
 
-GitHub의 공개 버전을 엽니다. 패키지가 있으면 언어를 선택하고 ZIP을 다운로드합니다. 압축을 풀고 이미지를 확인한 후 기기로 복사합니다.
+언어별 텍스트 ZIP과 KOReader 플러그인을 다운로드하세요.
 
-[GitHub · 이미지 다운로드](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · 시계 다운로드](https://github.com/cdmoro/literature-clock-ink/releases)
 
-원하는 언어나 디자인이 없으면 시계 디자인에서 이미지를 생성하세요.
+## KOReader 플러그인
+
+시계 ZIP을 풀고 LiteratureClock을 Kindle 저장소에 병합하세요. literatureclock.koplugin을 /mnt/us/koreader/plugins/에 복사하세요. KOReader를 다시 시작하고 Literature Clock을 여세요. 언어를 합치려면 두 번째 시계의 JSON을 첫 번째 manifest.json 옆에 복사하세요. 별도 시계는 두 폴더를 유지하세요.
+
+```text
+literatureclock-koplugin.zip
+```
+
+시계를 꾸미려면 웹 디자이너를 사용하세요.
 
 [시계 디자인하기](/ko-KR/design-your-clock)
+
+- [E-reader](/ko-KR/guide/ereader)

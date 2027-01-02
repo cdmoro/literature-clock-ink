@@ -1,9 +1,19 @@
-# Λήψη εικόνων
+# Λήψη ρολογιών
 
-Άνοιξε τις δημοσιευμένες εκδόσεις στο GitHub. Αν υπάρχει πακέτο, διάλεξε τη γλώσσα σου και κατέβασε το ZIP. Αποσυμπίεσέ το και έλεγξε μια εικόνα πριν την αντιγραφή στη συσκευή.
+Επίλεξε το ZIP κειμένου στη γλώσσα σου και κατέβασε το πρόσθετο KOReader.
 
-[GitHub · Λήψη εικόνων](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Λήψη ρολογιών](https://github.com/cdmoro/literature-clock-ink/releases)
 
-Αν λείπει η γλώσσα ή το σχέδιό σου, χρησιμοποίησε τη σχεδίαση ρολογιού για να δημιουργήσεις εικόνες.
+## Πρόσθετο KOReader
+
+Αποσυμπίεσε το ZIP του ρολογιού και συγχώνευσε το LiteratureClock στον χώρο του Kindle. Αντέγραψε το literatureclock.koplugin στο /mnt/us/koreader/plugins/. Επανεκκίνησε το KOReader και άνοιξε το Literature Clock. Για συνδυασμό γλωσσών αντέγραψε το JSON του δεύτερου ρολογιού δίπλα στο manifest.json του πρώτου. Κράτησε και τους δύο φακέλους για χωριστά ρολόγια.
+
+```text
+literatureclock-koplugin.zip
+```
+
+Για προσαρμογή χρησιμοποίησε τον σχεδιαστή ιστού.
 
 [Σχεδίαση ρολογιού](/el-GR/design-your-clock)
+
+- [E-reader](/el-GR/guide/ereader)

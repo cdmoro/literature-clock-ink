@@ -1,9 +1,19 @@
-# Bilder herunterladen
+# Uhren herunterladen
 
-Öffne die veröffentlichten Versionen auf GitHub. Falls ein Paket verfügbar ist, wähle deine Sprache und lade die ZIP-Datei herunter. Entpacke sie und prüfe ein Bild vor dem Kopieren auf das Gerät.
+Wähle das Text-ZIP deiner Sprache und lade auch das KOReader-Plugin herunter.
 
-[GitHub · Bilder herunterladen](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Uhren herunterladen](https://github.com/cdmoro/literature-clock-ink/releases)
 
-Fehlt deine Sprache oder dein Design, kannst du mit „Uhr gestalten“ eigene Bilder erzeugen.
+## KOReader-Plugin
+
+Entpacke das Uhren-ZIP und füge LiteratureClock zum Kindle-Speicher hinzu. Kopiere literatureclock.koplugin nach /mnt/us/koreader/plugins/. Starte KOReader neu und öffne Literature Clock. Für mehrere Sprachen kopiere die Sprach-JSON des zweiten Ordners neben manifest.json des ersten. Für getrennte Uhren behalte beide Ordner.
+
+```text
+literatureclock-koplugin.zip
+```
+
+Mit dem Web-Designer kannst du deine Uhr anpassen.
 
 [Uhr gestalten](/de-DE/design-your-clock)
+
+- [E-reader](/de-DE/guide/ereader)

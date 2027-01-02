@@ -1,4 +1,4 @@
-name: Basic image release
+name: Text clocks and KOReader plugin release
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: basic-image-release
+  group: text-clock-release
   cancel-in-progress: false
 
 jobs:
@@ -45,15 +45,16 @@ jobs:
   build-and-publish:
     needs: plan
     if: needs.plan.outputs.publish == 'true'
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: python3 -m pip install -r requirements.txt
-      - name: Generate basic packages
+        run: |
+          python3 -m pip install -r requirements.txt
+      - name: Generate text clocks and KOReader plugin
         run: python3 scripts/build-release.py --out "$RUNNER_TEMP/release-assets"
       - name: Publish release
         env:
@@ -63,5 +64,5 @@ jobs:
           extra=()
           if [[ "$VERSION_NUMBER" == *-* ]]; then extra+=(--prerelease); fi
           gh release create "v$VERSION_NUMBER" "$RUNNER_TEMP"/release-assets/*.zip "$RUNNER_TEMP/release-assets/SHA256SUMS" \
-            --target "$GITHUB_SHA" --title "Literary Clock Ink v$VERSION_NUMBER" \
-            --notes "Basic image packages. Each ZIP contains one language and its manifest." "${extra[@]}"
+            --target "$GITHUB_SHA" --title "Literature Clock Ink v$VERSION_NUMBER" \
+            --notes "For each language, choose either the compact one-quote-per-minute ZIP or the larger all-quotes ZIP. Download the standalone plugin ZIP separately. Merge LiteratureClock into Kindle storage and copy literatureclock.koplugin to /mnt/us/koreader/plugins/. Restart KOReader and open Literature Clock. Each clock ZIP contains one language. For a multilingual clock, copy another language's locale JSON into the first clock's folder beside manifest.json. Keep language folders separate to use separate clocks."
