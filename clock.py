@@ -290,7 +290,7 @@ def generate(project, out, overwrite=False, legacy_style=None, clock_name=None, 
         raise ValueError("La carpeta usa la estructura anterior. Elegí otra carpeta con --out para conservarla.")
     assets = out / "LiteratureClock"
     if clock_name is not None:
-        assets = assets / "clocks" / clock_folder_name(clock_name)
+        assets = assets / clock_folder_name(clock_name)
     assets.mkdir(parents=True, exist_ok=True)
     info = manifest(project, legacy_style)
     mp = assets / "manifest.json"
@@ -475,7 +475,7 @@ def main():
         elif name == "generate":
             p.add_argument("--out", type=Path, help="Carpeta dentro de images/")
             p.add_argument("--overwrite", action="store_true")
-            p.add_argument("--clock-name", help="Nombre para instalar este reloj junto a otros en LiteratureClock/clocks/")
+            p.add_argument("--clock-name", help="Nombre para instalar este reloj junto a otros en LiteratureClock/")
             p.add_argument("--no-review", action="store_true", help="Genera la colección sin revisar una imagen de muestra")
         elif name == "export":
             p.add_argument("--out", type=Path, default=ROOT / "catalogue.json")

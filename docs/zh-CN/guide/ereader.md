@@ -17,7 +17,8 @@
 
 设计并下载适用于 KOReader 的文字时钟，无需 Python。
 
-[KOReader 文字时钟](/en/guide/text-clock)
+[KOReader 文字时钟](/zh-CN/guide/text-clock)
+
 
 ## Kindle 安装示例
 
@@ -41,21 +42,20 @@
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. 将 LiteratureClock 复制到 Kindle 并与现有文件夹合并。时钟已放在 LiteratureClock/clocks 中。
+2. 将 LiteratureClock 复制到 Kindle 并与现有文件夹合并。时钟已放在 LiteratureClock 中。
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader 将文件夹名中的连字符和下划线替换为空格。例如 english_dark 显示为 english dark。

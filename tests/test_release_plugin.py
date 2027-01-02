@@ -28,6 +28,8 @@ class ReleasePluginTests(unittest.TestCase):
             checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
             self.assertEqual((Path(folder) / "SHA256SUMS").read_text().strip(),
                              f"{checksum}  {archive.name}")
+            self.assertEqual(sorted(path.name for path in Path(folder).glob("*.zip")),
+                             [archive.name])
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ The release version lives in `VERSION`. A push to `main` that changes this file 
 3. Set `VERSION` to a new version, such as `0.3.0`.
 4. Push the change to `main`, then check the run in Actions and the published assets in Releases.
 
-The workflow publishes two text-clock ZIPs per language: `one-quote` contains one quote per minute and is smaller; `all-quotes` contains every available variant. It also publishes a versioned KOReader plugin ZIP, the stable `literatureclock-koplugin.zip` alias used by the website, and `SHA256SUMS` for all ZIP files.
+The workflow publishes two text-clock ZIPs per language: `one-quote` contains one quote per minute and is smaller; `all-quotes` contains every available variant. It also publishes `literatureclock-koplugin-v<VERSION>.zip` and `SHA256SUMS` for all ZIP files. The website build reads `VERSION` and links to the matching plugin asset.
 
 ## Package size
 

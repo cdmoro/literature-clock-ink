@@ -25,17 +25,16 @@ def section(code):
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. {names}

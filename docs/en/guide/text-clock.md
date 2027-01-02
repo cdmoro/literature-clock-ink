@@ -24,8 +24,10 @@ Text uses fonts available to KOReader. Decorative backgrounds, borders, and cust
 
 ## Install
 
-Copy `LiteratureClock/` to Kindle storage and `literatureclock.koplugin/` to `koreader/plugins/`. Restart KOReader and open Literature Clock. To keep an existing clock, place the new catalogue under `LiteratureClock/clocks/name/`.
+Copy `LiteratureClock/` to Kindle storage and `literatureclock.koplugin/` to `koreader/plugins/`. Restart KOReader and open Literature Clock. To keep an existing clock, place the new catalogue under `LiteratureClock/name/`.
 
 The plugin can keep supported devices awake while the clock runs. Toggle this in the clock controls. Pausing or exiting releases the request. This uses more battery.
+
+To use the selected Literature Clock on KOReader's sleep screen, enable **Clock on sleep screen** in the KOReader main menu. The clock is rendered when the device enters sleep and stays still until the next wake and sleep cycle. The first installed clock is used until you open another clock, which becomes the selected one.
 
 Release text packages contain `LiteratureClock/`. Download the separate KOReader plugin as well.

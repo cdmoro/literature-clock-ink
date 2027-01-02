@@ -26,8 +26,10 @@ La opción de idioma de la cabecera funciona en ambos formatos. En el reloj de t
 
 ## Instalar
 
-Copiá `LiteratureClock/` a la raíz del almacenamiento del Kindle y `literatureclock.koplugin/` a `koreader/plugins/`. Reiniciá KOReader y abrí Literature Clock. Si ya tenés un reloj instalado, colocá el nuevo catálogo en `LiteratureClock/clocks/nombre/` para conservar ambos.
+Copiá `LiteratureClock/` a la raíz del almacenamiento del Kindle y `literatureclock.koplugin/` a `koreader/plugins/`. Reiniciá KOReader y abrí Literature Clock. Si ya tenés un reloj instalado, colocá el nuevo catálogo en `LiteratureClock/nombre/` para conservar ambos.
 
 Mientras el reloj funciona, el complemento puede mantener despiertos los dispositivos compatibles. Podés desactivar esta opción desde sus controles. Al pausar o salir se libera la solicitud. Consume más batería.
+
+Para usar Literature Clock en la pantalla de reposo de KOReader, activá **Reloj en pantalla de reposo** en el menú principal de KOReader. El plugin dibuja el reloj al entrar en reposo; la imagen queda fija hasta el siguiente ciclo de despertar y reposo. Se usa el primer reloj instalado hasta que abras otro, que pasa a ser el seleccionado.
 
 Los paquetes de texto de las versiones publicadas incluyen `LiteratureClock/`. Descargá también el complemento independiente de KOReader.

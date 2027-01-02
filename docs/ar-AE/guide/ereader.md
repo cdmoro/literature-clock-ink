@@ -17,7 +17,8 @@
 
 صمّم ساعة نصية ونزّلها لاستخدامها في KOReader. لا تحتاج إلى Python.
 
-[ساعة نصية لـ KOReader](/en/guide/text-clock)
+[ساعة نصية لـ KOReader](/ar-AE/guide/text-clock)
+
 
 ## مثال التثبيت على Kindle
 
@@ -41,21 +42,20 @@
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. انسخ LiteratureClock إلى Kindle وادمج المحتويات مع المجلد الموجود. الساعات موجودة بالفعل في LiteratureClock/clocks.
+2. انسخ LiteratureClock إلى Kindle وادمج المحتويات مع المجلد الموجود. الساعات موجودة بالفعل في LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. يستبدل KOReader الشرطات والشرطات السفلية في اسم المجلد بمسافات. يظهر english_dark باسم english dark.

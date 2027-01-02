@@ -46,7 +46,7 @@ class TextCatalogueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             archive = release["build_text_package"](Path(folder), "1.2.3", project, "es-ES")
             with ZipFile(archive) as z:
-                prefix = "LiteratureClock/clocks/es-ES/"
+                prefix = "LiteratureClock/es-ES/"
                 self.assertIn(prefix + "manifest.json", z.namelist())
                 self.assertIn(prefix + "es-ES.json", z.namelist())
                 self.assertFalse(any(name.endswith(".png") for name in z.namelist()))

@@ -11,6 +11,7 @@ local directory = debug.getinfo(1, "S").source:match("^@(.*/)") or ""
 local Awake = dofile(directory .. "awake.lua")
 local TextView = dofile(directory .. "textview.lua")
 local TextCatalogue = dofile(directory .. "textcatalogue.lua")
+local activeClockView
 
 -- Keep generated images separate from the plugin so they can be replaced.
 local ROOT = (G_reader_settings and G_reader_settings:readSetting("literatureclock_root"))
@@ -18,9 +19,9 @@ local ROOT = (G_reader_settings and G_reader_settings:readSetting("literatureclo
         or require("datastorage"):getDataDir() .. "/LiteratureClock")
 
 local labels = {
-    ["es-ES"] = {"Iniciar reloj", "Pausar", "Reanudar", "Salir", "Cerrar menú", "No se encontraron las imágenes del reloj.", "Cambiar reloj", "Anterior", "Siguiente", "Cerrar", "Elegir un reloj", "Literature Clock", "No hay relojes instalados."},
-    ["en-US"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
-    ["en-GB"] = {"Start clock", "Pause", "Resume", "Exit", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
+    ["es-ES"] = {"Iniciar reloj", "Pausar", "Reanudar", "Salir del reloj", "Cerrar menú", "No se encontraron las imágenes del reloj.", "Cambiar reloj", "Anterior", "Siguiente", "Cerrar", "Elegir un reloj", "Literature Clock", "No hay relojes instalados."},
+    ["en-US"] = {"Start clock", "Pause", "Resume", "Exit clock", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
+    ["en-GB"] = {"Start clock", "Pause", "Resume", "Exit clock", "Close menu", "Clock images not found.", "Change clock", "Previous", "Next", "Close", "Choose a clock", "Literature Clock", "No clocks installed."},
     ["de-DE"] = {"Uhr starten", "Pausieren", "Fortsetzen", "Beenden", "Menü schließen", "Uhrbilder fehlen.", "Uhr wechseln", "Zurück", "Weiter", "Schließen", "Uhr auswählen", "Literature Clock", "Keine Uhren installiert."},
     ["fr-FR"] = {"Démarrer l’horloge", "Pause", "Reprendre", "Quitter", "Fermer le menu", "Images de l’horloge introuvables.", "Changer d’horloge", "Précédent", "Suivant", "Fermer", "Choisir une horloge", "Literature Clock", "Aucune horloge installée."},
     ["it-IT"] = {"Avvia orologio", "Pausa", "Riprendi", "Esci", "Chiudi menu", "Immagini dell’orologio mancanti.", "Cambia orologio", "Precedente", "Successivo", "Chiudi", "Scegli un orologio", "Literature Clock", "Nessun orologio installato."},
@@ -111,7 +112,7 @@ local function findImage(config, date)
     return nil, paths[1]
 end
 
-local installedClocks, chooseClock
+local installedClocks, chooseClock, buildSleepScreenChild
 
 local ClockView = InputContainer:extend{
     covers_fullscreen = true,
@@ -129,6 +130,7 @@ function ClockView:init()
     end
     -- The caller checks the first image before showing the view.
     self:refresh(true)
+    activeClockView = self
     self:registerTouchZones({{
         id = "literary_clock_controls",
         ges = "tap",
@@ -213,6 +215,15 @@ function ClockView:showControls()
                 dismiss()
                 self:showControls()
             end }},
+            {{ text = ((deviceTexts()[1]:match("Iniciar") and "Reloj en pantalla de reposo: " or "Clock on sleep screen: ")
+                .. ((G_reader_settings and G_reader_settings:readSetting("literatureclock_sleep_screen") == true)
+                    and (deviceTexts()[1]:match("Iniciar") and "Activado" or "On")
+                    or (deviceTexts()[1]:match("Iniciar") and "Desactivado" or "Off"))), callback = function()
+                local enabled = not (G_reader_settings and G_reader_settings:readSetting("literatureclock_sleep_screen") == true)
+                if G_reader_settings then G_reader_settings:saveSetting("literatureclock_sleep_screen", enabled) end
+                dismiss()
+                self:showControls()
+            end }},
             {{ text = self.texts[5], callback = dismiss }},
         },
         dismissable = false,
@@ -221,6 +232,7 @@ function ClockView:showControls()
 end
 
 function ClockView:onCloseWidget()
+    if activeClockView == self then activeClockView = nil end
     if self.awake then self.awake:disable() end
     self.running = false
     UIManager:unschedule(self.tick)
@@ -241,10 +253,39 @@ local LiteratureClock = WidgetContainer:extend{ name = "literatureclock" }
 
 function LiteratureClock:init()
     self.ui.menu:registerToMainMenu(self)
+    local ok, Screensaver = pcall(require, "ui/screensaver")
+    if ok and Screensaver then
+        self.orig_screensaver_show = Screensaver.show
+        local plugin = self
+        Screensaver.show = function(ss)
+            local enabled = G_reader_settings and G_reader_settings:readSetting("literatureclock_sleep_screen") == true
+            local child = enabled and buildSleepScreenChild() or nil
+            if enabled and child then
+                local ScreenSaverWidget = require("ui/widget/screensaverwidget")
+                local Blitbuffer = require("ffi/blitbuffer")
+                ss.screensaver_widget = ScreenSaverWidget:new{
+                    widget = child, background = Blitbuffer.COLOR_WHITE, covers_fullscreen = true,
+                }
+                ss.screensaver_widget.modal = true
+                ss.screensaver_widget.dithered = true
+                UIManager:show(ss.screensaver_widget, "full")
+                return
+            end
+            return plugin.orig_screensaver_show(ss)
+        end
+    end
 end
 
--- Each collection owns its player.conf and locale folders. The original
--- root-level collection remains usable for installations made before clocks/.
+function LiteratureClock:onResume()
+    if not activeClockView then return end
+    -- KOReader may close the sleep-screen wrapper (and its child) on wake.
+    -- Rebuild the current minute so the open clock is ready to keep running.
+    if activeClockView.current_key ~= nil then activeClockView.current_key = nil end
+    if activeClockView.current_path ~= nil then activeClockView.current_path = nil end
+    if type(activeClockView.refresh) == "function" then activeClockView:refresh() end
+end
+
+-- Collections can live directly in LiteratureClock or in their own folders.
 installedClocks = function()
     local clocks = {}
     local function add(root, fallback)
@@ -268,7 +309,7 @@ installedClocks = function()
         clocks[#clocks + 1] = { name = name, config = config }
     end
     add(ROOT, "Default clock")
-    local directory = ROOT .. "/clocks"
+    local directory = ROOT
     -- Discover collections without LuaFileSystem, which is not bundled by
     -- every KOReader build. A directory listing is enough; readConfig filters
     -- out entries that are not clock collections.
@@ -289,20 +330,51 @@ installedClocks = function()
 end
 
 local function openClock(config)
+    if G_reader_settings and config.root then
+        G_reader_settings:saveSetting("literatureclock_selected_root", config.root)
+    end
     if config.kind == "text" then
-        UIManager:show(TextView:new{
+        activeClockView = TextView:new{
             manifest = config.manifest, data_dir = config.root,
             changeClock = function()
                 local clocks = installedClocks()
                 if #clocks > 0 then chooseClock(clocks, 1) end
             end,
-        })
+        }
+        local view = activeClockView
+        local on_close = view.onCloseWidget
+        view.onCloseWidget = function(widget, ...)
+            if activeClockView == view then activeClockView = nil end
+            if on_close then return on_close(widget, ...) end
+        end
+        UIManager:show(activeClockView)
         return
     end
-    UIManager:show(ClockView:new{
+    activeClockView = ClockView:new{
         config = config,
         texts = deviceTexts(),
-    })
+    }
+    UIManager:show(activeClockView)
+end
+
+buildSleepScreenChild = function()
+    local clocks = installedClocks()
+    local wanted = G_reader_settings and G_reader_settings:readSetting("literatureclock_selected_root")
+    local config
+    for _, clock in ipairs(clocks) do
+        if clock.config.root == wanted then config = clock.config; break end
+    end
+    config = config or (clocks[1] and clocks[1].config)
+    if not config then return nil end
+    if config.kind == "text" then
+        local view = TextView:new{
+            manifest = config.manifest, data_dir = config.root, screensaver_mode = true,
+        }
+        return view[1]
+    end
+    local path = findImage(config, os.date("*t"))
+    if not path then return nil end
+    return ImageWidget:new{ file = path, width = Screen:getWidth(), height = Screen:getHeight(), scale_factor = 0 }
 end
 
 chooseClock = function(clocks, page)
@@ -343,13 +415,22 @@ function LiteratureClock:addToMainMenu(items)
             local clocks = installedClocks()
             if #clocks == 0 then
                 UIManager:show(InfoMessage:new{
-                    text = deviceTexts()[13] .. "\n" .. ROOT .. "/clocks/",
+                    text = deviceTexts()[13] .. "\n" .. ROOT .. "/",
                 })
             elseif #clocks == 1 then
                 openClock(clocks[1].config)
             else
                 chooseClock(clocks, 1)
             end
+        end,
+    }
+    local sleep_enabled = G_reader_settings and G_reader_settings:readSetting("literatureclock_sleep_screen") == true
+    items.literatureclock_sleep_screen = {
+        text = (deviceTexts()[1]:match("Iniciar") and "Reloj en pantalla de reposo: " or "Clock on sleep screen: ")
+            .. (sleep_enabled and "On" or "Off"),
+        callback = function()
+            if G_reader_settings then G_reader_settings:saveSetting("literatureclock_sleep_screen", not sleep_enabled) end
+            UIManager:setDirty("all", "ui")
         end,
     }
 end

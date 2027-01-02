@@ -1,8 +1,8 @@
 import { withBase } from 'vitepress'
 
 const root = () => withBase('/clock-downloads/')
-export const pluginDownload = () =>
-  'https://github.com/cdmoro/literature-clock-ink/releases/latest/download/literatureclock-koplugin.zip'
+export const pluginDownload = (version: string) =>
+  `https://github.com/cdmoro/literature-clock-ink/releases/download/v${encodeURIComponent(version)}/literatureclock-koplugin-v${encodeURIComponent(version)}.zip`
 async function get(path: string) {
   const response = await fetch(root() + path)
   if (!response.ok) throw new Error('Download unavailable')
@@ -111,7 +111,7 @@ export async function downloadClock(options: {
   name: string; locales: string[]; quoteSet: 'one' | 'all'; design: any; info: {plugin_version: string; locales: Record<string, string>}
 }) {
   const { name, locales, quoteSet, design, info } = options
-  const prefix = 'LiteratureClock/clocks/' + name + '/'
+  const prefix = 'LiteratureClock/' + name + '/'
   const entries: Entry[] = []
   const add = (path: string, bytes: Uint8Array) => entries.push({ name: path, bytes })
   for (const locale of locales) {
@@ -125,8 +125,8 @@ export async function downloadClock(options: {
   add(prefix + 'manifest.json', encode(JSON.stringify(manifest, null, 2)))
   add('README.txt', encode(
     'Literature Clock / Reloj literario\n\n' +
-    'Copy LiteratureClock/ to Kindle storage. Download and install literatureclock.koplugin separately in koreader/plugins/. Restart KOReader and open Literature Clock.\n' +
-    'Copiá LiteratureClock/ al almacenamiento del Kindle. Instalá literatureclock.koplugin en koreader/plugins/. Reiniciá KOReader y abrí Literature Clock.\n'))
+    'Copy the clock folder inside LiteratureClock/ on Kindle storage. To add a language later, copy its locale JSON beside manifest.json; the plugin detects it when reopened. Download literatureclock.koplugin separately and copy it into koreader/plugins/. Restart KOReader and open Literature Clock.\n' +
+    'Copiá la carpeta del reloj dentro de LiteratureClock/ en el Kindle. Para agregar otro idioma más adelante, copiá su JSON junto a manifest.json; el plugin lo detecta al volver a abrirlo. Descargá literatureclock.koplugin por separado y copialo dentro de koreader/plugins/. Reiniciá KOReader y abrí Literature Clock.\n'))
   const blob = await zip(entries), url = URL.createObjectURL(blob)
   const link = document.createElement('a'); link.href = url; link.download = name + '.zip'
   document.body.appendChild(link); link.click(); link.remove()

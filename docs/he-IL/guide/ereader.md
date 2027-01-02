@@ -17,7 +17,8 @@
 
 עצבו שעון טקסט והורידו אותו ל-KOReader. אין צורך ב-Python.
 
-[שעון טקסט ל-KOReader](/en/guide/text-clock)
+[שעון טקסט ל-KOReader](/he-IL/guide/text-clock)
+
 
 ## דוגמת התקנה ב-Kindle
 
@@ -41,21 +42,20 @@
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. העתיקו את LiteratureClock ל-Kindle ומזגו עם התיקייה הקיימת. השעונים כבר נמצאים ב-LiteratureClock/clocks.
+2. העתיקו את LiteratureClock ל-Kindle ומזגו עם התיקייה הקיימת. השעונים כבר נמצאים ב-LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader מחליף מקפים וקווים תחתונים בשם התיקייה ברווחים. english_dark מוצג בתור english dark.

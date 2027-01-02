@@ -52,7 +52,7 @@ The plugin is experimental and still needs validation on physical e-reader hardw
 
 ## Releases and downloads
 
-`VERSION` controls releases. Updating it on `main` starts the release workflow. The workflow skips a version that already exists, and publishes per-language text clock ZIPs in `one-quote` and `all-quotes` variants, a versioned plugin ZIP, a stable `literatureclock-koplugin.zip` alias, and `SHA256SUMS`.
+`VERSION` controls releases. Updating it on `main` starts the release workflow. The workflow skips a version that already exists, and publishes per-language text clock ZIPs in `one-quote` and `all-quotes` variants, a versioned KOReader plugin ZIP, and `SHA256SUMS`. The website reads `VERSION` during its build and links to the matching plugin ZIP.
 
 GitHub Pages builds and deploys the static designer when a release is published. The site assembles personalized text-clock ZIPs in the browser, so no per-user build runs on the server. Image-clock generation remains available through the CLI.
 

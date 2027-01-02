@@ -4,16 +4,16 @@
     "Si el complemento ya está instalado y actualizado, no hace falta copiarlo de nuevo. Copialo cuando haya una actualización. Para instalar o cambiar un reloj, copiá sus imágenes y su configuración.",
     "Un solo complemento permite elegir distintos relojes desde KOReader. Cada reloj tiene su propia carpeta, imágenes y configuración.",
     "Generá cada reloj con un nombre distinto usando --clock-name. Podés usar la misma carpeta de salida para todos.",
-    "Copiá LiteratureClock al Kindle y combiná su contenido con la carpeta existente. La generación ya coloca cada reloj en clocks dentro de LiteratureClock.",
+    "Copiá LiteratureClock al Kindle y combiná su contenido con la carpeta existente. La generación guarda cada reloj directamente en LiteratureClock, dentro de una carpeta con su nombre.",
     "KOReader muestra el nombre de la carpeta reemplazando guiones y guiones bajos por espacios. Por ejemplo, espanol-clasico aparece como espanol clasico.",
-    "Abrí KOReader → Literature Clock y elegí el reloj. Si todavía tenés un player.conf válido directamente en LiteratureClock, también aparecerá como reloj predeterminado."
+    "Abrí KOReader → Literature Clock y elegí un reloj. Si instalaste uno solo directamente en LiteratureClock, se abrirá sin mostrar el selector."
   ],
   "en-US": [
     "Install multiple clocks",
     "If the plugin is already installed and up to date, there is no need to copy it again. Copy it when it is updated. To install or change a clock, copy its images and configuration.",
     "One plugin lets you choose different clocks in KOReader. Each clock has its own folder, images and configuration.",
     "Generate each clock with a different --clock-name. You can use the same output folder for all of them.",
-    "Copy LiteratureClock to the Kindle and merge its contents with the existing folder. Generation already places each clock in LiteratureClock/clocks.",
+    "Copy LiteratureClock to the Kindle and merge its contents with the existing folder. Generation already places each clock in LiteratureClock.",
     "KOReader shows the folder name with hyphens and underscores replaced by spaces. For example, english_dark appears as english dark.",
     "Open KOReader → Literature Clock and choose a clock. An existing valid player.conf directly in LiteratureClock also appears as the default clock."
   ],
@@ -22,7 +22,7 @@
     "If the plugin is already installed and up to date, there is no need to copy it again. Copy it when it is updated. To install or change a clock, copy its images and configuration.",
     "One plugin lets you choose different clocks in KOReader. Each clock has its own folder, images and configuration.",
     "Generate each clock with a different --clock-name. You can use the same output folder for all of them.",
-    "Copy LiteratureClock to the Kindle and merge its contents with the existing folder. Generation already places each clock in LiteratureClock/clocks.",
+    "Copy LiteratureClock to the Kindle and merge its contents with the existing folder. Generation already places each clock in LiteratureClock.",
     "KOReader shows the folder name with hyphens and underscores replaced by spaces. For example, english_dark appears as english dark.",
     "Open KOReader → Literature Clock and choose a clock. An existing valid player.conf directly in LiteratureClock also appears as the default clock."
   ],
@@ -31,7 +31,7 @@
     "Ist das Plugin bereits aktuell installiert, musst du es nur bei einem Update erneut kopieren. Zum Installieren oder Ändern einer Uhr kopiere ihre Bilder und Einstellungen.",
     "Ein Plugin erlaubt die Auswahl verschiedener Uhren in KOReader. Jede Uhr hat eigene Bilder und Einstellungen.",
     "Erzeuge jede Uhr mit einem anderen --clock-name. Der Ausgabeordner kann derselbe sein.",
-    "Kopiere LiteratureClock auf den Kindle und füge den Inhalt mit dem vorhandenen Ordner zusammen. Die Uhren liegen bereits unter LiteratureClock/clocks.",
+    "Kopiere LiteratureClock auf den Kindle und füge den Inhalt mit dem vorhandenen Ordner zusammen. Die Uhren liegen bereits unter LiteratureClock.",
     "KOReader ersetzt Bindestriche und Unterstriche im Ordnernamen durch Leerzeichen. Aus english_dark wird english dark.",
     "Öffne KOReader → Literature Clock und wähle eine Uhr. Eine gültige player.conf direkt in LiteratureClock erscheint ebenfalls als Standarduhr."
   ],
@@ -40,7 +40,7 @@
     "Si le module est déjà à jour, recopiez-le uniquement lors d’une mise à jour. Pour installer ou modifier une horloge, copiez ses images et sa configuration.",
     "Un seul module permet de choisir plusieurs horloges dans KOReader. Chaque horloge possède ses images et sa configuration.",
     "Générez chaque horloge avec un --clock-name différent. Le dossier de sortie peut être commun.",
-    "Copiez LiteratureClock sur le Kindle et fusionnez son contenu avec le dossier existant. Les horloges sont déjà dans LiteratureClock/clocks.",
+    "Copiez LiteratureClock sur le Kindle et fusionnez son contenu avec le dossier existant. Les horloges sont déjà dans LiteratureClock.",
     "KOReader remplace les tirets et les underscores du nom du dossier par des espaces. english_dark devient english dark.",
     "Ouvrez KOReader → Literature Clock et choisissez une horloge. Un player.conf valide directement dans LiteratureClock apparaît aussi comme horloge par défaut."
   ],
@@ -49,7 +49,7 @@
     "Se il plugin è già aggiornato, ricopialo solo quando viene aggiornato. Per installare o modificare un orologio, copia immagini e configurazione.",
     "Un solo plugin permette di scegliere diversi orologi in KOReader. Ogni orologio ha immagini e configurazione proprie.",
     "Genera ogni orologio con un --clock-name diverso. Puoi usare la stessa cartella di output.",
-    "Copia LiteratureClock sul Kindle e unisci il contenuto alla cartella esistente. Gli orologi sono già in LiteratureClock/clocks.",
+    "Copia LiteratureClock sul Kindle e unisci il contenuto alla cartella esistente. Gli orologi sono già in LiteratureClock.",
     "KOReader sostituisce trattini e underscore nel nome della cartella con spazi. english_dark diventa english dark.",
     "Apri KOReader → Literature Clock e scegli un orologio. Un player.conf valido direttamente in LiteratureClock appare anche come orologio predefinito."
   ],
@@ -58,7 +58,7 @@
     "Se o plugin já está atualizado, copie-o novamente apenas quando houver atualização. Para instalar ou alterar um relógio, copie suas imagens e configuração.",
     "Um único plugin permite escolher relógios diferentes no KOReader. Cada relógio tem imagens e configuração próprias.",
     "Gere cada relógio com um --clock-name diferente. Você pode usar a mesma pasta de saída.",
-    "Copie LiteratureClock para o Kindle e mescle com a pasta existente. Os relógios já estão em LiteratureClock/clocks.",
+    "Copie LiteratureClock para o Kindle e mescle com a pasta existente. Os relógios já estão em LiteratureClock.",
     "O KOReader troca hífens e sublinhados do nome da pasta por espaços. english_dark aparece como english dark.",
     "Abra KOReader → Literature Clock e escolha um relógio. Um player.conf válido diretamente em LiteratureClock também aparece como relógio padrão."
   ],
@@ -67,7 +67,7 @@
     "Se o complemento já está atualizado, volte a copiá-lo apenas quando houver uma atualização. Para instalar ou alterar um relógio, copie as imagens e a configuração.",
     "Um complemento permite escolher relógios diferentes no KOReader. Cada relógio tem imagens e configuração próprias.",
     "Gere cada relógio com um --clock-name diferente. Pode usar a mesma pasta de saída.",
-    "Copie LiteratureClock para o Kindle e una o conteúdo à pasta existente. Os relógios já estão em LiteratureClock/clocks.",
+    "Copie LiteratureClock para o Kindle e una o conteúdo à pasta existente. Os relógios já estão em LiteratureClock.",
     "O KOReader substitui hífenes e sublinhados do nome da pasta por espaços. english_dark aparece como english dark.",
     "Abra KOReader → Literature Clock e escolha um relógio. Um player.conf válido diretamente em LiteratureClock também aparece como relógio predefinido."
   ],
@@ -76,7 +76,7 @@
     "Jeśli wtyczka jest aktualna, skopiuj ją ponownie dopiero po aktualizacji. Aby zainstalować lub zmienić zegar, skopiuj jego obrazy i konfigurację.",
     "Jedna wtyczka pozwala wybierać różne zegary w KOReader. Każdy ma własne obrazy i konfigurację.",
     "Wygeneruj każdy zegar z innym --clock-name. Możesz użyć tego samego folderu wyjściowego.",
-    "Skopiuj LiteratureClock na Kindle i połącz zawartość z istniejącym folderem. Zegary są już w LiteratureClock/clocks.",
+    "Skopiuj LiteratureClock na Kindle i połącz zawartość z istniejącym folderem. Zegary są już w LiteratureClock.",
     "KOReader zamienia łączniki i podkreślenia w nazwie folderu na spacje. english_dark będzie wyświetlane jako english dark.",
     "Otwórz KOReader → Literature Clock i wybierz zegar. Poprawny player.conf bezpośrednio w LiteratureClock pojawi się też jako zegar domyślny."
   ],
@@ -85,7 +85,7 @@
     "Если плагин уже актуален, скопируйте его снова только после обновления. Для установки или изменения часов скопируйте их изображения и настройки.",
     "Один плагин позволяет выбирать разные часы в KOReader. У каждых часов свои изображения и настройки.",
     "Создайте каждые часы с отдельным --clock-name. Папка вывода может быть общей.",
-    "Скопируйте LiteratureClock на Kindle и объедините содержимое с существующей папкой. Часы уже находятся в LiteratureClock/clocks.",
+    "Скопируйте LiteratureClock на Kindle и объедините содержимое с существующей папкой. Часы уже находятся в LiteratureClock.",
     "KOReader заменяет дефисы и подчёркивания в имени папки пробелами. english_dark отображается как english dark.",
     "Откройте KOReader → Literature Clock и выберите часы. Корректный player.conf прямо в LiteratureClock также появится как часы по умолчанию."
   ],
@@ -94,7 +94,7 @@
     "إذا كانت الإضافة محدثة بالفعل فلا تنسخها مجددًا إلا عند تحديثها. لتثبيت ساعة أو تغييرها، انسخ صورها وإعداداتها.",
     "تتيح إضافة واحدة اختيار ساعات مختلفة في KOReader. لكل ساعة صورها وإعداداتها.",
     "ولّد كل ساعة باستخدام --clock-name مختلف. يمكن استخدام مجلد إخراج واحد للجميع.",
-    "انسخ LiteratureClock إلى Kindle وادمج المحتويات مع المجلد الموجود. الساعات موجودة بالفعل في LiteratureClock/clocks.",
+    "انسخ LiteratureClock إلى Kindle وادمج المحتويات مع المجلد الموجود. الساعات موجودة بالفعل في LiteratureClock.",
     "يستبدل KOReader الشرطات والشرطات السفلية في اسم المجلد بمسافات. يظهر english_dark باسم english dark.",
     "افتح KOReader → Literature Clock واختر ساعة. يظهر أيضًا player.conf الصالح مباشرة في LiteratureClock كساعة افتراضية."
   ],
@@ -103,7 +103,7 @@
     "אם התוסף כבר מעודכן, העתיקו אותו שוב רק כשיש עדכון. להתקנה או שינוי של שעון, העתיקו את התמונות וההגדרות שלו.",
     "תוסף אחד מאפשר לבחור שעונים שונים ב-KOReader. לכל שעון תמונות והגדרות משלו.",
     "צרו כל שעון עם --clock-name שונה. אפשר להשתמש באותה תיקיית פלט.",
-    "העתיקו את LiteratureClock ל-Kindle ומזגו עם התיקייה הקיימת. השעונים כבר נמצאים ב-LiteratureClock/clocks.",
+    "העתיקו את LiteratureClock ל-Kindle ומזגו עם התיקייה הקיימת. השעונים כבר נמצאים ב-LiteratureClock.",
     "KOReader מחליף מקפים וקווים תחתונים בשם התיקייה ברווחים. english_dark מוצג בתור english dark.",
     "פתחו KOReader → Literature Clock ובחרו שעון. player.conf תקין ישירות ב-LiteratureClock יופיע גם כשעון ברירת המחדל."
   ],
@@ -112,7 +112,7 @@
     "プラグインが最新版なら、更新時だけ再コピーしてください。 時計の追加や変更には、その画像と設定をコピーします。",
     "一つのプラグインで KOReader から時計を選べます。時計ごとに画像と設定を持ちます。",
     "時計ごとに異なる --clock-name を指定して生成します。出力先は共通で構いません。",
-    "LiteratureClock を Kindle にコピーし、既存のフォルダーと統合します。時計はすでに LiteratureClock/clocks に配置されています。",
+    "LiteratureClock を Kindle にコピーし、既存のフォルダーと統合します。時計はすでに LiteratureClock に配置されています。",
     "KOReader はフォルダー名のハイフンとアンダースコアを空白に置き換えます。english_dark は english dark と表示されます。",
     "KOReader → Literature Clock を開いて時計を選びます。LiteratureClock 直下の有効な player.conf も既定の時計として表示されます。"
   ],
@@ -121,7 +121,7 @@
     "플러그인이 최신이면 업데이트할 때만 다시 복사하세요. 시계를 설치하거나 변경하려면 이미지와 설정을 복사하세요.",
     "플러그인 하나로 KOReader에서 여러 시계를 선택할 수 있습니다. 각 시계에는 자체 이미지와 설정이 있습니다.",
     "각 시계에 다른 --clock-name을 지정하세요. 출력 폴더는 같아도 됩니다.",
-    "LiteratureClock을 Kindle에 복사하고 기존 폴더와 병합하세요. 시계는 이미 LiteratureClock/clocks에 있습니다.",
+    "LiteratureClock을 Kindle에 복사하고 기존 폴더와 병합하세요. 시계는 이미 LiteratureClock에 있습니다.",
     "KOReader는 폴더 이름의 하이픈과 밑줄을 공백으로 바꿉니다. english_dark는 english dark로 표시됩니다.",
     "KOReader → Literature Clock에서 시계를 선택하세요. LiteratureClock 바로 아래의 유효한 player.conf도 기본 시계로 표시됩니다."
   ],
@@ -130,7 +130,7 @@
     "插件已是最新版本时无需重复复制，更新时再复制。 安装或更改时钟时，复制其图片和配置即可。",
     "一个插件即可在 KOReader 中选择不同的时钟。每个时钟都有自己的图片和配置。",
     "为每个时钟指定不同的 --clock-name。可以使用同一个输出文件夹。",
-    "将 LiteratureClock 复制到 Kindle 并与现有文件夹合并。时钟已放在 LiteratureClock/clocks 中。",
+    "将 LiteratureClock 复制到 Kindle 并与现有文件夹合并。时钟已放在 LiteratureClock 中。",
     "KOReader 将文件夹名中的连字符和下划线替换为空格。例如 english_dark 显示为 english dark。",
     "打开 KOReader → Literature Clock 并选择时钟。LiteratureClock 下直接存在的有效 player.conf 也会作为默认时钟显示。"
   ],
@@ -139,7 +139,7 @@
     "Αν το πρόσθετο είναι ενημερωμένο, αντέγραψέ το ξανά μόνο σε ενημέρωση. Για εγκατάσταση ή αλλαγή ρολογιού αντέγραψε τις εικόνες και τις ρυθμίσεις του.",
     "Ένα πρόσθετο επιτρέπει επιλογή ρολογιών στο KOReader. Κάθε ρολόι έχει δικές του εικόνες και ρυθμίσεις.",
     "Δημιούργησε κάθε ρολόι με διαφορετικό --clock-name. Μπορείς να χρησιμοποιήσεις τον ίδιο φάκελο εξόδου.",
-    "Αντέγραψε το LiteratureClock στο Kindle και συγχώνευσε τα περιεχόμενα με τον υπάρχοντα φάκελο. Τα ρολόγια βρίσκονται ήδη στο LiteratureClock/clocks.",
+    "Αντέγραψε το LiteratureClock στο Kindle και συγχώνευσε τα περιεχόμενα με τον υπάρχοντα φάκελο. Τα ρολόγια βρίσκονται ήδη στο LiteratureClock.",
     "Το KOReader αντικαθιστά παύλες και κάτω παύλες στο όνομα φακέλου με κενά. Το english_dark εμφανίζεται ως english dark.",
     "Άνοιξε KOReader → Literature Clock και επίλεξε ρολόι. Έγκυρο player.conf απευθείας στο LiteratureClock εμφανίζεται και ως προεπιλογή."
   ],
@@ -148,7 +148,7 @@
     "Se la kromprogramo estas aktuala, rekopiu ĝin nur post ĝisdatigo. Por instali aŭ ŝanĝi horloĝon kopiu ĝiajn bildojn kaj agordon.",
     "Unu kromprogramo ebligas elekti horloĝojn en KOReader. Ĉiu havas proprajn bildojn kaj agordon.",
     "Generu ĉiun horloĝon kun alia --clock-name. La eliga dosierujo povas esti sama.",
-    "Kopiu LiteratureClock al Kindle kaj kunigu ĝin kun la ekzistanta dosierujo. La horloĝoj jam estas en LiteratureClock/clocks.",
+    "Kopiu LiteratureClock al Kindle kaj kunigu ĝin kun la ekzistanta dosierujo. La horloĝoj jam estas en LiteratureClock.",
     "KOReader anstataŭigas streketojn kaj substrekajn signojn en dosieruja nomo per spacoj. english_dark aperas kiel english dark.",
     "Malfermu KOReader → Literature Clock kaj elektu horloĝon. Valida player.conf rekte en LiteratureClock aperas ankaŭ kiel defaŭlta horloĝo."
   ]

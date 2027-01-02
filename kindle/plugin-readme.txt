@@ -4,7 +4,7 @@ Literature Clock Ink · KOReader plugin
 2. Merge the text clock's LiteratureClock/ folder into the Kindle storage root.
 3. Restart KOReader and select Literature Clock.
 
-Each language has two ready-to-install clock ZIPs: one-quote (smaller) and all-quotes (includes alternatives). The ZIP contains its folder under LiteratureClock/clocks/.
+Each language has two ready-to-install clock ZIPs: one-quote (smaller) and all-quotes (includes alternatives). The ZIP contains its folder under LiteratureClock/.
 To combine languages, copy the second clock's locale JSON beside manifest.json
 in the first clock's folder. The plugin discovers the extra language when opened.
 Keep both folders if you prefer independent clocks.
@@ -46,20 +46,19 @@ Install literatureclock.koplugin once in KOReader. Update it when a new
 plugin version is available.
 
 On the Kindle, put each generated LiteratureClock folder's contents in
-a separate directory under /mnt/us/LiteratureClock/clocks/:
+a separate directory under /mnt/us/LiteratureClock/:
 
 LiteratureClock/
-  clocks/
-    espanol/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english/
+    player.conf
+    en-US/
+      0000.png
+      ...
 
 The picker uses each directory name, replacing hyphens and underscores
 with spaces. Keep each collection's player.conf and locale folders

@@ -17,7 +17,8 @@
 
 Настройте текстовые часы и скачайте их для KOReader. Python не нужен.
 
-[Текстовые часы для KOReader](/en/guide/text-clock)
+[Текстовые часы для KOReader](/ru-RU/guide/text-clock)
+
 
 ## Пример установки на Kindle
 
@@ -41,21 +42,20 @@
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. Скопируйте LiteratureClock на Kindle и объедините содержимое с существующей папкой. Часы уже находятся в LiteratureClock/clocks.
+2. Скопируйте LiteratureClock на Kindle и объедините содержимое с существующей папкой. Часы уже находятся в LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader заменяет дефисы и подчёркивания в имени папки пробелами. english_dark отображается как english dark.

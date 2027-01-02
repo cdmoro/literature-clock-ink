@@ -29,6 +29,10 @@ def checksum(path):
 
 def build_plugin(out, v):
     archive = out / f"literatureclock-koplugin-v{v}.zip"
+    (out / "literatureclock-koplugin.zip").unlink(missing_ok=True)
+    for stale_archive in out.glob("literatureclock-koplugin-v*.zip"):
+        if stale_archive != archive:
+            stale_archive.unlink()
     with tempfile.TemporaryDirectory(prefix="literatureclock-plugin-") as temp:
         folder = Path(temp) / "literatureclock.koplugin"
         clock.copy_koreader_plugin(folder)
@@ -37,9 +41,7 @@ def build_plugin(out, v):
                 if file.is_file():
                     z.write(file, (Path(folder.name) / file.relative_to(folder)).as_posix())
             z.write(ROOT / "kindle/plugin-readme.txt", "README.txt")
-    latest_archive = out / "literatureclock-koplugin.zip"
-    shutil.copy2(archive, latest_archive)
-    return archive, latest_archive
+    return archive
 
 def write_checksums(out, archives):
     (out / "SHA256SUMS").write_text(
@@ -50,11 +52,11 @@ def build_text_package(out, version_number, project, locale, quote_set):
     quote_label = "one-quote" if quote_set == "one" else "all-quotes"
     archive = out / f"literary-clock-text-v{version_number}-{locale}-{quote_label}.zip"
     with tempfile.TemporaryDirectory(prefix="literary-clock-text-") as temp:
-        folder = Path(temp) / "LiteratureClock" / "clocks" / locale
+        folder = Path(temp) / "LiteratureClock" / locale
         export_project(folder, single, quote_set)
         with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as z:
             for file in sorted(folder.iterdir()):
-                z.write(file, f"LiteratureClock/clocks/{locale}/" + file.name)
+                z.write(file, f"LiteratureClock/{locale}/" + file.name)
             z.writestr("README.txt",
                        "Literary Clock Text\n\nCopy LiteratureClock/ to Kindle storage.\n"
                        "Install the separate literatureclock-koplugin ZIP, restart KOReader, "
@@ -89,7 +91,7 @@ def main():
     if args.dry_run:
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    archives = list(build_plugin(args.out, v))
+    archives = [build_plugin(args.out, v)]
     if args.plugin_only:
         write_checksums(args.out, archives)
         return

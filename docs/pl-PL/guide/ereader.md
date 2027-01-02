@@ -17,7 +17,8 @@ Aby zainstalować Literature Clock na czytniku, zegar korzysta z wtyczki KOReade
 
 Zaprojektuj zegar tekstowy i pobierz go dla KOReader. Python nie jest potrzebny.
 
-[Zegar tekstowy dla KOReader](/en/guide/text-clock)
+[Zegar tekstowy dla KOReader](/pl-PL/guide/text-clock)
+
 
 ## Przykład instalacji na Kindle
 
@@ -41,21 +42,20 @@ Jedna wtyczka pozwala wybierać różne zegary w KOReader. Każdy ma własne obr
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. Skopiuj LiteratureClock na Kindle i połącz zawartość z istniejącym folderem. Zegary są już w LiteratureClock/clocks.
+2. Skopiuj LiteratureClock na Kindle i połącz zawartość z istniejącym folderem. Zegary są już w LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader zamienia łączniki i podkreślenia w nazwie folderu na spacje. english_dark będzie wyświetlane jako english dark.

@@ -34,6 +34,7 @@ const locales = Object.fromEntries(Object.entries(data).map(([id, entry]) => {
           ] },
           { text: groups[id as keyof typeof groups][1], items: [
             { text: 'E-reader', link: link('guide/ereader') },
+            { text: u.textClock, link: link('guide/text-clock') },
           ] }
         ] },
         { text: u.releases, link: link('guide/releases') }
