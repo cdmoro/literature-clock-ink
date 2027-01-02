@@ -32,8 +32,15 @@ jobs:
           python3 -m pip install -r requirements.txt
       - name: Build site
         env:
-          DOCS_BASE: /literary-clock-ink/
+          DOCS_BASE: /literature-clock-ink/
         run: npm run docs:build
+      - name: Verify Pages asset base
+        run: |
+          if grep -R -n '/literary-clock-ink/' docs/.vitepress/dist; then
+            echo 'Found an incorrect GitHub Pages base path.'
+            exit 1
+          fi
+          grep -q 'src="/literature-clock-ink/assets/' docs/.vitepress/dist/index.html
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
