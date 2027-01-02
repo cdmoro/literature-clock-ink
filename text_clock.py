@@ -81,7 +81,7 @@ def generate_text(project, out, overwrite=False, clock_name=None, quote_set="one
     out = clock.image_output(out)
     assets = out / "LiteratureClock"
     if clock_name is not None:
-        assets = assets / "clocks" / clock.clock_folder_name(clock_name)
+        assets = assets / clock.clock_folder_name(clock_name)
     if (assets / "player.conf").exists():
         raise ValueError("La carpeta contiene un reloj de imágenes. Elegí otra salida.")
     manifest = assets / "manifest.json"

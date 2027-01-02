@@ -210,7 +210,9 @@ async function saveTextClock() {
       design: {
         layout: layout.value, width, height, theme: theme.value,
         font: ['serif', 'sans', 'monospace'].includes(font.value) ? font.value : 'serif',
-        font_name: chosenFont.value?.name || null,
+        // Leave this out when no custom font is selected. KOReader's JSON
+        // decoder represents explicit null as a function sentinel in Lua.
+        font_name: chosenFont.value?.name,
         font_weight: bold.value ? 'bold' : 'regular', body_align: bodyAlign.value,
         header: { content: header.value, text: headerText.value, align: headerAlign.value, time_format: timeFormat.value },
         attribution: { style: attribution.value, align: creditAlign.value },
@@ -422,11 +424,11 @@ const previewLink = computed(() => {
         <div v-if="downloadMetadata" class="command-actions">
           <button class="download-button primary" type="button" :disabled="!valid || !validClockName || downloading" @click="saveTextClock">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" /></svg>
-            {{ props.lang === 'es-ES' ? 'Descargar reloj' : 'Download clock' }}
+            {{ props.lang === 'es-ES' ? 'Descargar reloj · instalar en LiteratureClock/clocks/' : 'Download clock · install in LiteratureClock/clocks/' }}
           </button>
-          <a class="download-button secondary" :href="pluginDownload()">
+          <a class="download-button secondary" :href="pluginDownload(downloadMetadata.plugin_version)">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H5a2 2 0 0 0-2 2v4h1a2 2 0 1 1 0 4H3v4a2 2 0 0 0 2 2h4v-1a2 2 0 1 1 4 0v1h4a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4Z" /></svg>
-            {{ props.lang === 'es-ES' ? 'Descargar solo el plugin' : 'Download plugin only' }}
+            {{ props.lang === 'es-ES' ? 'Descargar plugin · instalar en koreader/plugins/' : 'Download plugin · install in koreader/plugins/' }}
           </a>
         </div>
       </div>

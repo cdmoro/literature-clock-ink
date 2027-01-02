@@ -17,7 +17,8 @@
 
 KOReader용 텍스트 시계를 디자인하고 다운로드하세요. Python은 필요하지 않습니다.
 
-[KOReader 텍스트 시계](/en/guide/text-clock)
+[KOReader 텍스트 시계](/ko-KR/guide/text-clock)
+
 
 ## Kindle 설치 예시
 
@@ -41,21 +42,20 @@ KOReader용 텍스트 시계를 디자인하고 다운로드하세요. Python은
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. LiteratureClock을 Kindle에 복사하고 기존 폴더와 병합하세요. 시계는 이미 LiteratureClock/clocks에 있습니다.
+2. LiteratureClock을 Kindle에 복사하고 기존 폴더와 병합하세요. 시계는 이미 LiteratureClock에 있습니다.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader는 폴더 이름의 하이픈과 밑줄을 공백으로 바꿉니다. english_dark는 english dark로 표시됩니다.

@@ -17,7 +17,8 @@ Por instali Literature Clock sur elektronika legilo, la horloĝo uzas kromprogra
 
 Desegnu kaj elŝutu tekstan horloĝon por KOReader. Python ne necesas.
 
-[Teksta horloĝo por KOReader](/en/guide/text-clock)
+[Teksta horloĝo por KOReader](/eo/guide/text-clock)
+
 
 ## Ekzemplo de instalado ĉe Kindle
 
@@ -41,21 +42,20 @@ Unu kromprogramo ebligas elekti horloĝojn en KOReader. Ĉiu havas proprajn bild
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. Kopiu LiteratureClock al Kindle kaj kunigu ĝin kun la ekzistanta dosierujo. La horloĝoj jam estas en LiteratureClock/clocks.
+2. Kopiu LiteratureClock al Kindle kaj kunigu ĝin kun la ekzistanta dosierujo. La horloĝoj jam estas en LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader anstataŭigas streketojn kaj substrekajn signojn en dosieruja nomo per spacoj. english_dark aperas kiel english dark.

@@ -115,7 +115,7 @@ class ProjectTests(unittest.TestCase):
                 english = copy.deepcopy(self.project)
                 english["languages"]["locales"] = ["en-US"]
                 clock.generate(english, folder, clock_name="english_dark")
-            clocks = folder / "LiteratureClock" / "clocks"
+            clocks = folder / "LiteratureClock"
             self.assertEqual((clocks / "espanol-clasico" / "player.conf").read_text(), "single\nes-ES\n")
             self.assertEqual((clocks / "english_dark" / "player.conf").read_text(), "single\nen-US\n")
             self.assertFalse((folder / "LiteratureClock" / "player.conf").exists())

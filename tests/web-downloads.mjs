@@ -41,7 +41,7 @@ const design = { background_style: 'plain', border: 'none', body_align: 'auto', 
 for (const combined of [false, true]) {
   await downloadClock({ name: 'test-clock', locales: ['es-ES', 'en-US'], quoteSet: combined ? 'all' : 'one', design, combined, info })
   const files = entries(Buffer.from(await result.arrayBuffer()))
-  const prefix = 'LiteratureClock/clocks/test-clock/'
+  const prefix = 'LiteratureClock/test-clock/'
   const manifest = JSON.parse(files.get(prefix + 'manifest.json'))
   assert.deepEqual(manifest.locales, ['es-ES', 'en-US'])
   assert.equal(manifest.quote_set, combined ? 'all' : 'one')

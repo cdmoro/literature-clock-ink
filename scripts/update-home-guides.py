@@ -64,6 +64,12 @@ features:
 
 {ui["downloadSteps"]}
 
+## {ui["designClock"]}
+
+[{ui["designClock"]}]({prefix}/design-your-clock)
+
+## {ui["releases"]} · {ui["select"]}
+
 [GitHub Releases · {ui["releases"]}]({release_url})
 
 {ui.get("multilingualTip", "")}
@@ -73,7 +79,7 @@ features:
 {plugin_notes[code][1]}
 
 \u0060\u0060\u0060text
-literatureclock-koplugin.zip
+literatureclock-koplugin-v<VERSION>.zip
 \u0060\u0060\u0060
 
 {ui["downloadMissing"]}

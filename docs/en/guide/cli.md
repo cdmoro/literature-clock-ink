@@ -64,7 +64,7 @@ python3 clock.py --background-photo ./background.jpg --background-style plain ge
 | `--locales` | One or more codes such as `en-US es-ES`, or `all` | Languages to generate. |
 | `--mode` | `single`, `fixed`, or `rotate` | One fixed language or rotation across several. `fixed` is equivalent to `single`. |
 | `--out` | A folder inside `images/` | Output folder. |
-| `--clock-name` | Clock name | Stores this clock inside `LiteratureClock/clocks/`. |
+| `--clock-name` | Clock name | Stores this clock inside `LiteratureClock/`. |
 | `--overwrite` | No value | Replaces existing images. |
 | `--no-review` | No value | Skips the sample review. By default, `generate` opens a sample and waits for confirmation. |
 | `--include-unsafe` | Before the subcommand | Includes quotes marked as not suitable for all audiences. |

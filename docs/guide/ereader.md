@@ -41,26 +41,25 @@ Un solo complemento permite elegir distintos relojes desde KOReader. Cada reloj 
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. Copiá LiteratureClock al Kindle y combiná su contenido con la carpeta existente. La generación ya coloca cada reloj en clocks dentro de LiteratureClock.
+2. Copiá LiteratureClock al Kindle y combiná su contenido con la carpeta existente. La generación guarda cada reloj directamente en LiteratureClock, dentro de una carpeta con su nombre.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. KOReader muestra el nombre de la carpeta reemplazando guiones y guiones bajos por espacios. Por ejemplo, espanol-clasico aparece como espanol clasico.
 
-4. Abrí KOReader → Literature Clock y elegí el reloj. Si todavía tenés un player.conf válido directamente en LiteratureClock, también aparecerá como reloj predeterminado.
+4. Abrí KOReader → Literature Clock y elegí un reloj. Si instalaste uno solo directamente en LiteratureClock, se abrirá sin mostrar el selector.
 
 
 </details>

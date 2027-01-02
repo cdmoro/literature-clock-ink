@@ -17,7 +17,8 @@
 
 Σχεδιάστε και κατεβάστε ένα ρολόι κειμένου για το KOReader. Δεν χρειάζεται Python.
 
-[Ρολόι κειμένου για KOReader](/en/guide/text-clock)
+[Ρολόι κειμένου για KOReader](/el-GR/guide/text-clock)
+
 
 ## Παράδειγμα εγκατάστασης σε Kindle
 
@@ -41,21 +42,20 @@
    python3 clock.py --theme dark generate --locales en-US --out collection --clock-name english_dark
    ```
 
-2. Αντέγραψε το LiteratureClock στο Kindle και συγχώνευσε τα περιεχόμενα με τον υπάρχοντα φάκελο. Τα ρολόγια βρίσκονται ήδη στο LiteratureClock/clocks.
+2. Αντέγραψε το LiteratureClock στο Kindle και συγχώνευσε τα περιεχόμενα με τον υπάρχοντα φάκελο. Τα ρολόγια βρίσκονται ήδη στο LiteratureClock.
 
 ```text
 LiteratureClock/
-  clocks/
-    espanol-clasico/
-      player.conf
-      es-ES/
-        0000.png
-        ...
-    english_dark/
-      player.conf
-      en-US/
-        0000.png
-        ...
+  espanol-clasico/
+    player.conf
+    es-ES/
+      0000.png
+      ...
+  english_dark/
+    player.conf
+    en-US/
+      0000.png
+      ...
 ```
 
 3. Το KOReader αντικαθιστά παύλες και κάτω παύλες στο όνομα φακέλου με κενά. Το english_dark εμφανίζεται ως english dark.
