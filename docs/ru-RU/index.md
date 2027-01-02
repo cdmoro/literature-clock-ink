@@ -21,12 +21,12 @@ features:
     linkText: "Создать часы"
   - icon: "🌐"
     title: "Выбор языков"
-    details: "Создайте один язык или коллекцию со сменой каждую минуту."
-    link: /ru-RU/guide/generate
-    linkText: "Создать изображения"
-  - icon: "📁"
-    title: "Локальные файлы"
-    details: "PNG в оттенках серого и каталоги JSON для других контроллеров."
+    details: "Скачайте текстовые часы на одном или нескольких языках для KOReader."
     link: /ru-RU/guide/releases
-    linkText: "Скачать изображения"
+    linkText: "Скачать часы"
+  - icon: "📁"
+    title: "Простая установка"
+    details: "Готовые пакеты и инструкция по установке плагина на читалку."
+    link: /ru-RU/guide/ereader
+    linkText: "Установка"
 ---

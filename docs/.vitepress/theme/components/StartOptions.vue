@@ -21,7 +21,6 @@ const link = (path: string) => withBase((entry.route ? '/' + entry.route : '') +
       <article class="option">
         <h3><a :href="link('design-your-clock')">{{ ui.designClock }}</a></h3>
         <p>{{ custom }}</p>
-        <a :href="link('guide/environment')">{{ labels[1] }} →</a>
       </article>
       <article class="option">
         <h3><a :href="link('guide/releases')">{{ ui.releases }}</a></h3>

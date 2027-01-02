@@ -1,19 +1,240 @@
 {
-  "es-ES": [["Diseño configurable", "Orientación, tipografía, cabecera, atribución y tema."], ["Idiomas a elección", "Generá un solo idioma o una colección para rotar cada minuto."], ["Archivos locales", "PNG en escala de grises y catálogos JSON para otros controladores."]],
-  "en-US": [["Configurable design", "Orientation, typography, headers, attribution and themes."], ["Your languages", "Generate one language or a collection that rotates each minute."], ["Local files", "Grayscale PNGs and JSON catalogs for other controllers."]],
-  "en-GB": [["Configurable design", "Orientation, typography, headers, attribution and themes."], ["Your languages", "Generate one language or a collection that rotates each minute."], ["Local files", "Greyscale PNGs and JSON catalogues for other controllers."]],
-  "de-DE": [["Anpassbares Design", "Ausrichtung, Schrift, Kopfzeile, Quellenangabe und Thema."], ["Sprachen nach Wahl", "Erzeuge eine Sprache oder eine Sammlung mit minütlichem Wechsel."], ["Lokale Dateien", "Graustufen-PNGs und JSON-Kataloge für andere Steuerungen."]],
-  "fr-FR": [["Design configurable", "Orientation, typographie, en-tête, attribution et thème."], ["Langues au choix", "Générez une langue ou une collection qui alterne chaque minute."], ["Fichiers locaux", "PNG en niveaux de gris et catalogues JSON pour d’autres contrôleurs."]],
-  "it-IT": [["Design configurabile", "Orientamento, caratteri, intestazione, attribuzione e tema."], ["Lingue a scelta", "Genera una lingua o una raccolta che ruota ogni minuto."], ["File locali", "PNG in scala di grigi e cataloghi JSON per altri controller."]],
-  "pt-BR": [["Design configurável", "Orientação, tipografia, cabeçalho, atribuição e tema."], ["Idiomas à escolha", "Gere um idioma ou uma coleção que alterna a cada minuto."], ["Arquivos locais", "PNGs em tons de cinza e catálogos JSON para outros controladores."]],
-  "pt-PT": [["Design configurável", "Orientação, tipografia, cabeçalho, atribuição e tema."], ["Idiomas à escolha", "Gere um idioma ou uma coleção que alterna a cada minuto."], ["Ficheiros locais", "PNGs em tons de cinzento e catálogos JSON para outros controladores."]],
-  "pl-PL": [["Konfigurowalny wygląd", "Orientacja, typografia, nagłówek, autorstwo i motyw."], ["Wybrane języki", "Wygeneruj jeden język lub kolekcję zmienianą co minutę."], ["Pliki lokalne", "Szare pliki PNG i katalogi JSON dla innych kontrolerów."]],
-  "ru-RU": [["Настраиваемый дизайн", "Ориентация, шрифт, заголовок, источник и тема."], ["Выбор языков", "Создайте один язык или коллекцию со сменой каждую минуту."], ["Локальные файлы", "PNG в оттенках серого и каталоги JSON для других контроллеров."]],
-  "ar-AE": [["تصميم قابل للتخصيص", "الاتجاه والخط والترويسة والمصدر والمظهر."], ["لغات من اختيارك", "أنشئ لغة واحدة أو مجموعة تتناوب كل دقيقة."], ["ملفات محلية", "صور PNG رمادية وكتالوجات JSON لوحدات تحكم أخرى."]],
-  "he-IL": [["עיצוב ניתן להגדרה", "כיוון, טיפוגרפיה, כותרת, ייחוס וערכת נושא."], ["שפות לבחירה", "צרו שפה אחת או אוסף שמתחלף בכל דקה."], ["קבצים מקומיים", "קובצי PNG בגווני אפור וקטלוגי JSON לבקרים אחרים."]],
-  "ja-JP": [["自由なデザイン", "向き、書体、ヘッダー、出典、テーマを設定。"], ["選べる言語", "単一言語または毎分切り替わるコレクションを生成。"], ["ローカルファイル", "グレースケール PNG と他のコントローラー用 JSON。"]],
-  "ko-KR": [["설정 가능한 디자인", "방향, 글꼴, 머리글, 출처 및 테마."], ["언어 선택", "한 언어 또는 매분 바뀌는 모음을 생성하세요."], ["로컬 파일", "회색조 PNG 및 다른 컨트롤러용 JSON 목록."]],
-  "zh-CN": [["可配置设计", "方向、字体、页眉、出处和主题。"], ["自选语言", "生成单一语言或每分钟轮换的合集。"], ["本地文件", "灰度 PNG 和供其他控制器使用的 JSON 目录。"]],
-  "el-GR": [["Ρυθμιζόμενος σχεδιασμός", "Προσανατολισμός, γραμματοσειρά, κεφαλίδα, πηγή και θέμα."], ["Γλώσσες επιλογής", "Δημιουργήστε μία γλώσσα ή συλλογή που αλλάζει κάθε λεπτό."], ["Τοπικά αρχεία", "PNG γκρι και κατάλογοι JSON για άλλους ελεγκτές."]],
-  "eo": [["Agordebla dezajno", "Orientiĝo, tipografio, kaplinio, atribuo kaj etoso."], ["Elektitaj lingvoj", "Generu unu lingvon aŭ kolekton kiu ŝanĝiĝas ĉiuminute."], ["Lokaj dosieroj", "Grizskalaj PNG kaj JSON-katalogoj por aliaj regiloj."]]
+  "es-ES": [
+    [
+      "Diseño configurable",
+      "Orientación, tipografía, cabecera, atribución y tema."
+    ],
+    [
+      "Idiomas a elección",
+      "Descargá un reloj de texto para uno o varios idiomas y usalo con KOReader."
+    ],
+    [
+      "Instalación sencilla",
+      "Paquetes listos y guía para instalar el plugin en tu lector."
+    ]
+  ],
+  "en-US": [
+    [
+      "Configurable design",
+      "Orientation, typography, headers, attribution and themes."
+    ],
+    [
+      "Your languages",
+      "Download a text clock for one or more languages and use it with KOReader."
+    ],
+    [
+      "Simple installation",
+      "Ready-made packages and instructions for installing the plugin on your e-reader."
+    ]
+  ],
+  "en-GB": [
+    [
+      "Configurable design",
+      "Orientation, typography, headers, attribution and themes."
+    ],
+    [
+      "Your languages",
+      "Download a text clock for one or more languages and use it with KOReader."
+    ],
+    [
+      "Simple installation",
+      "Ready-made packages and instructions for installing the plugin on your e-reader."
+    ]
+  ],
+  "de-DE": [
+    [
+      "Anpassbares Design",
+      "Ausrichtung, Schrift, Kopfzeile, Quellenangabe und Thema."
+    ],
+    [
+      "Sprachen nach Wahl",
+      "Lade eine Textuhr für eine oder mehrere Sprachen herunter und nutze sie mit KOReader."
+    ],
+    [
+      "Einfache Installation",
+      "Fertige Pakete und Anleitung zur Installation des Plugins auf deinem E-Reader."
+    ]
+  ],
+  "fr-FR": [
+    [
+      "Design configurable",
+      "Orientation, typographie, en-tête, attribution et thème."
+    ],
+    [
+      "Langues au choix",
+      "Téléchargez une horloge texte dans une ou plusieurs langues pour KOReader."
+    ],
+    [
+      "Installation simple",
+      "Packs prêts à l’emploi et instructions pour installer le plugin sur votre liseuse."
+    ]
+  ],
+  "it-IT": [
+    [
+      "Design configurabile",
+      "Orientamento, caratteri, intestazione, attribuzione e tema."
+    ],
+    [
+      "Lingue a scelta",
+      "Scarica un orologio testuale in una o più lingue per KOReader."
+    ],
+    [
+      "Installazione semplice",
+      "Pacchetti pronti e istruzioni per installare il plugin sul lettore."
+    ]
+  ],
+  "pt-BR": [
+    [
+      "Design configurável",
+      "Orientação, tipografia, cabeçalho, atribuição e tema."
+    ],
+    [
+      "Idiomas à escolha",
+      "Baixe um relógio de texto em um ou mais idiomas para usar no KOReader."
+    ],
+    [
+      "Instalação simples",
+      "Pacotes prontos e instruções para instalar o plugin no leitor."
+    ]
+  ],
+  "pt-PT": [
+    [
+      "Design configurável",
+      "Orientação, tipografia, cabeçalho, atribuição e tema."
+    ],
+    [
+      "Idiomas à escolha",
+      "Transfira um relógio de texto num ou mais idiomas para o KOReader."
+    ],
+    [
+      "Instalação simples",
+      "Pacotes prontos e instruções para instalar o plugin no leitor."
+    ]
+  ],
+  "pl-PL": [
+    [
+      "Konfigurowalny wygląd",
+      "Orientacja, typografia, nagłówek, autorstwo i motyw."
+    ],
+    [
+      "Wybrane języki",
+      "Pobierz zegar tekstowy w jednym lub kilku językach do KOReader."
+    ],
+    [
+      "Łatwa instalacja",
+      "Gotowe pakiety i instrukcja instalacji wtyczki na czytniku."
+    ]
+  ],
+  "ru-RU": [
+    [
+      "Настраиваемый дизайн",
+      "Ориентация, шрифт, заголовок, источник и тема."
+    ],
+    [
+      "Выбор языков",
+      "Скачайте текстовые часы на одном или нескольких языках для KOReader."
+    ],
+    [
+      "Простая установка",
+      "Готовые пакеты и инструкция по установке плагина на читалку."
+    ]
+  ],
+  "ar-AE": [
+    [
+      "تصميم قابل للتخصيص",
+      "الاتجاه والخط والترويسة والإسناد والمظهر."
+    ],
+    [
+      "لغات من اختيارك",
+      "نزّل ساعة نصية بلغة واحدة أو أكثر لاستخدامها مع KOReader."
+    ],
+    [
+      "تثبيت بسيط",
+      "حزم جاهزة وإرشادات لتثبيت الإضافة على قارئ الكتب."
+    ]
+  ],
+  "he-IL": [
+    [
+      "עיצוב ניתן להגדרה",
+      "כיוון, טיפוגרפיה, כותרת, ייחוס וערכת נושא."
+    ],
+    [
+      "שפות לבחירה",
+      "הורידו שעון טקסט בשפה אחת או יותר לשימוש ב-KOReader."
+    ],
+    [
+      "התקנה פשוטה",
+      "חבילות מוכנות והוראות להתקנת התוסף בקורא האלקטרוני."
+    ]
+  ],
+  "ja-JP": [
+    [
+      "自由なデザイン",
+      "向き、書体、ヘッダー、出典、テーマを設定。"
+    ],
+    [
+      "選べる言語",
+      "1つ以上の言語のテキスト時計をダウンロードして KOReader で使えます。"
+    ],
+    [
+      "簡単なインストール",
+      "既成パッケージと端末へのプラグイン導入手順。"
+    ]
+  ],
+  "ko-KR": [
+    [
+      "설정 가능한 디자인",
+      "방향, 글꼴, 머리글, 출처 및 테마."
+    ],
+    [
+      "언어 선택",
+      "하나 이상의 언어로 된 텍스트 시계를 다운로드해 KOReader에서 사용하세요."
+    ],
+    [
+      "간편한 설치",
+      "기본 패키지와 기기에 플러그인을 설치하는 안내."
+    ]
+  ],
+  "zh-CN": [
+    [
+      "可配置设计",
+      "方向、字体、页眉、出处和主题。"
+    ],
+    [
+      "自选语言",
+      "下载一个或多个语言的文字时钟，并在 KOReader 中使用。"
+    ],
+    [
+      "轻松安装",
+      "现成软件包和在阅读器上安装插件的说明。"
+    ]
+  ],
+  "el-GR": [
+    [
+      "Ρυθμιζόμενος σχεδιασμός",
+      "Προσανατολισμός, γραμματοσειρά, κεφαλίδα, πηγή και θέμα."
+    ],
+    [
+      "Γλώσσες επιλογής",
+      "Κατεβάστε ρολόι κειμένου σε μία ή περισσότερες γλώσσες για το KOReader."
+    ],
+    [
+      "Εύκολη εγκατάσταση",
+      "Έτοιμα πακέτα και οδηγίες εγκατάστασης του πρόσθετου στη συσκευή."
+    ]
+  ],
+  "eo": [
+    [
+      "Agordebla dezajno",
+      "Orientiĝo, tipografio, kaplinio, atribuo kaj etoso."
+    ],
+    [
+      "Elektitaj lingvoj",
+      "Elŝutu tekstan horloĝon en unu aŭ pluraj lingvoj por KOReader."
+    ],
+    [
+      "Facila instalado",
+      "Pretaj pakaĵoj kaj instrukcioj por instali la kromprogramon ĉe via legilo."
+    ]
+  ]
 }

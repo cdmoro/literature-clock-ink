@@ -10,6 +10,8 @@ notes = json.loads((root / "scripts/kindle-guide-notes.json").read_text(encoding
 acquire = json.loads((root / "scripts/kindle-acquire.json").read_text(encoding="utf-8"))
 copy_notes = json.loads((root / "scripts/kindle-copy-notes.json").read_text(encoding="utf-8"))
 requirements_by_language = json.loads((root / "scripts/kindle-requirements.json").read_text(encoding="utf-8"))
+intros = json.loads((root / "scripts/home-intros.json").read_text(encoding="utf-8"))
+groups = json.loads((root / "scripts/navigation-groups.json").read_text(encoding="utf-8"))
 assert set(acquire) == set(languages)
 assert set(copy_notes) == set(languages)
 assert set(requirements_by_language) == set(languages)
@@ -116,9 +118,18 @@ for code, entry in languages.items():
         "el-GR": "Μετά ανοίξτε Literature Clock.",
         "eo": "Poste malfermu Literature Clock.",
     }
-    assert launch_sentences[code] in sleep_note
     sleep_note = sleep_note.replace(launch_sentences[code], "").replace("  ", " ").strip()
+    text_guide = "/guide/text-clock" if code == "es-ES" else "/en/guide/text-clock"
     guide = f"""# Kindle
+
+## {entry['ui']['textClock']}
+
+{intros[code][3]}
+
+[{entry['ui']['textClock']}]({text_guide})
+
+<details>
+<summary>{groups[code][0]} · {entry['ui']['kindle']}</summary>
 
 ## {before}
 
@@ -126,10 +137,7 @@ for code, entry in languages.items():
 
 ## {step} 1 · {acquire[code][0]}
 
-{acquire[code][1]}
-
-- [{entry['ui']['designClock']}]({prefix}/design-your-clock)
-- [{entry['ui']['releases']}]({prefix}/guide/releases)
+[{groups[code][0]}]({prefix}/guide/cli) · [{entry['ui']['releases']}]({prefix}/guide/releases)
 
 ::: info
 {multiple_notes[code][1]}
@@ -167,15 +175,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 {open_note}
 
-## {step} 4 · {sleep_title}
-
-{sleep_note}
-
-{figure("koreader-more-tools.png", tools_caption)}
-
-{figure("koreader-keep-alive.png", alive_caption)}
-
-## {step} 5 · {launch_title}
+## {step} 4 · {launch_title}
 
 {launch_note}
 
@@ -193,5 +193,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 </details>
 
 [{reference} · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>
 """
     (folder / "guide/kindle.md").write_text(guide, encoding="utf-8")

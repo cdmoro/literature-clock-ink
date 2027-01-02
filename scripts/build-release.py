@@ -1,4 +1,4 @@
-"""Build the KOReader plugin and one basic image ZIP per language."""
+"""Build the KOReader plugin and two basic text clock ZIPs per language."""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import clock
+from text_clock import export_project
 
 def version():
     value = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -41,6 +42,26 @@ def write_checksums(out, archives):
     (out / "SHA256SUMS").write_text(
         "".join(f"{checksum(p)}  {p.name}\n" for p in archives), encoding="utf-8")
 
+def build_text_package(out, version_number, project, locale, quote_set):
+    single = dict(project, languages={"mode": "single", "locales": [locale]})
+    quote_label = "one-quote" if quote_set == "one" else "all-quotes"
+    archive = out / f"literary-clock-text-v{version_number}-{locale}-{quote_label}.zip"
+    with tempfile.TemporaryDirectory(prefix="literary-clock-text-") as temp:
+        folder = Path(temp) / "LiteratureClock" / "clocks" / locale
+        export_project(folder, single, quote_set)
+        with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as z:
+            for file in sorted(folder.iterdir()):
+                z.write(file, f"LiteratureClock/clocks/{locale}/" + file.name)
+            z.writestr("README.txt",
+                       "Literary Clock Text\n\nCopy LiteratureClock/ to Kindle storage.\n"
+                       "Install the separate literatureclock-koplugin ZIP, restart KOReader, "
+                       "and open Literature Clock. The clock keeps supported devices awake "
+                       "while running.\n\nEach ZIP contains one language. To make a multilingual "
+                       "clock, copy another language's locale JSON into this clock's folder "
+                       "beside manifest.json. The plugin discovers it on reopening. To use "
+                       "separate clocks, keep each language ZIP in its own folder.\n")
+    return archive
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "releases/basic.json")
@@ -59,9 +80,9 @@ def main():
     locales = project["languages"]["locales"]
     print(json.dumps({"version": v, "plugin": f"literatureclock-koplugin-v{v}.zip",
                       "locales": [] if args.plugin_only else locales,
-                      "images": 0 if args.plugin_only else sum(
-                          sum(clock.variant_counts(loc, project["include_unsafe"])) for loc in locales),
-                      "design": project["design"]}, ensure_ascii=False, indent=2), flush=True)
+                      "quote_sets": [] if args.plugin_only else ["one", "all"],
+                      "text_packages": 0 if args.plugin_only else len(locales) * 2},
+                     ensure_ascii=False, indent=2), flush=True)
     if args.dry_run:
         return
     args.out.mkdir(parents=True, exist_ok=True)
@@ -69,31 +90,9 @@ def main():
     if args.plugin_only:
         write_checksums(args.out, archives)
         return
-    clock.IMAGE_ROOT.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="release-", dir=clock.IMAGE_ROOT) as temp:
-        for locale in locales:
-            single = dict(project, languages={"mode": "single", "locales": [locale]})
-            folder = Path(temp) / locale
-            clock.generate(single, folder)
-            name = f"literary-clock-ink-v{v}-{locale}"
-            archive = args.out / (name + ".zip")
-            with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as z:
-                for file in sorted(folder.rglob("*")):
-                    if file.is_file():
-                        z.write(file, str(Path(name) / file.relative_to(folder)))
-                z.writestr(name + "/README.txt",
-                           "Literature Clock Ink\n\n"
-                           "Copy LiteratureClock to the Kindle storage root.\n"
-                           "Copy literatureclock.koplugin to the KOReader plugins folder.\n"
-                           "Restart KOReader and select Literature Clock.\n"
-                           "See LiteratureClock/manifest.json and the Kindle guide for details.\n")
-            if archive.stat().st_size >= 2 * 1024**3:
-                archive.unlink()
-                raise ValueError("El ZIP supera el límite de 2 GiB de GitHub Releases")
-            archives.append(archive)
-            # Free space before generating the next language.
-            import shutil
-            shutil.rmtree(folder)
+    for locale in locales:
+        for quote_set in ("one", "all"):
+            archives.append(build_text_package(args.out, v, project, locale, quote_set))
     write_checksums(args.out, archives)
 
 if __name__ == "__main__":

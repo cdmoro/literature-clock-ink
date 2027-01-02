@@ -379,6 +379,8 @@ def estimate_bundle(project, legacy_style=None, image_set="one"):
     print(terminal_style("│ Image size estimate", "1") +
           f": {total / 1024 / 1024:.1f} MiB ({count:,} PNG; about {per_image / 1024:.1f} KiB each).", flush=True)
     print("│ Estimate covers images; the final package also includes supporting files.", flush=True)
+    if len(project["languages"]["locales"]) >= 4:
+        print(terminal_style(f"│ Warning: {count:,} images may take several minutes to generate; live ETA updates will appear during rendering.", "33"), flush=True)
     print(terminal_style("╰───────────────────────────────╯", "36"), flush=True)
     return total
 
@@ -436,6 +438,8 @@ def main():
         p.add_argument("--mode", choices=["single", "fixed", "rotate"])
         if name == "generate":
             p.add_argument("--image-set", choices=("all", "one"), default="one", help="Por defecto una imagen por minuto; all conserva todas las citas disponibles")
+            p.add_argument("--format", choices=("images", "text"), default="images", help="Formato del reloj")
+            p.add_argument("--quote-set", choices=("all", "one"), default="one", help="Citas por minuto en formato texto")
         # Accept design switches on either side of the subcommand. Suppressed
         # subparser defaults preserve values supplied before the subcommand.
         p.add_argument("--device", choices=DEVICES, default=argparse.SUPPRESS)
@@ -459,6 +463,7 @@ def main():
         p.add_argument("--header", choices=config.HEADERS, default=argparse.SUPPRESS)
         p.add_argument("--header-align", choices=config.ALIGNS, default=argparse.SUPPRESS)
         p.add_argument("--header-text", default=argparse.SUPPRESS)
+        p.add_argument("--time-format", choices=("12", "24"), default=argparse.SUPPRESS)
         p.add_argument("--attribution", choices=config.ATTRIBUTIONS, default=argparse.SUPPRESS)
         p.add_argument("--attribution-align", choices=config.ALIGNS, default=argparse.SUPPRESS)
         p.add_argument("--mono-quality", type=int, choices=range(1, 9), metavar="1-8",
@@ -556,6 +561,14 @@ def main():
                     for loc in project["languages"]["locales"]])
             print(folder)
         elif args.command == "generate":
+            if args.format == "text":
+                from text_clock import generate_text
+                destination = generation_output(args.out, project, legacy)
+                if args.out is None:
+                    destination = destination.with_name(destination.name + "-text")
+                print(generate_text(project, destination,
+                                    args.overwrite, args.clock_name, args.quote_set).resolve())
+                return
             estimate_bundle(project, legacy, args.image_set)
             from preview import review_image
             if not args.no_review and not review_image(project, legacy):

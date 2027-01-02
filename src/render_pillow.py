@@ -74,6 +74,43 @@ def color(value, default):
     return ImageColor.getrgb(value) if value else default
 
 
+def render_background(design, width, height):
+    """Render the static paper and frame shared by image and text clocks."""
+    dark = design.get("theme") == "dark"
+    palette = design.get("colors", {})
+    foreground = color(palette.get("text"), (255, 255, 255) if dark else (0, 0, 0))
+    background = color(palette.get("background"), (0, 0, 0) if dark else (255, 255, 255))
+    image = Image.new("RGB", (width, height), background)
+    style = design.get("background_style", "plain")
+    photo = design.get("background_photo")
+    if photo:
+        with Image.open(assets.asset_path(photo, "photo")) as source:
+            texture = ImageOps.fit(ImageOps.exif_transpose(source).convert("L"), image.size)
+        texture = ImageOps.colorize(texture, background, foreground)
+        image = Image.blend(image, texture, .055)
+    elif style != "plain":
+        strength = PAPER_TEXTURE_STRENGTH if style == "paper" else .10 if style == "botanical" else .075
+        mask = assets.texture_mask(style, width, height).point(lambda v: round(v * strength))
+        image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
+    border = design.get("border", "none")
+    if border in ("ornament", "deco"):
+        mask = assets.texture_mask(border, width, height, True).point(lambda v: round(v * .50))
+        image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
+    draw = ImageDraw.Draw(image)
+    if border in ("thin", "rounded", "double"):
+        edge = tuple(round(a * .65 + b * .35) for a, b in zip(background, foreground))
+        inset = max(6, round(min(width, height) * .018))
+        box = (inset, inset, width-inset-1, height-inset-1)
+        if border == "rounded":
+            draw.rounded_rectangle(box, radius=round(min(width, height) * .02), outline=edge, width=1)
+        else:
+            draw.rectangle(box, outline=edge, width=1)
+        if border == "double":
+            inset += max(3, round(min(width, height) * .005))
+            draw.rectangle((inset, inset, width-inset-1, height-inset-1), outline=edge, width=1)
+    return image
+
+
 def render_job(job):
     design = job.get("design") or {}
     locale = job["locale"]
@@ -104,34 +141,9 @@ def render_job(job):
     gray = lambda n: (round(255 * n),) * 3
     ink = color(palette.get("text"), gray(1 - ink_level if dark else ink_level))
     highlight = color(palette.get("highlight"), gray(1 - highlight_level if dark else highlight_level))
-    image = Image.new("RGB", (width, height), background)
-    style = design.get("background_style", "plain")
-    photo = design.get("background_photo")
-    if photo:
-        with Image.open(assets.asset_path(photo, "photo")) as source:
-            texture = ImageOps.fit(ImageOps.exif_transpose(source).convert("L"), image.size)
-        texture = ImageOps.colorize(texture, background, foreground)
-        image = Image.blend(image, texture, .055)
-    elif style != "plain":
-        strength = PAPER_TEXTURE_STRENGTH if style == "paper" else .10 if style == "botanical" else .075
-        mask = assets.texture_mask(style, width, height).point(lambda v: round(v * strength))
-        image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
-    border = design.get("border", "none")
-    if border in ("ornament", "deco"):
-        mask = assets.texture_mask(border, width, height, True).point(lambda v: round(v * .50))
-        image = Image.composite(Image.new("RGB", image.size, foreground), image, mask)
+    image = render_background(design, width, height)
     draw = ImageDraw.Draw(image)
-    if border in ("thin", "rounded", "double"):
-        edge = tuple(round(a * .65 + b * .35) for a, b in zip(background, foreground))
-        inset = max(6, round(min(width, height) * .018))
-        box = (inset, inset, width-inset-1, height-inset-1)
-        if border == "rounded":
-            draw.rounded_rectangle(box, radius=round(min(width, height) * .02), outline=edge, width=1)
-        else:
-            draw.rectangle(box, outline=edge, width=1)
-        if border == "double":
-            inset += max(3, round(min(width, height) * .005))
-            draw.rectangle((inset, inset, width-inset-1, height-inset-1), outline=edge, width=1)
+    border = design.get("border", "none")
     left = round(width * .055) if design else (78 if landscape else 42)
     span = width - 2 * left
     header = design.get("header", {})

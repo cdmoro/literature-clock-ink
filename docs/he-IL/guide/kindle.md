@@ -1,15 +1,21 @@
 # Kindle
 
+## שעון טקסט ל-KOReader
+
+עצבו שעון טקסט והורידו אותו ל-KOReader. אין צורך ב-Python.
+
+[שעון טקסט ל-KOReader](/en/guide/text-clock)
+
+<details>
+<summary>אפשרויות CLI מתקדמות · Kindle</summary>
+
 ## לפני שמתחילים
 
 דרושים Kindle עם KOReader פעיל, כבל USB להעברת נתונים ומחשב. טענו את Kindle וגבו את הקבצים.
 
 ## שלב 1 · קבלת התמונות
 
-בחרו עיצוב שעון ליצירת אוסף או הורדת תמונות לחבילה בסיסית. כשיש לכם את התיקיות LiteratureClock ו-literatureclock.koplugin, המשיכו לשלב 2.
-
-- [עיצוב השעון](/he-IL/design-your-clock)
-- [הורדת תמונות](/he-IL/guide/releases)
+[אפשרויות CLI מתקדמות](/he-IL/guide/cli) · [הורדת שעונים](/he-IL/guide/releases)
 
 ::: info
 אם התוסף כבר מעודכן, העתיקו אותו שוב רק כשיש עדכון. להתקנה או שינוי של שעון, העתיקו את התמונות וההגדרות שלו.
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 הוציאו את Kindle בבטחה מהמחשב. פתחו KOReader ממסך הבית של Kindle. אם משתמשים ב-KUAL בחרו שם KOReader. אם היה פתוח בזמן ההעתקה, סגרו ופתחו שוב לזיהוי התוסף.
 
-## שלב 4 · שמירת Kindle ער
-
-ב-KOReader פתחו כלים (🔧) → כלים נוספים → Keep alive. געו ב-Stay alive כדי להשאיר את Kindle ער לאחר סגירת ההודעה. לחזרה לשינה רגילה פתחו Keep alive ובחרו Close. הדבר צורך יותר סוללה. אם KOReader נסגר באופן בלתי צפוי, פתחו Keep alive ולחצו Close. בדקו שהזמן מתקדם ללא מגע במסך.
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="פתחו More tools בלשונית הכלים." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>פתחו More tools בלשונית הכלים.</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Keep alive מופעל בתפריט הכלים." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Keep alive מופעל בתפריט הכלים.</figcaption>
-</figure>
-
-## שלב 5 · פתיחת Literature Clock
+## שלב 4 · פתיחת Literature Clock
 
 בתפריט KOReader געו ב-Literature Clock. השעון מציג תמונה לפי השעה הנוכחית ב-Kindle. געו במסך להשהיה, המשך או יציאה.
 
@@ -85,3 +77,5 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 </details>
 
 [מדריך מקור · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

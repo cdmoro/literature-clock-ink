@@ -1,19 +1,70 @@
 {
-  "es-ES": ["Plugin de KOReader", "Los paquetes básicos de imágenes ya incluyen el plugin. Si generaste las imágenes con otra herramienta, descargá el ZIP independiente del plugin de la misma versión. Su README explica cómo organizar las imágenes y player.conf."],
-  "en-US": ["KOReader plugin", "Basic image packages already include the plugin. If you generated images with another tool, download the standalone plugin ZIP for the same version. Its README explains the image layout and player.conf."],
-  "en-GB": ["KOReader plugin", "Basic image packages already include the plugin. If you generated images with another tool, download the standalone plugin ZIP for the same version. Its README explains the image layout and player.conf."],
-  "de-DE": ["KOReader-Plugin", "Basispakete enthalten das Plugin bereits. Bei Bildern aus einem anderen Werkzeug lade das separate Plugin-ZIP derselben Version herunter. Die README erklärt die Bildstruktur und player.conf."],
-  "fr-FR": ["Extension KOReader", "Les packs d’images de base incluent déjà l’extension. Pour des images créées ailleurs, téléchargez le ZIP indépendant de la même version. Le README explique l’organisation et player.conf."],
-  "it-IT": ["Plugin KOReader", "I pacchetti base includono già il plugin. Per immagini create con altri strumenti, scarica lo ZIP separato della stessa versione. Il README spiega la struttura e player.conf."],
-  "pt-BR": ["Plugin do KOReader", "Os pacotes básicos já incluem o plugin. Se criou imagens em outra ferramenta, baixe o ZIP separado da mesma versão. O README explica a estrutura e o player.conf."],
-  "pt-PT": ["Plugin do KOReader", "Os pacotes básicos já incluem o plugin. Para imagens criadas noutra ferramenta, transfira o ZIP separado da mesma versão. O README explica a estrutura e o player.conf."],
-  "pl-PL": ["Wtyczka KOReader", "Pakiety podstawowe zawierają już wtyczkę. Jeśli obrazy powstały w innym narzędziu, pobierz osobny ZIP wtyczki tej samej wersji. README opisuje układ obrazów i player.conf."],
-  "ru-RU": ["Плагин KOReader", "Базовые пакеты уже содержат плагин. Для изображений из другого инструмента скачайте отдельный ZIP плагина той же версии. README описывает структуру и player.conf."],
-  "ar-AE": ["إضافة KOReader", "تتضمن حزم الصور الأساسية الإضافة بالفعل. للصور المولدة بأداة أخرى، نزّل ZIP المستقل للإضافة بالإصدار نفسه. يشرح README تنظيم الصور وplayer.conf."],
-  "he-IL": ["תוסף KOReader", "חבילות התמונות הבסיסיות כוללות את התוסף. לתמונות שנוצרו בכלי אחר הורידו את ZIP התוסף הנפרד באותה גרסה. ה-README מסביר את מבנה התמונות ו-player.conf."],
-  "ja-JP": ["KOReader プラグイン", "基本画像パッケージにはプラグインが含まれます。他のツールで生成した画像には同じバージョンの単独プラグイン ZIP を取得してください。README に画像構成と player.conf の説明があります。"],
-  "ko-KR": ["KOReader 플러그인", "기본 이미지 패키지에는 플러그인이 포함됩니다. 다른 도구로 생성한 이미지에는 같은 버전의 별도 플러그인 ZIP을 받으세요. README에 이미지 구조와 player.conf 설명이 있습니다."],
-  "zh-CN": ["KOReader 插件", "基础图片包已包含插件。使用其他工具生成图片时，请下载同版本的独立插件 ZIP。README 说明图片结构和 player.conf。"],
-  "el-GR": ["Πρόσθετο KOReader", "Τα βασικά πακέτα περιλαμβάνουν το πρόσθετο. Για εικόνες από άλλο εργαλείο, κατεβάστε το ξεχωριστό ZIP της ίδιας έκδοσης. Το README εξηγεί τη δομή και το player.conf."],
-  "eo": ["Kromprogramo por KOReader", "Bazaj bildpakaĵoj jam enhavas la kromprogramon. Por bildoj el alia ilo, elŝutu la apartan ZIP de la sama versio. La README klarigas la bildstrukturon kaj player.conf."]
+  "es-ES": [
+    "Plugin de KOReader",
+    "Extraé el ZIP del reloj y combiná LiteratureClock con la carpeta del Kindle. Copiá literatureclock.koplugin del ZIP del plugin a /mnt/us/koreader/plugins/. Reiniciá KOReader y abrí Literature Clock. Para combinar idiomas, copiá el JSON del segundo reloj junto a manifest.json del primero. Si preferís relojes separados, conservá ambas carpetas."
+  ],
+  "en-US": [
+    "KOReader plugin",
+    "Extract the clock ZIP and merge LiteratureClock into Kindle storage. Copy literatureclock.koplugin from the plugin ZIP to /mnt/us/koreader/plugins/. Restart KOReader and open Literature Clock. To combine languages, copy the second clock’s locale JSON beside the first clock’s manifest.json. Keep both folders for separate clocks."
+  ],
+  "en-GB": [
+    "KOReader plugin",
+    "Extract the clock ZIP and merge LiteratureClock into Kindle storage. Copy literatureclock.koplugin from the plugin ZIP to /mnt/us/koreader/plugins/. Restart KOReader and open Literature Clock. To combine languages, copy the second clock’s locale JSON beside the first clock’s manifest.json. Keep both folders for separate clocks."
+  ],
+  "de-DE": [
+    "KOReader-Plugin",
+    "Entpacke das Uhren-ZIP und füge LiteratureClock zum Kindle-Speicher hinzu. Kopiere literatureclock.koplugin nach /mnt/us/koreader/plugins/. Starte KOReader neu und öffne Literature Clock. Für mehrere Sprachen kopiere die Sprach-JSON des zweiten Ordners neben manifest.json des ersten. Für getrennte Uhren behalte beide Ordner."
+  ],
+  "fr-FR": [
+    "Extension KOReader",
+    "Extrayez le ZIP de l’horloge et fusionnez LiteratureClock avec le stockage Kindle. Copiez literatureclock.koplugin dans /mnt/us/koreader/plugins/. Redémarrez KOReader et ouvrez Literature Clock. Pour réunir les langues, copiez le JSON de la seconde horloge à côté de manifest.json de la première. Gardez les deux dossiers pour des horloges séparées."
+  ],
+  "it-IT": [
+    "Plugin KOReader",
+    "Estrai lo ZIP dell’orologio e unisci LiteratureClock alla memoria Kindle. Copia literatureclock.koplugin in /mnt/us/koreader/plugins/. Riavvia KOReader e apri Literature Clock. Per unire le lingue, copia il JSON del secondo orologio accanto a manifest.json del primo. Conserva entrambe le cartelle per orologi separati."
+  ],
+  "pt-BR": [
+    "Plugin do KOReader",
+    "Extraia o ZIP do relógio e mescle LiteratureClock com o armazenamento do Kindle. Copie literatureclock.koplugin para /mnt/us/koreader/plugins/. Reinicie o KOReader e abra Literature Clock. Para combinar idiomas, copie o JSON do segundo relógio para junto de manifest.json do primeiro. Mantenha as duas pastas para relógios separados."
+  ],
+  "pt-PT": [
+    "Plugin do KOReader",
+    "Extraia o ZIP do relógio e junte LiteratureClock ao armazenamento do Kindle. Copie literatureclock.koplugin para /mnt/us/koreader/plugins/. Reinicie o KOReader e abra Literature Clock. Para juntar idiomas, copie o JSON do segundo relógio para junto de manifest.json do primeiro. Mantenha as duas pastas para relógios separados."
+  ],
+  "pl-PL": [
+    "Wtyczka KOReader",
+    "Rozpakuj ZIP zegara i połącz LiteratureClock z pamięcią Kindle. Skopiuj literatureclock.koplugin do /mnt/us/koreader/plugins/. Uruchom ponownie KOReader i otwórz Literature Clock. Aby połączyć języki, skopiuj JSON drugiego zegara obok manifest.json pierwszego. Zachowaj oba foldery, aby mieć osobne zegary."
+  ],
+  "ru-RU": [
+    "Плагин KOReader",
+    "Распакуйте ZIP часов и объедините LiteratureClock с хранилищем Kindle. Скопируйте literatureclock.koplugin в /mnt/us/koreader/plugins/. Перезапустите KOReader и откройте Literature Clock. Чтобы объединить языки, скопируйте JSON вторых часов рядом с manifest.json первых. Для отдельных часов сохраните обе папки."
+  ],
+  "ar-AE": [
+    "إضافة KOReader",
+    "فك ضغط ZIP الساعة وادمج LiteratureClock مع تخزين Kindle. انسخ literatureclock.koplugin إلى /mnt/us/koreader/plugins/. أعد تشغيل KOReader وافتح Literature Clock. لجمع اللغات انسخ ملف JSON للساعة الثانية بجانب manifest.json للأولى. احتفظ بالمجلدين للساعتين المنفصلتين."
+  ],
+  "he-IL": [
+    "תוסף KOReader",
+    "חלצו את ZIP השעון ומזגו את LiteratureClock לאחסון Kindle. העתיקו literatureclock.koplugin אל /mnt/us/koreader/plugins/. הפעילו מחדש את KOReader ופתחו Literature Clock. לשילוב שפות העתיקו את JSON השעון השני לצד manifest.json של הראשון. לשעונים נפרדים שמרו את שתי התיקיות."
+  ],
+  "ja-JP": [
+    "KOReader プラグイン",
+    "時計の ZIP を展開し LiteratureClock を Kindle のストレージに統合します。literatureclock.koplugin を /mnt/us/koreader/plugins/ にコピーします。KOReader を再起動し Literature Clock を開きます。 言語をまとめるには、2 番目の時計の JSON を最初の manifest.json と同じ場所にコピーします。別々の時計には両方のフォルダーを残します。"
+  ],
+  "ko-KR": [
+    "KOReader 플러그인",
+    "시계 ZIP을 풀고 LiteratureClock을 Kindle 저장소에 병합하세요. literatureclock.koplugin을 /mnt/us/koreader/plugins/에 복사하세요. KOReader를 다시 시작하고 Literature Clock을 여세요. 언어를 합치려면 두 번째 시계의 JSON을 첫 번째 manifest.json 옆에 복사하세요. 별도 시계는 두 폴더를 유지하세요."
+  ],
+  "zh-CN": [
+    "KOReader 插件",
+    "解压时钟 ZIP，将 LiteratureClock 合并到 Kindle 存储中。将 literatureclock.koplugin 复制到 /mnt/us/koreader/plugins/。重启 KOReader 并打开 Literature Clock。 要合并语言，将第二个时钟的 JSON 复制到第一个时钟的 manifest.json 旁。保留两个文件夹即可使用独立时钟。"
+  ],
+  "el-GR": [
+    "Πρόσθετο KOReader",
+    "Αποσυμπίεσε το ZIP του ρολογιού και συγχώνευσε το LiteratureClock στον χώρο του Kindle. Αντέγραψε το literatureclock.koplugin στο /mnt/us/koreader/plugins/. Επανεκκίνησε το KOReader και άνοιξε το Literature Clock. Για συνδυασμό γλωσσών αντέγραψε το JSON του δεύτερου ρολογιού δίπλα στο manifest.json του πρώτου. Κράτησε και τους δύο φακέλους για χωριστά ρολόγια."
+  ],
+  "eo": [
+    "Kromprogramo por KOReader",
+    "Malpaku la horloĝan ZIP kaj kunigu LiteratureClock kun la Kindle-stokado. Kopiu literatureclock.koplugin al /mnt/us/koreader/plugins/. Restartigu KOReader kaj malfermu Literature Clock. Por kunigi lingvojn kopiu la JSON de la dua horloĝo apud manifest.json de la unua. Konservu ambaŭ dosierujojn por apartaj horloĝoj."
+  ]
 }

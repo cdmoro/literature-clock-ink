@@ -21,12 +21,12 @@ features:
     linkText: "Diseñar reloj"
   - icon: "🌐"
     title: "Idiomas a elección"
-    details: "Generá un solo idioma o una colección para rotar cada minuto."
-    link: /guide/generate
-    linkText: "Generar imágenes"
-  - icon: "📁"
-    title: "Archivos locales"
-    details: "PNG en escala de grises y catálogos JSON para otros controladores."
+    details: "Descargá un reloj de texto para uno o varios idiomas y usalo con KOReader."
     link: /guide/releases
-    linkText: "Descargar imágenes"
+    linkText: "Descargar relojes"
+  - icon: "📁"
+    title: "Instalación sencilla"
+    details: "Paquetes listos y guía para instalar el plugin en tu lector."
+    link: /guide/ereader
+    linkText: "Instalación"
 ---

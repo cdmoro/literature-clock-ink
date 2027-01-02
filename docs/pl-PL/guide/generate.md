@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales pl-PL
 ```
 
-## Opcjonalnie · Dostosuj wygląd
+## Zaawansowane opcje CLI
 
-[Zaprojektuj zegar](/pl-PL/design-your-clock)
+Ten zaawansowany poradnik opisuje generowanie zegarów obrazkowych w terminalu. Na co dzień zaprojektuj i pobierz zegar tekstowy w przeglądarce.
 
-Wybierz projekt w showcase i skopiuj polecenie. Powstaje obraz na każdą minutę i język.
+[CLI](/pl-PL/guide/cli)
 
 <a id="interactive-preview"></a>
 

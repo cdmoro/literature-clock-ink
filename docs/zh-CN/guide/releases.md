@@ -1,23 +1,19 @@
-# 下载图片
+# 下载时钟
 
-想跳过生成？从 GitHub 发布页下载现成的基础包，无需 Python。
+选择所需语言的文本 ZIP，并下载 KOReader 插件。
 
-打开 GitHub 上已发布的版本。如果有可用包，选择语言并下载 ZIP。解压并检查图片后再复制到设备。
-
-[GitHub Releases · 下载图片](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · 下载时钟](https://github.com/cdmoro/literature-clock-ink/releases)
 
 ## KOReader 插件
 
-基础图片包已包含插件。使用其他工具生成图片时，请下载同版本的独立插件 ZIP。README 说明图片结构和 player.conf。
+解压时钟 ZIP，将 LiteratureClock 合并到 Kindle 存储中。将 literatureclock.koplugin 复制到 /mnt/us/koreader/plugins/。重启 KOReader 并打开 Literature Clock。 要合并语言，将第二个时钟的 JSON 复制到第一个时钟的 manifest.json 旁。保留两个文件夹即可使用独立时钟。
 
 ```text
 literatureclock-koplugin-vX.Y.Z.zip
 ```
 
-如果没有所需语言或设计，请使用时钟设计页面生成图片。
+如需自定义时钟，请使用网页设计器。
 
 [设计时钟](/zh-CN/design-your-clock)
-
-准备好图片后，选择对应设备的指南。
 
 - [E-reader](/zh-CN/guide/ereader)

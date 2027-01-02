@@ -64,9 +64,9 @@ python3 clock.py generate --locales {code}
 
 ## {custom_title}
 
-[{ui["designClock"]}]({prefix}/design-your-clock)
-
 {guide["generate"]}
+
+[CLI]({prefix}/guide/cli)
 
 <a id="interactive-preview"></a>
 

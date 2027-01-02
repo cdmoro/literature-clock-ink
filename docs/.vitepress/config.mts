@@ -30,8 +30,6 @@ const locales = Object.fromEntries(Object.entries(data).map(([id, entry]) => {
         ] },
         { text: u.guide, items: [
           { text: groups[id as keyof typeof groups][0], items: [
-            { text: flowLabels[id as keyof typeof flowLabels][1], link: link('guide/environment') },
-            { text: flowLabels[id as keyof typeof flowLabels][2], link: link('guide/generate') },
             { text: cliLabels[id], link: link('guide/cli') }
           ] },
           { text: groups[id as keyof typeof groups][1], items: [

@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales ar-AE
 ```
 
-## اختياري · تخصيص التصميم
+## خيارات CLI المتقدمة
 
-[تصميم الساعة](/ar-AE/design-your-clock)
+يشرح هذا الدليل المتقدم إنشاء ساعات صور من الطرفية. للاستخدام المعتاد، صمّم ساعة نصية ونزّلها عبر الويب.
 
-اختر تصميمًا في المعرض وانسخ الأمر. تُنشأ صورة لكل دقيقة ولكل لغة.
+[CLI](/ar-AE/guide/cli)
 
 <a id="interactive-preview"></a>
 

@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales eo
 ```
 
-## Nedeviga · Agordi la dezajnon
+## Altnivelaj CLI-opcioj
 
-[Desegni horloĝon](/eo/design-your-clock)
+Ĉi tiu altnivela gvidilo klarigas kiel generi bildhorloĝojn per terminalo. Por kutima uzo, desegnu kaj elŝutu tekstan horloĝon en la retejo.
 
-Elektu dezajnon en la showcase kaj kopiu la komandon. Bildo estas generata por ĉiu minuto kaj lingvo.
+[CLI](/eo/guide/cli)
 
 <a id="interactive-preview"></a>
 

@@ -16,17 +16,17 @@ hero:
 features:
   - icon: "🎨"
     title: "تصميم قابل للتخصيص"
-    details: "الاتجاه والخط والترويسة والمصدر والمظهر."
+    details: "الاتجاه والخط والترويسة والإسناد والمظهر."
     link: /ar-AE/design-your-clock
     linkText: "تصميم الساعة"
   - icon: "🌐"
     title: "لغات من اختيارك"
-    details: "أنشئ لغة واحدة أو مجموعة تتناوب كل دقيقة."
-    link: /ar-AE/guide/generate
-    linkText: "توليد الصور"
-  - icon: "📁"
-    title: "ملفات محلية"
-    details: "صور PNG رمادية وكتالوجات JSON لوحدات تحكم أخرى."
+    details: "نزّل ساعة نصية بلغة واحدة أو أكثر لاستخدامها مع KOReader."
     link: /ar-AE/guide/releases
-    linkText: "تنزيل الصور"
+    linkText: "تنزيل الساعات"
+  - icon: "📁"
+    title: "تثبيت بسيط"
+    details: "حزم جاهزة وإرشادات لتثبيت الإضافة على قارئ الكتب."
+    link: /ar-AE/guide/ereader
+    linkText: "التثبيت"
 ---

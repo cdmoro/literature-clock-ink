@@ -21,12 +21,12 @@ features:
     linkText: "時計をデザイン"
   - icon: "🌐"
     title: "選べる言語"
-    details: "単一言語または毎分切り替わるコレクションを生成。"
-    link: /ja-JP/guide/generate
-    linkText: "画像を生成"
-  - icon: "📁"
-    title: "ローカルファイル"
-    details: "グレースケール PNG と他のコントローラー用 JSON。"
+    details: "1つ以上の言語のテキスト時計をダウンロードして KOReader で使えます。"
     link: /ja-JP/guide/releases
-    linkText: "画像をダウンロード"
+    linkText: "時計をダウンロード"
+  - icon: "📁"
+    title: "簡単なインストール"
+    details: "既成パッケージと端末へのプラグイン導入手順。"
+    link: /ja-JP/guide/ereader
+    linkText: "インストール"
 ---

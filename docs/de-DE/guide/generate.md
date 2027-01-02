@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales de-DE
 ```
 
-## Optional · Design anpassen
+## Erweiterte CLI-Optionen
 
-[Uhr gestalten](/de-DE/design-your-clock)
+Diese erweiterte Anleitung erklärt die Erzeugung von Bilduhren im Terminal. Für den üblichen Gebrauch kannst du eine Textuhr im Web gestalten und herunterladen.
 
-Wähle im Showcase ein Design und kopiere den Befehl. Pro Minute und Sprache wird ein Bild erstellt.
+[CLI](/de-DE/guide/cli)
 
 <a id="interactive-preview"></a>
 

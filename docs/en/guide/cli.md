@@ -6,7 +6,7 @@
 python3 clock.py [design options] generate [generation options]
 ```
 
-The showcase builds this command for you. Use this reference to add advanced options or run the generator from a terminal.
+The web designer configures and downloads text clocks for KOReader. This reference covers advanced CLI options, including image generation.
 
 ## Screen and layout
 

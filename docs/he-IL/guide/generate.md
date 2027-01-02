@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales he-IL
 ```
 
-## רשות · התאמת העיצוב
+## אפשרויות CLI מתקדמות
 
-[עיצוב השעון](/he-IL/design-your-clock)
+המדריך המתקדם מסביר איך ליצור שעוני תמונות מהמסוף. לשימוש רגיל, עצבו והורידו שעון טקסט דרך האתר.
 
-בחרו עיצוב בחלון ההדגמה והעתיקו את הפקודה. נוצרת תמונה לכל דקה ושפה.
+[CLI](/he-IL/guide/cli)
 
 <a id="interactive-preview"></a>
 

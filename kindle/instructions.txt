@@ -21,4 +21,7 @@ Prerequisite: KOReader must already be installed and working on your Kindle.
    Tap the clock screen to pause, resume, or exit.
 
 Your computer can be disconnected after copying the files.
-The clock runs inside KOReader. Kindle sleep may interrupt updates.
+The clock runs inside KOReader and requests keep awake while running.
+Toggle it in the clock controls. It releases the request on pause or exit.
+If KOReader exits unexpectedly and Kindle remains awake, open Keep alive
+and choose Close to restore sleep.

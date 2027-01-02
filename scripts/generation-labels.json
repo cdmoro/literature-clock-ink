@@ -1,19 +1,87 @@
 {
-  "es-ES": ["Generar con el diseño base", "Para generar las imágenes con el diseño predeterminado, ejecutá este comando en la carpeta del proyecto. Se crea una imagen por minuto para el idioma indicado, dentro de images/.", "Opcional · Personalizar el diseño"],
-  "en-US": ["Generate with the base design", "To generate images with the default design, run this command in the project folder. It creates one image per minute for the selected language inside images/.", "Optional · Customize the design"],
-  "en-GB": ["Generate with the base design", "To generate images with the default design, run this command in the project folder. It creates one image per minute for the selected language inside images/.", "Optional · Customise the design"],
-  "de-DE": ["Mit dem Basisdesign erzeugen", "Führe diesen Befehl im Projektordner aus, um Bilder mit dem Standarddesign zu erzeugen. Für die gewählte Sprache entsteht pro Minute ein Bild in images/.", "Optional · Design anpassen"],
-  "fr-FR": ["Générer avec le design de base", "Pour générer les images avec le design par défaut, exécutez cette commande dans le dossier du projet. Une image par minute est créée pour la langue choisie dans images/.", "Facultatif · Personnaliser le design"],
-  "it-IT": ["Generare con il design base", "Per generare le immagini con il design predefinito, esegui questo comando nella cartella del progetto. Crea un’immagine al minuto per la lingua indicata in images/.", "Facoltativo · Personalizzare il design"],
-  "pt-BR": ["Gerar com o design básico", "Para gerar as imagens com o design padrão, execute este comando na pasta do projeto. Ele cria uma imagem por minuto no idioma escolhido dentro de images/.", "Opcional · Personalizar o design"],
-  "pt-PT": ["Gerar com o design base", "Para gerar as imagens com o design predefinido, execute este comando na pasta do projeto. Cria uma imagem por minuto no idioma indicado em images/.", "Opcional · Personalizar o design"],
-  "pl-PL": ["Generowanie z podstawowym wyglądem", "Aby wygenerować obrazy z domyślnym wyglądem, uruchom to polecenie w folderze projektu. Utworzy obraz na każdą minutę w wybranym języku w images/.", "Opcjonalnie · Dostosuj wygląd"],
-  "ru-RU": ["Создание с базовым оформлением", "Чтобы создать изображения с оформлением по умолчанию, выполните команду в папке проекта. Она создаст по изображению на каждую минуту для выбранного языка в images/.", "Необязательно · Настроить оформление"],
-  "ar-AE": ["التوليد بالتصميم الأساسي", "لتوليد الصور بالتصميم الافتراضي، نفّذ هذا الأمر في مجلد المشروع. ينشئ صورة لكل دقيقة باللغة المحددة داخل images/.", "اختياري · تخصيص التصميم"],
-  "he-IL": ["יצירה בעיצוב הבסיסי", "כדי ליצור תמונות בעיצוב ברירת המחדל, הריצו פקודה זו בתיקיית הפרויקט. תיווצר תמונה לכל דקה בשפה שנבחרה בתוך images/.", "רשות · התאמת העיצוב"],
-  "ja-JP": ["基本デザインで生成", "既定のデザインで画像を生成するには、プロジェクトフォルダーで次のコマンドを実行します。指定言語の画像が毎分1枚、images/ 内に生成されます。", "任意 · デザインを変更"],
-  "ko-KR": ["기본 디자인으로 생성", "기본 디자인으로 이미지를 생성하려면 프로젝트 폴더에서 이 명령을 실행하세요. 지정한 언어의 이미지가 분당 한 장씩 images/에 생성됩니다.", "선택 사항 · 디자인 사용자 지정"],
-  "zh-CN": ["使用基础设计生成", "要使用默认设计生成图片，请在项目文件夹中运行此命令。它会在 images/ 中为指定语言每分钟生成一张图片。", "可选 · 自定义设计"],
-  "el-GR": ["Δημιουργία με το βασικό σχέδιο", "Για εικόνες με το προεπιλεγμένο σχέδιο, εκτελέστε αυτή την εντολή στον φάκελο του έργου. Δημιουργεί μία εικόνα ανά λεπτό για τη γλώσσα στο images/.", "Προαιρετικά · Προσαρμογή σχεδίου"],
-  "eo": ["Generi per la baza dezajno", "Por generi bildojn per la defaŭlta dezajno, rulu ĉi tiun komandon en la projekta dosierujo. Ĝi kreas unu bildon por ĉiu minuto en la elektita lingvo en images/.", "Nedeviga · Agordi la dezajnon"]
+  "es-ES": [
+    "Generar con el diseño base",
+    "Para generar las imágenes con el diseño predeterminado, ejecutá este comando en la carpeta del proyecto. Se crea una imagen por minuto para el idioma indicado, dentro de images/.",
+    "Opciones avanzadas de CLI"
+  ],
+  "en-US": [
+    "Generate with the base design",
+    "To generate images with the default design, run this command in the project folder. It creates one image per minute for the selected language inside images/.",
+    "Advanced CLI options"
+  ],
+  "en-GB": [
+    "Generate with the base design",
+    "To generate images with the default design, run this command in the project folder. It creates one image per minute for the selected language inside images/.",
+    "Advanced CLI options"
+  ],
+  "de-DE": [
+    "Mit dem Basisdesign erzeugen",
+    "Führe diesen Befehl im Projektordner aus, um Bilder mit dem Standarddesign zu erzeugen. Für die gewählte Sprache entsteht pro Minute ein Bild in images/.",
+    "Erweiterte CLI-Optionen"
+  ],
+  "fr-FR": [
+    "Générer avec le design de base",
+    "Pour générer les images avec le design par défaut, exécutez cette commande dans le dossier du projet. Une image par minute est créée pour la langue choisie dans images/.",
+    "Options CLI avancées"
+  ],
+  "it-IT": [
+    "Generare con il design base",
+    "Per generare le immagini con il design predefinito, esegui questo comando nella cartella del progetto. Crea un’immagine al minuto per la lingua indicata in images/.",
+    "Opzioni CLI avanzate"
+  ],
+  "pt-BR": [
+    "Gerar com o design básico",
+    "Para gerar as imagens com o design padrão, execute este comando na pasta do projeto. Ele cria uma imagem por minuto no idioma escolhido dentro de images/.",
+    "Opções avançadas de CLI"
+  ],
+  "pt-PT": [
+    "Gerar com o design base",
+    "Para gerar as imagens com o design predefinido, execute este comando na pasta do projeto. Cria uma imagem por minuto no idioma indicado em images/.",
+    "Opções avançadas da CLI"
+  ],
+  "pl-PL": [
+    "Generowanie z podstawowym wyglądem",
+    "Aby wygenerować obrazy z domyślnym wyglądem, uruchom to polecenie w folderze projektu. Utworzy obraz na każdą minutę w wybranym języku w images/.",
+    "Zaawansowane opcje CLI"
+  ],
+  "ru-RU": [
+    "Создание с базовым оформлением",
+    "Чтобы создать изображения с оформлением по умолчанию, выполните команду в папке проекта. Она создаст по изображению на каждую минуту для выбранного языка в images/.",
+    "Дополнительные параметры CLI"
+  ],
+  "ar-AE": [
+    "التوليد بالتصميم الأساسي",
+    "لتوليد الصور بالتصميم الافتراضي، نفّذ هذا الأمر في مجلد المشروع. ينشئ صورة لكل دقيقة باللغة المحددة داخل images/.",
+    "خيارات CLI المتقدمة"
+  ],
+  "he-IL": [
+    "יצירה בעיצוב הבסיסי",
+    "כדי ליצור תמונות בעיצוב ברירת המחדל, הריצו פקודה זו בתיקיית הפרויקט. תיווצר תמונה לכל דקה בשפה שנבחרה בתוך images/.",
+    "אפשרויות CLI מתקדמות"
+  ],
+  "ja-JP": [
+    "基本デザインで生成",
+    "既定のデザインで画像を生成するには、プロジェクトフォルダーで次のコマンドを実行します。指定言語の画像が毎分1枚、images/ 内に生成されます。",
+    "CLI の詳細設定"
+  ],
+  "ko-KR": [
+    "기본 디자인으로 생성",
+    "기본 디자인으로 이미지를 생성하려면 프로젝트 폴더에서 이 명령을 실행하세요. 지정한 언어의 이미지가 분당 한 장씩 images/에 생성됩니다.",
+    "고급 CLI 옵션"
+  ],
+  "zh-CN": [
+    "使用基础设计生成",
+    "要使用默认设计生成图片，请在项目文件夹中运行此命令。它会在 images/ 中为指定语言每分钟生成一张图片。",
+    "高级 CLI 选项"
+  ],
+  "el-GR": [
+    "Δημιουργία με το βασικό σχέδιο",
+    "Για εικόνες με το προεπιλεγμένο σχέδιο, εκτελέστε αυτή την εντολή στον φάκελο του έργου. Δημιουργεί μία εικόνα ανά λεπτό για τη γλώσσα στο images/.",
+    "Προηγμένες επιλογές CLI"
+  ],
+  "eo": [
+    "Generi per la baza dezajno",
+    "Por generi bildojn per la defaŭlta dezajno, rulu ĉi tiun komandon en la projekta dosierujo. Ĝi kreas unu bildon por ĉiu minuto en la elektita lingvo en images/.",
+    "Altnivelaj CLI-opcioj"
+  ]
 }

@@ -1,23 +1,19 @@
-# 画像をダウンロード
+# 時計をダウンロード
 
-生成を省きたい場合は GitHub Releases から基本パッケージを取得できます。Python は不要です。
+言語のテキスト ZIP と KOReader プラグインをダウンロードしてください。
 
-GitHub の公開済みバージョンを開きます。パッケージがあれば言語を選び ZIP をダウンロードします。展開して画像を確認してから端末にコピーします。
-
-[GitHub Releases · 画像をダウンロード](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · 時計をダウンロード](https://github.com/cdmoro/literature-clock-ink/releases)
 
 ## KOReader プラグイン
 
-基本画像パッケージにはプラグインが含まれます。他のツールで生成した画像には同じバージョンの単独プラグイン ZIP を取得してください。README に画像構成と player.conf の説明があります。
+時計の ZIP を展開し LiteratureClock を Kindle のストレージに統合します。literatureclock.koplugin を /mnt/us/koreader/plugins/ にコピーします。KOReader を再起動し Literature Clock を開きます。 言語をまとめるには、2 番目の時計の JSON を最初の manifest.json と同じ場所にコピーします。別々の時計には両方のフォルダーを残します。
 
 ```text
 literatureclock-koplugin-vX.Y.Z.zip
 ```
 
-希望の言語やデザインがない場合は、時計のデザイン画面で画像を生成してください。
+時計をカスタマイズするにはウェブデザイナーを使ってください。
 
 [時計をデザイン](/ja-JP/design-your-clock)
-
-画像を用意したら、端末のガイドを選んでください。
 
 - [E-reader](/ja-JP/guide/ereader)

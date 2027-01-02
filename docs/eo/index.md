@@ -21,12 +21,12 @@ features:
     linkText: "Desegni horloĝon"
   - icon: "🌐"
     title: "Elektitaj lingvoj"
-    details: "Generu unu lingvon aŭ kolekton kiu ŝanĝiĝas ĉiuminute."
-    link: /eo/guide/generate
-    linkText: "Generi bildojn"
-  - icon: "📁"
-    title: "Lokaj dosieroj"
-    details: "Grizskalaj PNG kaj JSON-katalogoj por aliaj regiloj."
+    details: "Elŝutu tekstan horloĝon en unu aŭ pluraj lingvoj por KOReader."
     link: /eo/guide/releases
-    linkText: "Elŝuti bildojn"
+    linkText: "Elŝuti horloĝojn"
+  - icon: "📁"
+    title: "Facila instalado"
+    details: "Pretaj pakaĵoj kaj instrukcioj por instali la kromprogramon ĉe via legilo."
+    link: /eo/guide/ereader
+    linkText: "Instalado"
 ---

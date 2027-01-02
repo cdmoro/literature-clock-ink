@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales ru-RU
 ```
 
-## Необязательно · Настроить оформление
+## Дополнительные параметры CLI
 
-[Создать часы](/ru-RU/design-your-clock)
+В этом расширенном руководстве описана генерация часов-картинок в терминале. Для обычного использования настройте и скачайте текстовые часы на сайте.
 
-Выберите дизайн в showcase и скопируйте команду. Создаётся изображение для каждой минуты и языка.
+[CLI](/ru-RU/guide/cli)
 
 <a id="interactive-preview"></a>
 

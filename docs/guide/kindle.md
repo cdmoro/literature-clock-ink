@@ -1,15 +1,21 @@
 # Kindle
 
+## Reloj de texto para KOReader
+
+Configurá y descargá tu reloj de texto para KOReader. No necesitás Python.
+
+[Reloj de texto para KOReader](/guide/text-clock)
+
+<details>
+<summary>CLI avanzado · Kindle</summary>
+
 ## Antes de empezar
 
 Necesitás un Kindle con KOReader instalado y funcionando, un cable USB de datos y una computadora. Cargá el Kindle y respaldá tus archivos personales.
 
 ## Paso 1 · Obtener las imágenes
 
-Elegí Diseñar reloj para crear tu colección o Descargar imágenes para usar un paquete básico. Cuando tengas las carpetas LiteratureClock y literatureclock.koplugin, seguí con el paso 2.
-
-- [Diseñar reloj](/design-your-clock)
-- [Descargar imágenes](/guide/releases)
+[CLI avanzado](/guide/cli) · [Descargar relojes](/guide/releases)
 
 ::: info
 Si el complemento ya está instalado y actualizado, no hace falta copiarlo de nuevo. Copialo cuando haya una actualización. Para instalar o cambiar un reloj, copiá sus imágenes y su configuración.
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 Expulsá el Kindle de la computadora. Desde la pantalla principal del Kindle, abrí KOReader. Si usás KUAL, podés elegir KOReader allí. Si ya estaba abierto al copiar el complemento, salí y volvé a abrirlo para que lo detecte.
 
-## Paso 4 · Mantener el Kindle despierto
-
-En KOReader abrí Herramientas (🔧) → Más herramientas → Keep alive. En el aviso, tocá Stay alive para mantener el Kindle despierto después de cerrar el aviso. Para volver al reposo normal, abrí Keep alive y elegí Close. Consume más batería. Si KOReader se cierra inesperadamente, abrí Keep alive y tocá Close para restaurar el comportamiento normal. Comprobá que la hora avance sin tocar la pantalla.
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="Abrí More tools en la pestaña de herramientas." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Abrí More tools en la pestaña de herramientas.</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Keep alive activado en el menú de herramientas." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Keep alive activado en el menú de herramientas.</figcaption>
-</figure>
-
-## Paso 5 · Abrir Literature Clock
+## Paso 4 · Abrir Literature Clock
 
 En el menú de KOReader, tocá Literature Clock. El reloj muestra la imagen correspondiente a la hora del Kindle. Tocá la pantalla para pausar, reanudar o salir.
 
@@ -85,3 +77,5 @@ Verificá que LiteratureClock/player.conf y las imágenes estén en la raíz del
 </details>
 
 [Tutorial de referencia · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

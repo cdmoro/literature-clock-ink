@@ -21,12 +21,12 @@ features:
     linkText: "시계 디자인하기"
   - icon: "🌐"
     title: "언어 선택"
-    details: "한 언어 또는 매분 바뀌는 모음을 생성하세요."
-    link: /ko-KR/guide/generate
-    linkText: "이미지 생성"
-  - icon: "📁"
-    title: "로컬 파일"
-    details: "회색조 PNG 및 다른 컨트롤러용 JSON 목록."
+    details: "하나 이상의 언어로 된 텍스트 시계를 다운로드해 KOReader에서 사용하세요."
     link: /ko-KR/guide/releases
-    linkText: "이미지 다운로드"
+    linkText: "시계 다운로드"
+  - icon: "📁"
+    title: "간편한 설치"
+    details: "기본 패키지와 기기에 플러그인을 설치하는 안내."
+    link: /ko-KR/guide/ereader
+    linkText: "설치"
 ---

@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales ja-JP
 ```
 
-## 任意 · デザインを変更
+## CLI の詳細設定
 
-[時計をデザイン](/ja-JP/design-your-clock)
+この上級ガイドでは、ターミナルから画像時計を生成する方法を説明します。通常はウェブでテキスト時計をデザインしてダウンロードしてください。
 
-ショーケースでデザインを選び、コマンドをコピーします。言語ごとに毎分の画像を生成します。
+[CLI](/ja-JP/guide/cli)
 
 <a id="interactive-preview"></a>
 

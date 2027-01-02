@@ -67,27 +67,32 @@ El reproductor usa `eips`. La prueba en un Paperwhite físico sigue pendiente. L
 
 ## Diseñar el reloj
 
-Requiere Node.js 22 o posterior.
+Para desarrollar y compilar la web se requieren Node.js 22 o posterior y Python 3 con las dependencias de `requirements.txt`. Quienes descargan relojes desde la web no necesitan Python.
 
 ```sh
 npm ci
+python3 -m pip install -r requirements.txt
 npm run docs:dev
 ```
 
-La web ofrece un diseñador interactivo con comandos copiables y guías en español e inglés. La vista del diseñador es aproximada. `clock.py generate` muestra una imagen real antes de generar la colección; `python3 clock.py preview` abre una vista interactiva local para probar ajustes.
+La web ofrece un diseñador interactivo para configurar y descargar relojes de texto para KOReader, junto con el plugin y las instrucciones. El reloj se arma en el navegador; no hace falta Python para descargarlo. La generación de relojes de imágenes se hace desde el CLI. Antes de compilar, la web prepara los catálogos y recursos gráficos que usa el diseñador; el plugin se descarga desde GitHub Releases. La vista del diseñador es aproximada. `clock.py generate` muestra una imagen real antes de generar la colección; `python3 clock.py preview` abre una vista interactiva local para probar ajustes.
 
 ```sh
 npm run docs:build
 npm run docs:preview
 ```
 
-El sitio estático se construye en `docs/.vitepress/dist`. Para publicar bajo una ruta de GitHub Pages, configurá la base con el nombre del repositorio al construir
+`npm run docs:build` ejecuta `scripts/build-site.py`. Primero genera los catálogos y recursos gráficos del diseñador en `docs/public/clock-downloads/` y después compila VitePress. Los archivos descargables quedan incluidos en `docs/.vitepress/dist`.
+
+Para Netlify, `netlify.toml` configura `npm run docs:build` como comando de compilación y `docs/.vitepress/dist` como directorio de publicación. Netlify instala las dependencias de `package.json` y `requirements.txt` durante la preparación. El sitio publicado es estático y arma cada reloj en el navegador.
+
+Para publicar bajo una ruta de GitHub Pages, configurá la base con el nombre del repositorio al construir
 
 ```sh
 DOCS_BASE=/nombre-del-repo/ npm run docs:build
 ```
 
-El sitio generado puede publicarse como contenido estático. No se ha configurado un despliegue automático.
+El sitio generado puede publicarse como contenido estático. La configuración de Netlify define la compilación y publicación para un sitio conectado al repositorio.
 
 ## Configuración
 
@@ -120,14 +125,14 @@ Los CSV proceden de [Literature Clock](https://github.com/cdmoro/literature-cloc
 
 ## Color y releases
 
-El showcase permite elegir colores de texto, resaltado y fondo, y comparar la vista monocromática con la de color. Por defecto se genera una imagen por minuto (`--image-set one`). `--image-set all` guarda también las citas alternativas de cada minuto, para más variedad a cambio de un bundle más grande. `--display color` conserva RGB para pantallas compatibles. `--display mono` convierte a grises. `--mono-quality 1-8` configura los niveles de gris guardados (por defecto 8): 1 reduce más el tamaño y 8 conserva los 256 niveles. Antes de generar, el CLI estima el peso de las imágenes usando el conteo real de citas y las mediciones en `image-size-benchmarks.csv`; es una referencia basada en una cita representativa.
+El CLI permite generar relojes de imágenes con colores de texto, resaltado y fondo, y comparar la salida monocromática con la de color. Por defecto se genera una imagen por minuto (`--image-set one`). `--image-set all` guarda también las citas alternativas de cada minuto, para más variedad a cambio de un paquete más grande. `--display color` conserva RGB para pantallas compatibles. `--display mono` convierte a grises. `--mono-quality 1-8` configura los niveles de gris guardados (por defecto 8): 1 reduce más el tamaño y 8 conserva los 256 niveles. Antes de generar, el CLI estima el peso de las imágenes usando el conteo real de citas y las mediciones en `image-size-benchmarks.csv`; es una referencia basada en una cita representativa.
 
 ```sh
 python3 clock.py --display color --text-color '#17365d' --highlight-color '#c03d21' --background-color '#f7e8c5' generate --locales es-ES
 python3 clock.py generate --mono-quality 6 --locales es-ES
 ```
 
-`VERSION` controla la publicación. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes básicos está en `releases/basic.json`. Cada idioma se entrega en un ZIP que incluye el plugin. También se publica `literatureclock-koplugin-v<VERSION>.zip` por separado para imágenes generadas con otras herramientas. `SHA256SUMS` incluye todos los ZIP.
+`VERSION` controla la publicación. Al subir a `main` un cambio de ese archivo, GitHub Actions comprueba la versión y genera una release si todavía no existe. La configuración de los paquetes básicos está en `releases/basic.json`. Cada idioma tiene dos ZIP listos para instalar: `one-quote` guarda una cita por minuto y ocupa menos; `all-quotes` guarda todas las variantes y ocupa más. El plugin se publica en un ZIP separado. Combiná LiteratureClock con la carpeta del Kindle y copiá literatureclock.koplugin a /mnt/us/koreader/plugins/. Para unir idiomas, copiá el JSON del segundo reloj junto a manifest.json del primero. `SHA256SUMS` incluye todos los ZIP.
 
 ```sh
 python3 scripts/build-release.py --dry-run
@@ -143,7 +148,7 @@ python3 scripts/build-release.py --plugin-folder /Volumes/Kindle/koreader/plugin
 
 El comando actualiza `literatureclock.koplugin` en la carpeta indicada. Reiniciá KOReader después de copiarlo.
 
-El workflow genera los paquetes en Ubuntu e instala fuentes para la renderización. No usa artefactos temporales de Actions para almacenar los ZIP. Consultá las guías de releases en la web para límites y costos. No se ha ejecutado una publicación remota.
+El workflow genera los paquetes de texto en Ubuntu y sube los ZIP a Releases. La generación local de imágenes sigue disponible mediante el CLI. No se ha ejecutado una publicación remota.
 
 ## Vista previa interactiva local
 
@@ -160,6 +165,10 @@ La documentación está disponible en los idiomas del reloj. Las guías se gener
 
 En `python3 clock.py preview` podés elegir las fuentes provistas, agregar una familia de Google Fonts por nombre o cargar un archivo TTF u OTF. La lista y la última selección se guardan en el almacenamiento local del navegador. Los archivos cargados y las fuentes descargadas se conservan en `.cache/design-assets` del proyecto. Conservá esa carpeta si querés reutilizar una fuente local o una foto con la configuración descargada.
 
-Google Fonts requiere conexión para la primera descarga. La vista previa comprueba los caracteres de las citas y atribuciones de cada idioma seleccionado. Si falta alguno, la página y el script de generación muestran una advertencia. Se conserva la fuente elegida y podés generar las imágenes igualmente. La presencia de caracteres es una comprobación de cobertura y no garantiza por sí sola la calidad de la composición tipográfica.
+Google Fonts requiere conexión para la primera descarga. La vista previa comprueba los caracteres de las citas y atribuciones de cada idioma seleccionado. Si falta alguno, la vista previa local y el CLI muestran una advertencia. Se conserva la fuente elegida y podés generar las imágenes igualmente. La presencia de caracteres es una comprobación de cobertura y no garantiza por sí sola la calidad de la composición tipográfica.
 
 Los fondos disponibles son liso, papel, líneas, puntos, botánico, olas y paisaje. Papel usa una textura continua de grano y fibras suaves que se repite sin bordes visibles. Las ilustraciones y los bordes ornamentales se comparten entre VitePress y el renderizador. También podés cargar una foto PNG, JPEG o WebP de hasta 10 MB y 25 megapíxeles. El renderizador atenúa la textura o foto para conservar la legibilidad. Los bordes disponibles son fino, doble fino, ornamental y art déco. Estas opciones se guardan en la configuración JSON del proyecto.
+
+## Reloj de texto para KOReader
+
+El complemento reproduce imágenes y catálogos de texto. Para generar un catálogo compacto usá `python3 clock.py generate --format text --quote-set one --locales es-ES`. Las opciones de cabecera y atribución del proyecto también se aplican al texto. Consultá la [guía de texto](docs/guide/text-clock.md).

@@ -1,23 +1,19 @@
-# Download images
+# Download clocks
 
-Prefer to skip generation? Download a ready-made basic package from GitHub Releases. No Python is needed.
+Choose the text ZIP for your language and also download the KOReader plugin.
 
-Open the published versions on GitHub. If a package is available, choose your language and download its ZIP. Unzip it and check an image before copying it to your device.
-
-[GitHub Releases · Download images](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Download clocks](https://github.com/cdmoro/literature-clock-ink/releases)
 
 ## KOReader plugin
 
-Basic image packages already include the plugin. If you generated images with another tool, download the standalone plugin ZIP for the same version. Its README explains the image layout and player.conf.
+Extract the clock ZIP and merge LiteratureClock into Kindle storage. Copy literatureclock.koplugin from the plugin ZIP to /mnt/us/koreader/plugins/. Restart KOReader and open Literature Clock. To combine languages, copy the second clock’s locale JSON beside the first clock’s manifest.json. Keep both folders for separate clocks.
 
 ```text
 literatureclock-koplugin-vX.Y.Z.zip
 ```
 
-If your language or design is missing, use Design your clock to generate your own images.
+To customize your clock, use the web designer.
 
 [Design your clock](/en-GB/design-your-clock)
-
-Once you have the images, choose your device guide.
 
 - [E-reader](/en-GB/guide/ereader)

@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales en-GB
 ```
 
-## Optional · Customise the design
+## Advanced CLI options
 
-[Design your clock](/en-GB/design-your-clock)
+This advanced guide covers generating image clocks from a terminal. For everyday use, design and download a text clock on the web.
 
-Choose a design in the showcase and copy the command. It generates one image per minute and language.
+[CLI](/en-GB/guide/cli)
 
 <a id="interactive-preview"></a>
 

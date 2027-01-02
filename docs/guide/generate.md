@@ -10,11 +10,11 @@ Antes de generar la colección, se abre una imagen temporal en el navegador y se
 python3 clock.py generate --locales es-ES
 ```
 
-## Opcional · Personalizar el diseño
+## Opciones avanzadas de CLI
 
-[Diseñar reloj](/design-your-clock)
+Esta guía avanzada explica cómo generar relojes de imágenes desde la terminal. Para el uso habitual, diseñá y descargá un reloj de texto desde la web.
 
-Elegí el diseño en el showcase y copiá el comando. Se genera una imagen por minuto e idioma.
+[CLI](/guide/cli)
 
 <a id="interactive-preview"></a>
 

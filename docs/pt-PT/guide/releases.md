@@ -1,23 +1,19 @@
-# Descarregar imagens
+# Transferir relógios
 
-Prefere evitar a geração? Transfira um pacote básico das versões GitHub. Não precisa de Python.
+Escolhe o ZIP de texto do teu idioma e transfere também o plugin do KOReader.
 
-Abra as versões publicadas no GitHub. Se houver um pacote disponível, escolha a língua e descarregue o ZIP. Extraia-o e verifique uma imagem antes de copiar para o dispositivo.
-
-[GitHub Releases · Descarregar imagens](https://github.com/cdmoro/literature-clock-ink/releases)
+[GitHub Releases · Transferir relógios](https://github.com/cdmoro/literature-clock-ink/releases)
 
 ## Plugin do KOReader
 
-Os pacotes básicos já incluem o plugin. Para imagens criadas noutra ferramenta, transfira o ZIP separado da mesma versão. O README explica a estrutura e o player.conf.
+Extraia o ZIP do relógio e junte LiteratureClock ao armazenamento do Kindle. Copie literatureclock.koplugin para /mnt/us/koreader/plugins/. Reinicie o KOReader e abra Literature Clock. Para juntar idiomas, copie o JSON do segundo relógio para junto de manifest.json do primeiro. Mantenha as duas pastas para relógios separados.
 
 ```text
 literatureclock-koplugin-vX.Y.Z.zip
 ```
 
-Se faltar a língua ou o design, use Criar relógio para gerar as imagens.
+Para personalizar o relógio, usa o designer web.
 
 [Criar relógio](/pt-PT/design-your-clock)
-
-Com as imagens prontas, escolha o guia do dispositivo.
 
 - [E-reader](/pt-PT/guide/ereader)

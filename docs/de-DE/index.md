@@ -21,12 +21,12 @@ features:
     linkText: "Uhr gestalten"
   - icon: "🌐"
     title: "Sprachen nach Wahl"
-    details: "Erzeuge eine Sprache oder eine Sammlung mit minütlichem Wechsel."
-    link: /de-DE/guide/generate
-    linkText: "Bilder erzeugen"
-  - icon: "📁"
-    title: "Lokale Dateien"
-    details: "Graustufen-PNGs und JSON-Kataloge für andere Steuerungen."
+    details: "Lade eine Textuhr für eine oder mehrere Sprachen herunter und nutze sie mit KOReader."
     link: /de-DE/guide/releases
-    linkText: "Bilder herunterladen"
+    linkText: "Uhren herunterladen"
+  - icon: "📁"
+    title: "Einfache Installation"
+    details: "Fertige Pakete und Anleitung zur Installation des Plugins auf deinem E-Reader."
+    link: /de-DE/guide/ereader
+    linkText: "Installation"
 ---

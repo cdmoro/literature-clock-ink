@@ -21,12 +21,12 @@ features:
     linkText: "Zaprojektuj zegar"
   - icon: "🌐"
     title: "Wybrane języki"
-    details: "Wygeneruj jeden język lub kolekcję zmienianą co minutę."
-    link: /pl-PL/guide/generate
-    linkText: "Generuj obrazy"
-  - icon: "📁"
-    title: "Pliki lokalne"
-    details: "Szare pliki PNG i katalogi JSON dla innych kontrolerów."
+    details: "Pobierz zegar tekstowy w jednym lub kilku językach do KOReader."
     link: /pl-PL/guide/releases
-    linkText: "Pobierz obrazy"
+    linkText: "Pobierz zegary"
+  - icon: "📁"
+    title: "Łatwa instalacja"
+    details: "Gotowe pakiety i instrukcja instalacji wtyczki na czytniku."
+    link: /pl-PL/guide/ereader
+    linkText: "Instalacja"
 ---

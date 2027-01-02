@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales fr-FR
 ```
 
-## Facultatif · Personnaliser le design
+## Options CLI avancées
 
-[Créer son horloge](/fr-FR/design-your-clock)
+Ce guide avancé explique comment générer des horloges en images depuis un terminal. Pour un usage courant, créez et téléchargez une horloge texte sur le web.
 
-Choisissez un design dans le showcase et copiez la commande. Une image est créée par minute et par langue.
+[CLI](/fr-FR/guide/cli)
 
 <a id="interactive-preview"></a>
 

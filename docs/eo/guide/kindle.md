@@ -1,15 +1,21 @@
 # Kindle
 
+## Teksta horloĝo por KOReader
+
+Desegnu kaj elŝutu tekstan horloĝon por KOReader. Python ne necesas.
+
+[Teksta horloĝo por KOReader](/en/guide/text-clock)
+
+<details>
+<summary>Altnivela CLI · Kindle</summary>
+
 ## Antaŭ ol komenci
 
 Necesas Kindle kun funkcianta KOReader, USB-datumkablo kaj komputilo. Ŝargu la Kindle kaj sekurkopiu viajn dosierojn.
 
 ## Paŝo 1 · Akiri la bildojn
 
-Elektu horloĝan dezajnon por krei kolekton aŭ elŝutu bildojn por uzi bazan pakaĵon. Kiam vi havas la dosierujojn LiteratureClock kaj literatureclock.koplugin, iru al paŝo 2.
-
-- [Desegni horloĝon](/eo/design-your-clock)
-- [Elŝuti bildojn](/eo/guide/releases)
+[Altnivela CLI](/eo/guide/cli) · [Elŝuti horloĝojn](/eo/guide/releases)
 
 ::: info
 Se la kromprogramo estas aktuala, rekopiu ĝin nur post ĝisdatigo. Por instali aŭ ŝanĝi horloĝon kopiu ĝiajn bildojn kaj agordon.
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 Sekure elĵetu Kindle el la komputilo. Malfermu KOReader el la hejma ekrano de Kindle. Se vi uzas KUAL, elektu KOReader tie. Se ĝi jam estis malfermita dum kopiado, fermu kaj remalfermu ĝin por trovi la kromprogramon.
 
-## Paŝo 4 · Teni Kindle veka
-
-En KOReader malfermu Iloj (🔧) → Pliaj iloj → Keep alive. Tuŝu Stay alive por teni Kindle veka post fermo de la mesaĝo. Por restarigi normalan dormon malfermu Keep alive kaj elektu Close. Tio uzas pli da baterio. Se KOReader neatendite finiĝas, malfermu Keep alive kaj premu Close. Kontrolu ke la horo progresas sen tuŝo.
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="Malfermu More tools en la ilobreto." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Malfermu More tools en la ilobreto.</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Keep alive estas aktiva en la ilmenuo." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Keep alive estas aktiva en la ilmenuo.</figcaption>
-</figure>
-
-## Paŝo 5 · Malfermi Literature Clock
+## Paŝo 4 · Malfermi Literature Clock
 
 En la KOReader-menuo tuŝu Literature Clock. La horloĝo montras la bildon por la nuna Kindle-horo. Tuŝu la ekranon por paŭzi, daŭrigi aŭ eliri.
 
@@ -85,3 +77,5 @@ Kontrolu LiteratureClock/player.conf kaj la bildojn ĉe la Kindle-radiko kaj la 
 </details>
 
 [Referenca lernilo · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

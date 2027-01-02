@@ -1,15 +1,21 @@
 # Kindle
 
+## KOReader 文字时钟
+
+设计并下载适用于 KOReader 的文字时钟，无需 Python。
+
+[KOReader 文字时钟](/en/guide/text-clock)
+
+<details>
+<summary>高级 CLI · Kindle</summary>
+
 ## 开始之前
 
 需要装有可用 KOReader 的 Kindle、USB 数据线和电脑。请为 Kindle 充电并备份文件。
 
 ## 步骤 1 · 获取图片
 
-选择设计时钟创建自己的合集，或下载图片使用基础包。准备好 LiteratureClock 和 literatureclock.koplugin 文件夹后，继续步骤 2。
-
-- [设计时钟](/zh-CN/design-your-clock)
-- [下载图片](/zh-CN/guide/releases)
+[高级 CLI](/zh-CN/guide/cli) · [下载时钟](/zh-CN/guide/releases)
 
 ::: info
 插件已是最新版本时无需重复复制，更新时再复制。 安装或更改时钟时，复制其图片和配置即可。
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 安全弹出 Kindle。通过 Kindle 主页打开 KOReader。如果使用 KUAL，可在其中选择 KOReader。若复制时已打开，请退出并重新打开以识别插件。
 
-## 步骤 4 · 让 Kindle 保持唤醒
-
-在 KOReader 中打开工具 (🔧) → 更多工具 → Keep alive。点击 Stay alive，使 Kindle 在关闭提示后保持唤醒。要恢复正常休眠，打开 Keep alive 并选择 Close。这会消耗更多电量。如果 KOReader 意外退出，请打开 Keep alive 并点击 Close。检查不触摸屏幕时时间是否继续前进。
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="在工具选项卡中打开 More tools。" width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>在工具选项卡中打开 More tools。</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="工具菜单中已启用 Keep alive。" width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>工具菜单中已启用 Keep alive。</figcaption>
-</figure>
-
-## 步骤 5 · 打开 Literature Clock
+## 步骤 4 · 打开 Literature Clock
 
 在 KOReader 菜单中轻触 Literature Clock。时钟显示 Kindle 当前时间对应的图片。轻触屏幕可暂停、继续或退出。
 
@@ -85,3 +77,5 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 </details>
 
 [参考教程 · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

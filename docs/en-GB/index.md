@@ -21,12 +21,12 @@ features:
     linkText: "Design your clock"
   - icon: "🌐"
     title: "Your languages"
-    details: "Generate one language or a collection that rotates each minute."
-    link: /en-GB/guide/generate
-    linkText: "Generate images"
-  - icon: "📁"
-    title: "Local files"
-    details: "Greyscale PNGs and JSON catalogues for other controllers."
+    details: "Download a text clock for one or more languages and use it with KOReader."
     link: /en-GB/guide/releases
-    linkText: "Download images"
+    linkText: "Download clocks"
+  - icon: "📁"
+    title: "Simple installation"
+    details: "Ready-made packages and instructions for installing the plugin on your e-reader."
+    link: /en-GB/guide/ereader
+    linkText: "Installation"
 ---

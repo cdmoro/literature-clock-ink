@@ -21,12 +21,12 @@ features:
     linkText: "设计时钟"
   - icon: "🌐"
     title: "自选语言"
-    details: "生成单一语言或每分钟轮换的合集。"
-    link: /zh-CN/guide/generate
-    linkText: "生成图片"
-  - icon: "📁"
-    title: "本地文件"
-    details: "灰度 PNG 和供其他控制器使用的 JSON 目录。"
+    details: "下载一个或多个语言的文字时钟，并在 KOReader 中使用。"
     link: /zh-CN/guide/releases
-    linkText: "下载图片"
+    linkText: "下载时钟"
+  - icon: "📁"
+    title: "轻松安装"
+    details: "现成软件包和在阅读器上安装插件的说明。"
+    link: /zh-CN/guide/ereader
+    linkText: "安装"
 ---

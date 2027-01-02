@@ -21,12 +21,12 @@ features:
     linkText: "Σχεδίαση ρολογιού"
   - icon: "🌐"
     title: "Γλώσσες επιλογής"
-    details: "Δημιουργήστε μία γλώσσα ή συλλογή που αλλάζει κάθε λεπτό."
-    link: /el-GR/guide/generate
-    linkText: "Δημιουργία εικόνων"
-  - icon: "📁"
-    title: "Τοπικά αρχεία"
-    details: "PNG γκρι και κατάλογοι JSON για άλλους ελεγκτές."
+    details: "Κατεβάστε ρολόι κειμένου σε μία ή περισσότερες γλώσσες για το KOReader."
     link: /el-GR/guide/releases
-    linkText: "Λήψη εικόνων"
+    linkText: "Λήψη ρολογιών"
+  - icon: "📁"
+    title: "Εύκολη εγκατάσταση"
+    details: "Έτοιμα πακέτα και οδηγίες εγκατάστασης του πρόσθετου στη συσκευή."
+    link: /el-GR/guide/ereader
+    linkText: "Εγκατάσταση"
 ---

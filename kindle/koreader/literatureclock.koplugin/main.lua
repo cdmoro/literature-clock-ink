@@ -5,9 +5,17 @@ local ButtonDialog = require("ui/widget/buttondialog")
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local Screen = require("device").screen
+local Device = require("device")
+local JSON = require("json")
+local directory = debug.getinfo(1, "S").source:match("^@(.*/)") or ""
+local Awake = dofile(directory .. "awake.lua")
+local TextView = dofile(directory .. "textview.lua")
+local TextCatalogue = dofile(directory .. "textcatalogue.lua")
 
 -- Keep generated images separate from the plugin so they can be replaced.
-local ROOT = "/mnt/us/LiteratureClock"
+local ROOT = (G_reader_settings and G_reader_settings:readSetting("literatureclock_root"))
+    or (Device:isKindle() and "/mnt/us/LiteratureClock"
+        or require("datastorage"):getDataDir() .. "/LiteratureClock")
 
 local labels = {
     ["es-ES"] = {"Iniciar reloj", "Pausar", "Reanudar", "Salir", "Cerrar menú", "No se encontraron las imágenes del reloj.", "Cambiar reloj", "Anterior", "Siguiente", "Cerrar", "Elegir un reloj", "Literature Clock", "No hay relojes instalados."},
@@ -112,6 +120,8 @@ local ClockView = InputContainer:extend{
 function ClockView:init()
     self.dimen = Screen:getSize()
     self.running = true
+    self.awake = Awake:new()
+    self.awake:enable()
     self.tick = function()
         if not self.running then return end
         if not self.menu_open then self:refresh() end
@@ -178,10 +188,12 @@ function ClockView:showControls()
                 self.running = not self.running
                 dismiss()
                 if self.running then
+                    self.awake:enable()
                     self.current_path = nil
                     self:refresh()
                     UIManager:scheduleIn(1, self.tick)
                 else
+                    self.awake:disable()
                     UIManager:unschedule(self.tick)
                 end
             end }},
@@ -195,6 +207,12 @@ function ClockView:showControls()
                 local clocks = installedClocks()
                 if #clocks > 0 then chooseClock(clocks, 1) end
             end }},
+            {{ text = self.awake:label(), callback = function()
+                local enabled = self.awake:toggle()
+                if enabled and self.running then self.awake:enable() end
+                dismiss()
+                self:showControls()
+            end }},
             {{ text = self.texts[5], callback = dismiss }},
         },
         dismissable = false,
@@ -203,6 +221,7 @@ function ClockView:showControls()
 end
 
 function ClockView:onCloseWidget()
+    if self.awake then self.awake:disable() end
     self.running = false
     UIManager:unschedule(self.tick)
     if self[1] then
@@ -230,7 +249,21 @@ installedClocks = function()
     local clocks = {}
     local function add(root, fallback)
         local config = readConfig(root)
-        if not config then return end
+        if not config then
+            local file = io.open(root .. "/manifest.json", "rb")
+            if not file then return end
+            local raw = file:read("*all")
+            file:close()
+            local ok, manifest = pcall(JSON.decode, raw)
+            if not ok or type(manifest) ~= "table" or manifest.format ~= "text"
+                or manifest.version ~= 1 or type(manifest.locales) ~= "table"
+                or #manifest.locales == 0 then return end
+            for _, locale in ipairs(manifest.locales) do
+                if type(locale) ~= "string" or not locale:match("^[%w%-]+$") then return end
+            end
+            TextCatalogue.discover(manifest, root)
+            config = { kind = "text", manifest = manifest, root = root }
+        end
         local name = fallback
         clocks[#clocks + 1] = { name = name, config = config }
     end
@@ -256,6 +289,16 @@ installedClocks = function()
 end
 
 local function openClock(config)
+    if config.kind == "text" then
+        UIManager:show(TextView:new{
+            manifest = config.manifest, data_dir = config.root,
+            changeClock = function()
+                local clocks = installedClocks()
+                if #clocks > 0 then chooseClock(clocks, 1) end
+            end,
+        })
+        return
+    end
     UIManager:show(ClockView:new{
         config = config,
         texts = deviceTexts(),

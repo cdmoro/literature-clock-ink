@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales ko-KR
 ```
 
-## 선택 사항 · 디자인 사용자 지정
+## 고급 CLI 옵션
 
-[시계 디자인하기](/ko-KR/design-your-clock)
+이 고급 안내에서는 터미널에서 이미지 시계를 생성하는 방법을 설명합니다. 일반적인 사용은 웹에서 텍스트 시계를 디자인하고 다운로드하세요.
 
-쇼케이스에서 디자인을 선택하고 명령을 복사하세요. 언어별로 매분 이미지가 생성됩니다.
+[CLI](/ko-KR/guide/cli)
 
 <a id="interactive-preview"></a>
 

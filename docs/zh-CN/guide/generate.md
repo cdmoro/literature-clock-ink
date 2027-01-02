@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales zh-CN
 ```
 
-## 可选 · 自定义设计
+## 高级 CLI 选项
 
-[设计时钟](/zh-CN/design-your-clock)
+本进阶指南介绍如何通过终端生成图片时钟。日常使用时，请在网页上设计并下载文字时钟。
 
-在展示页选择设计并复制命令。每种语言每分钟生成一张图像。
+[CLI](/zh-CN/guide/cli)
 
 <a id="interactive-preview"></a>
 

@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales el-GR
 ```
 
-## Προαιρετικά · Προσαρμογή σχεδίου
+## Προηγμένες επιλογές CLI
 
-[Σχεδίαση ρολογιού](/el-GR/design-your-clock)
+Αυτός ο προχωρημένος οδηγός εξηγεί τη δημιουργία ρολογιών εικόνας από τερματικό. Για καθημερινή χρήση, σχεδιάστε και κατεβάστε ρολόι κειμένου στον ιστό.
 
-Επιλέξτε σχέδιο στο showcase και αντιγράψτε την εντολή. Δημιουργείται εικόνα ανά λεπτό και γλώσσα.
+[CLI](/el-GR/guide/cli)
 
 <a id="interactive-preview"></a>
 

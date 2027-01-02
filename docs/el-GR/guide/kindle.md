@@ -1,15 +1,21 @@
 # Kindle
 
+## Ρολόι κειμένου για KOReader
+
+Σχεδιάστε και κατεβάστε ένα ρολόι κειμένου για το KOReader. Δεν χρειάζεται Python.
+
+[Ρολόι κειμένου για KOReader](/en/guide/text-clock)
+
+<details>
+<summary>Προηγμένες επιλογές CLI · Kindle</summary>
+
 ## Πριν ξεκινήσετε
 
 Χρειάζεστε Kindle με λειτουργικό KOReader, καλώδιο USB δεδομένων και υπολογιστή. Φορτίστε το Kindle και κρατήστε αντίγραφα αρχείων.
 
 ## Βήμα 1 · Λήψη εικόνων
 
-Επιλέξτε σχεδιασμό ρολογιού για τη συλλογή σας ή λήψη εικόνων για βασικό πακέτο. Όταν έχετε τους φακέλους LiteratureClock και literatureclock.koplugin, συνεχίστε στο βήμα 2.
-
-- [Σχεδίαση ρολογιού](/el-GR/design-your-clock)
-- [Λήψη εικόνων](/el-GR/guide/releases)
+[Προηγμένες επιλογές CLI](/el-GR/guide/cli) · [Λήψη ρολογιών](/el-GR/guide/releases)
 
 ::: info
 Αν το πρόσθετο είναι ενημερωμένο, αντέγραψέ το ξανά μόνο σε ενημέρωση. Για εγκατάσταση ή αλλαγή ρολογιού αντέγραψε τις εικόνες και τις ρυθμίσεις του.
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 Εξαγάγετε το Kindle από τον υπολογιστή. Ανοίξτε το KOReader από την αρχική οθόνη του Kindle. Αν χρησιμοποιείτε KUAL, επιλέξτε KOReader εκεί. Αν ήταν ανοιχτό κατά την αντιγραφή, κλείστε και ανοίξτε το ξανά.
 
-## Βήμα 4 · Διατήρηση του Kindle σε εγρήγορση
-
-Στο KOReader ανοίξτε Εργαλεία (🔧) → Περισσότερα εργαλεία → Keep alive. Πατήστε Stay alive για να μείνει ξύπνιο μετά το μήνυμα. Για κανονική αναστολή ανοίξτε Keep alive και επιλέξτε Close. Καταναλώνει περισσότερη μπαταρία. Αν το KOReader κλείσει απρόσμενα, ανοίξτε Keep alive και πατήστε Close. Ελέγξτε ότι η ώρα προχωρά χωρίς άγγιγμα.
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="Ανοίξτε More tools στην καρτέλα εργαλείων." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Ανοίξτε More tools στην καρτέλα εργαλείων.</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Το Keep alive είναι ενεργό στο μενού εργαλείων." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Το Keep alive είναι ενεργό στο μενού εργαλείων.</figcaption>
-</figure>
-
-## Βήμα 5 · Άνοιγμα Literature Clock
+## Βήμα 4 · Άνοιγμα Literature Clock
 
 Στο μενού KOReader αγγίξτε Literature Clock. Το ρολόι δείχνει την εικόνα για την τρέχουσα ώρα Kindle. Αγγίξτε την οθόνη για παύση, συνέχεια ή έξοδο.
 
@@ -85,3 +77,5 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 </details>
 
 [Οδηγός αναφοράς · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

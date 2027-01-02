@@ -21,12 +21,12 @@ features:
     linkText: "Créer son horloge"
   - icon: "🌐"
     title: "Langues au choix"
-    details: "Générez une langue ou une collection qui alterne chaque minute."
-    link: /fr-FR/guide/generate
-    linkText: "Générer les images"
-  - icon: "📁"
-    title: "Fichiers locaux"
-    details: "PNG en niveaux de gris et catalogues JSON pour d’autres contrôleurs."
+    details: "Téléchargez une horloge texte dans une ou plusieurs langues pour KOReader."
     link: /fr-FR/guide/releases
-    linkText: "Télécharger les images"
+    linkText: "Télécharger les horloges"
+  - icon: "📁"
+    title: "Installation simple"
+    details: "Packs prêts à l’emploi et instructions pour installer le plugin sur votre liseuse."
+    link: /fr-FR/guide/ereader
+    linkText: "Installation"
 ---

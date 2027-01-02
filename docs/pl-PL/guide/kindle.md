@@ -1,15 +1,21 @@
 # Kindle
 
+## Zegar tekstowy dla KOReader
+
+Zaprojektuj zegar tekstowy i pobierz go dla KOReader. Python nie jest potrzebny.
+
+[Zegar tekstowy dla KOReader](/en/guide/text-clock)
+
+<details>
+<summary>Zaawansowane CLI · Kindle</summary>
+
 ## Przed rozpoczęciem
 
 Potrzebujesz Kindle z działającym KOReader, kabla USB do danych i komputera. Naładuj Kindle i wykonaj kopię plików.
 
 ## Krok 1 · Pobierz obrazy
 
-Wybierz projektowanie zegara, aby stworzyć kolekcję, lub pobieranie obrazów, aby użyć pakietu podstawowego. Gdy masz foldery LiteratureClock i literatureclock.koplugin, przejdź do kroku 2.
-
-- [Zaprojektuj zegar](/pl-PL/design-your-clock)
-- [Pobierz obrazy](/pl-PL/guide/releases)
+[Zaawansowane CLI](/pl-PL/guide/cli) · [Pobierz zegary](/pl-PL/guide/releases)
 
 ::: info
 Jeśli wtyczka jest aktualna, skopiuj ją ponownie dopiero po aktualizacji. Aby zainstalować lub zmienić zegar, skopiuj jego obrazy i konfigurację.
@@ -47,21 +53,7 @@ literatureclock.koplugin/ → /mnt/us/koreader/plugins/literatureclock.koplugin/
 
 Wysuń Kindle z komputera. Otwórz KOReader z ekranu głównego Kindle. Jeśli używasz KUAL, wybierz KOReader. Jeśli był otwarty podczas kopiowania, zamknij go i otwórz ponownie, aby wykrył wtyczkę.
 
-## Krok 4 · Utrzymanie Kindle w stanie czuwania
-
-W KOReader otwórz Narzędzia (🔧) → Więcej narzędzi → Keep alive. Dotknij Stay alive, aby Kindle pozostał aktywny po zamknięciu okna. Aby przywrócić sen, otwórz Keep alive i wybierz Close. Zużywa to więcej baterii. Jeśli KOReader zakończy się niespodziewanie, otwórz Keep alive i wybierz Close. Sprawdź, czy czas płynie bez dotykania ekranu.
-
-<figure>
-  <img src="/kindle/koreader-more-tools.png" alt="Otwórz More tools w narzędziach." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Otwórz More tools w narzędziach.</figcaption>
-</figure>
-
-<figure>
-  <img src="/kindle/koreader-keep-alive.png" alt="Keep alive włączone w menu narzędzi." width="420" loading="lazy" style="max-width: 100%; height: auto;">
-  <figcaption>Keep alive włączone w menu narzędzi.</figcaption>
-</figure>
-
-## Krok 5 · Otwórz Literature Clock
+## Krok 4 · Otwórz Literature Clock
 
 W menu KOReader dotknij Literature Clock. Zegar pokazuje obraz dla aktualnego czasu Kindle. Dotknij ekranu, aby wstrzymać, wznowić lub wyjść.
 
@@ -85,3 +77,5 @@ Sprawdź LiteratureClock/player.conf i obrazy w katalogu głównym Kindle oraz w
 </details>
 
 [Poradnik źródłowy · Literary Clock Made From E-reader](https://www.instructables.com/Literary-Clock-Made-From-E-reader/)
+
+</details>

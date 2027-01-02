@@ -3,52 +3,50 @@ import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import entries from '../../i18n.json'
 import samples from '../samples.json'
-import deviceProfiles from '../../../../device-profiles.json'
 import fontPresets from '../../../../google-font-presets.json'
 import Segmented from './Segmented.vue'
 import FitPassage from './FitPassage.vue'
 import { googleCss, cssCoverage, type SavedFont } from '../customFonts'
 import { designLabel, artLabel } from '../designLabels'
 import localeCharacters from '../locale-characters.json'
-import cliHints from '../../cli-hints.json'
-import sizeEstimates from '../size-estimates.json'
+import showcaseLabels from '../../showcase-labels.json'
+import { downloadInfo, downloadClock, pluginDownload } from '../clockDownloads'
 
 const props = withDefaults(defineProps<{ lang?: string }>(), { lang: 'es-ES' })
 type Entry = { native: string; route: string; lang: string; dir: string; ui: Record<string,string> }
 type Sample = { quote: string; highlight: string; title: string; author: string; locale: string; time: string }
 const languages = entries as Record<string,Entry>
+const sampleAttributions: Record<string, { title: string; author: string }> = {
+  'ar-AE': { title: 'دون كيجوت دي لا مانشا', author: 'ميغيل دي سرفانتس' },
+  'de-DE': { title: 'Don Quijote', author: 'Miguel de Cervantes' },
+  'el-GR': { title: 'Δον Κιχώτης', author: 'Μιγκέλ ντε Θερβάντες' },
+  'eo': { title: 'Don Kiĥoto de la Manĉo', author: 'Miguel de Cervantes' },
+  'en-GB': { title: 'Don Quixote of La Mancha', author: 'Miguel de Cervantes' },
+  'en-US': { title: 'Don Quixote of La Mancha', author: 'Miguel de Cervantes' },
+  'es-ES': { title: 'Don Quijote de la Mancha', author: 'Miguel de Cervantes' },
+  'fr-FR': { title: 'Don Quichotte de la Manche', author: 'Miguel de Cervantes' },
+  'he-IL': { title: 'דון קישוט איש לה מנצ׳ה', author: 'מיגל דה סרוונטס' },
+  'it-IT': { title: 'Don Chisciotte della Mancha', author: 'Miguel de Cervantes' },
+  'ja-JP': { title: 'ドン・キホーテ・デ・ラ・マンチャ', author: 'ミゲル・デ・セルバンテス' },
+  'ko-KR': { title: '돈키호테', author: '미겔 데 세르반테스' },
+  'pl-PL': { title: 'Don Kichot z La Manchy', author: 'Miguel de Cervantes Saavedra' },
+  'pt-BR': { title: 'Dom Quixote de La Mancha', author: 'Miguel de Cervantes' },
+  'pt-PT': { title: 'Dom Quixote de La Mancha', author: 'Miguel de Cervantes' },
+  'ru-RU': { title: 'Дон Кихот', author: 'Мигель де Сервантес' },
+  'zh-CN': { title: '堂吉诃德', author: '米格尔·德·塞万提斯' }
+}
 const u = computed(() => languages[props.lang]?.ui || languages['es-ES'].ui)
 const t = (key: string) => u.value[key] || key
 const locales = Object.keys(languages)
 const data = samples as Record<string,Record<string,Sample>>
-const devices = deviceProfiles as Record<string, {name: string; width: number; height: number}>
-const device = ref('paperwhite-1'), customWidth = ref(758), customHeight = ref(1024)
 const layout = ref('vertical'), font = ref('serif'), theme = ref('light')
-watch(device, (next, previous) => {
-  if (next === 'custom' && devices[previous]) {
-    const { width, height } = devices[previous]
-    customWidth.value = layout.value === 'vertical' ? width : height
-    customHeight.value = layout.value === 'vertical' ? height : width
-  }
-})
-watch(layout, () => {
-  if (device.value === 'custom') [customWidth.value, customHeight.value] = [customHeight.value, customWidth.value]
-})
-const dimensions = computed(() => {
-  if (device.value === 'custom') return [customWidth.value, customHeight.value]
-  const {width, height} = devices[device.value]
-  return layout.value === 'vertical' ? [width, height] : [height, width]
-})
-const sizeValid = computed(() => {
-  const [w, h] = dimensions.value
-  return [w, h].every(n => Number.isInteger(n) && n >= 200 && n <= 4096) &&
-    (layout.value === 'vertical' ? w < h : w > h)
-})
+const dimensions = computed(() => layout.value === 'vertical' ? [758, 1024] : [1024, 758])
 const centered = ref(false), bold = ref(false)
 const bodyAlign = computed(() => centered.value ? 'center' : 'auto')
 const header = ref('time'), headerText = ref('')
 const headerAlign = ref('center'), timeFormat = ref('24'), attribution = ref('title_author'), creditAlign = ref('right')
 const selected = ref([props.lang])
+const multipleLanguages = ref(false)
 const mode = computed(() => selected.value.length > 1 ? 'rotate' : 'single')
 const custom = ref(false)
 const themeMode = computed({
@@ -67,10 +65,10 @@ const palettes: Palette[] = [
 const colors = ref<Palette>([...palettes[0]])
 const activePalette = computed(() => palettes.findIndex(palette => palette.every((color, index) => color.toLowerCase() === colors.value[index].toLowerCase())))
 function applyPalette(p: Palette) { colors.value = [...p]; custom.value = true }
-const cliDocLink = computed(() => withBase((languages[props.lang].route ? '/' + languages[props.lang].route : '') + '/guide/cli'))
-const cliHint = computed(() => (cliHints as Record<string, {font: string; background: string; link: string; interfaceOnly: string}>)[props.lang] || (cliHints as Record<string, {font: string; background: string; link: string; interfaceOnly: string}>)['en-US'])
-const fontHint = computed(() => cliHint.value.font)
-const backgroundHint = computed(() => cliHint.value.background)
+const showcaseHint = computed(() => (showcaseLabels as Record<string, {interfaceOnly: string}>)[props.lang] || (showcaseLabels as Record<string, {interfaceOnly: string}>)['en-US'])
+const textFontInstallHint = computed(() => props.lang === 'es-ES'
+  ? 'Para usar esta fuente en KOReader, instalala primero en el dispositivo; el plugin usa una fuente genérica si todavía no está disponible.'
+  : 'To use this font in KOReader, install it on the device first; the plugin falls back to a generic family until it is available.')
 const languagePicker = ref<HTMLDetailsElement | null>(null)
 const fontPicker = ref<HTMLDetailsElement | null>(null)
 function closePickersOutside(event: PointerEvent) {
@@ -79,8 +77,8 @@ function closePickersOutside(event: PointerEvent) {
   if (fontPicker.value && !fontPicker.value.contains(target)) fontPicker.value.open = false
 }
 function label(l: string) {
-  try { return new Intl.DisplayNames([props.lang], { type: 'language' }).of(l) + ' · ' + l }
-  catch { return languages[l]?.native || l }
+  try { return new Intl.DisplayNames([props.lang], { type: 'language' }).of(l.split('-')[0]) + ' (' + l + ')' }
+  catch { return (languages[l]?.native || l) + ' (' + l + ')' }
 }
 function flagCode(l: string) {
   const region = l.split('-')[1]?.toUpperCase()
@@ -96,6 +94,10 @@ const selectedSummary = computed(() => selected.value.length
   ? selected.value.map(label).join(', ')
   : t('languages'))
 function toggleLanguage(locale: string) {
+  if (!multipleLanguages.value) {
+    selected.value = [locale]
+    return
+  }
   if (selected.value.includes(locale)) {
     if (selected.value.length > 1) selected.value = selected.value.filter(value => value !== locale)
   } else selected.value = [...selected.value, locale]
@@ -106,9 +108,28 @@ function selectAllLanguages() {
 }
 function selectInterfaceLanguage() {
   selected.value = [props.lang]
+  multipleLanguages.value = true
+}
+function toggleLanguageSelectionMode() {
+  if (multipleLanguages.value) {
+    selected.value = [selected.value[0] || (locales.includes(props.lang) ? props.lang : locales[0])]
+    multipleLanguages.value = false
+  } else {
+    if (!selected.value.length) selected.value = [locales.includes(props.lang) ? props.lang : locales[0]]
+    multipleLanguages.value = true
+  }
 }
 const sample = computed(() => data['12:00'][active.value])
-const shownTime = computed(() => timeFormat.value === '12' ? '12:00 PM' : '12:00')
+const localizedAttribution = (sample: Sample, locale: string) =>
+  sample.title === 'Don Quijote de la Mancha' && sample.author === 'Miguel de Cervantes'
+    ? sampleAttributions[locale] || { title: sample.title, author: sample.author }
+    : { title: sample.title, author: sample.author }
+const shownAttribution = computed(() => localizedAttribution(sample.value, active.value))
+const shownTime = computed(() => {
+  const [hours, minutes] = sample.value.time.split(':').map(Number)
+  if (timeFormat.value !== '12') return sample.value.time
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, '0')} ${hours >= 12 ? 'PM' : 'AM'}`
+})
 const direction = computed<'rtl'|'ltr'>(() => languages[active.value].dir as 'rtl'|'ltr')
 const parts = computed(() => {
   const s = sample.value
@@ -164,23 +185,45 @@ const coverage = ref<((char: string) => boolean) | null>(null)
 const ready = ref(false)
 const customFamily = ref('')
 const background = ref('plain'), border = ref('none')
-const imageSet = ref('one'), monoQuality = ref(8)
-const estimateData = sizeEstimates as {measurements: Record<string,number>; counts: Record<string,{one:number;all:number}>}
-const chosenFont = computed(() => library.value.find(f => f.key === font.value))
-const bundleEstimate = computed(() => {
-  const estimatedFont = chosenFont.value ? 'serif' : font.value
-  const display = custom.value ? 'color' : 'mono'
-  const quality = custom.value ? 8 : monoQuality.value
-  const key = [estimatedFont, background.value, border.value, display, quality].join('|')
-  const perImage = estimateData.measurements[key] || estimateData.measurements['serif|plain|none|mono|8']
-  const count = selected.value.reduce((sum, locale) => sum + (estimateData.counts[locale]?.[imageSet.value as 'one'|'all'] || 0), 0)
-  const bytes = count * perImage
-  const number = new Intl.NumberFormat(props.lang, {maximumFractionDigits: 1})
-  const size = bytes >= 1024 * 1024 ? `${number.format(bytes / 1024 / 1024)} MiB` : `${number.format(bytes / 1024)} KiB`
-  return props.lang === 'es-ES'
-    ? `Tamaño estimado de las imágenes: ${size} (${number.format(count)} PNG). Es orientativo; el paquete final suma archivos auxiliares.`
-    : `Estimated image size: ${size} (${number.format(count)} PNGs). This is approximate; the final package also includes small support files.`
+const quoteSet = ref('one')
+const downloadMetadata = ref<Awaited<ReturnType<typeof downloadInfo>> | null>(null)
+const downloadUnavailable = ref(false)
+const clockName = ref(''), downloading = ref(false), downloadError = ref(false)
+const validClockName = computed(() => !clockName.value.trim() || (/^[a-zA-Z0-9 _-]{1,80}$/.test(clockName.value.trim()) && /[a-zA-Z0-9]/.test(clockName.value)))
+function resolvedClockName() {
+  const entered = clockName.value.trim().replace(/ +/g, '-')
+  if (entered) return entered
+  const now = new Date(), pad = (value: number) => String(value).padStart(2, '0')
+  return `clock-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
+}
+onMounted(async () => {
+  try { downloadMetadata.value = await downloadInfo() } catch { downloadUnavailable.value = true }
 })
+async function saveTextClock() {
+  if (!downloadMetadata.value || !valid.value || !validClockName.value || downloading.value) return
+  downloading.value = true; downloadError.value = false
+  try {
+    const [width, height] = dimensions.value
+    await downloadClock({
+      name: resolvedClockName(), locales: [...selected.value],
+      quoteSet: quoteSet.value as 'one' | 'all', info: downloadMetadata.value,
+      design: {
+        layout: layout.value, width, height, theme: theme.value,
+        font: ['serif', 'sans', 'monospace'].includes(font.value) ? font.value : 'serif',
+        font_name: chosenFont.value?.name || null,
+        font_weight: bold.value ? 'bold' : 'regular', body_align: bodyAlign.value,
+        header: { content: header.value, text: headerText.value, align: headerAlign.value, time_format: timeFormat.value },
+        attribution: { style: attribution.value, align: creditAlign.value },
+        ink: .36, highlight: 0, max_font_size: 160,
+        colors: custom.value ? { text: colors.value[0], highlight: colors.value[1], background: colors.value[2] }
+          : { text: null, highlight: null, background: null },
+        background_style: background.value, border: border.value,
+      },
+    })
+  } catch { downloadError.value = true }
+  finally { downloading.value = false }
+}
+const chosenFont = computed(() => library.value.find(f => f.key === font.value))
 const fontOptions = computed(() => [
   {value:'serif', label:t('serif')}, {value:'sans', label:t('sans')},
   {value:'monospace', label:t('mono')}, ...library.value.map(spec => ({value:spec.key, label:spec.name}))
@@ -238,17 +281,13 @@ onMounted(() => {
   ready.value = true
 })
 function currentOptions() {
-  return { device: device.value, customWidth: customWidth.value, customHeight: customHeight.value,
-    layout: layout.value, font: font.value, theme: theme.value, centered: centered.value, bold: bold.value,
+  return { layout: layout.value, font: font.value, theme: theme.value, centered: centered.value, bold: bold.value,
     header: header.value, headerText: headerText.value, headerAlign: headerAlign.value, timeFormat: timeFormat.value,
     attribution: attribution.value, creditAlign: creditAlign.value, mode: mode.value, locale: selected.value[0] || props.lang,
     selected: selected.value, custom: custom.value, colors: colors.value,
-  background: background.value, border: border.value, imageSet: imageSet.value, monoQuality: monoQuality.value }
+    background: background.value, border: border.value, quoteSet: quoteSet.value }
 }
 function restoreOptions(o: Record<string, any>) {
-  if (typeof o.device === 'string' && (o.device === 'custom' || devices[o.device])) device.value = o.device
-  if (Number.isInteger(o.customWidth)) customWidth.value = o.customWidth
-  if (Number.isInteger(o.customHeight)) customHeight.value = o.customHeight
   if (['vertical','horizontal'].includes(o.layout)) layout.value = o.layout
   if (typeof o.font === 'string' && (['serif','sans','monospace'].includes(o.font) || library.value.some(f => f.key === o.font))) font.value = o.font
   if (['light','dark'].includes(o.theme)) theme.value = o.theme
@@ -258,7 +297,7 @@ function restoreOptions(o: Record<string, any>) {
   if (typeof o.headerText === 'string') headerText.value = o.headerText
   if (['left','center','right'].includes(o.headerAlign)) headerAlign.value = o.headerAlign
   if (['12','24'].includes(o.timeFormat)) timeFormat.value = o.timeFormat
-  if (['title_author','author_title','inline','none'].includes(o.attribution)) attribution.value = o.attribution
+  if (['title_author','author_title','inline','title','author','none'].includes(o.attribution)) attribution.value = o.attribution
   if (['left','center','right'].includes(o.creditAlign)) creditAlign.value = o.creditAlign
   if (Array.isArray(o.selected)) {
     const restored = o.selected.filter((l: unknown): l is string => typeof l === 'string' && locales.includes(l))
@@ -268,10 +307,9 @@ function restoreOptions(o: Record<string, any>) {
   if (Array.isArray(o.colors) && o.colors.length === 3 && o.colors.every((c: unknown) => typeof c === 'string' && /^#[\da-f]{6}$/i.test(c))) colors.value = [...o.colors] as Palette
   if (['plain','paper','lines','dots','botanical','waves','landscape'].includes(o.background)) background.value = o.background
   if (['none','thin','rounded','double','ornament','deco'].includes(o.border)) border.value = o.border
-  if (['all','one'].includes(o.imageSet)) imageSet.value = o.imageSet
-  if (Number.isInteger(o.monoQuality) && o.monoQuality >= 1 && o.monoQuality <= 8) monoQuality.value = o.monoQuality
+  if (['all','one'].includes(o.quoteSet || o.imageSet)) quoteSet.value = o.quoteSet || o.imageSet
 }
-watch([library, device, customWidth, customHeight, layout, font, theme, centered, bold, header, headerText, timeFormat, imageSet, monoQuality,
+watch([library, layout, font, theme, centered, bold, header, headerText, timeFormat, quoteSet,
   headerAlign, attribution, creditAlign, selected, custom, colors, background, border], () => {
   if (ready.value) try { localStorage.setItem('literary-clock-fonts', JSON.stringify({fonts: library.value, selected: font.value, options: currentOptions()})) } catch {}
 }, {deep: true})
@@ -310,7 +348,8 @@ const affected = computed(() => {
   return list.filter(l => {
     const fields = chars[l]
     if (!fields) return false
-    const text = fields.quote + (attribution.value === 'none' ? '' : fields.title + fields.author) +
+    const credit = localizedAttribution(fields, l)
+    const text = fields.quote + (attribution.value === 'none' ? '' : credit.title + credit.author) +
       (header.value === 'text' ? headerText.value : '') +
       (['language', 'time_language'].includes(header.value) ? languages[l].native : '')
     return [...text].some(c => !/[\s\p{C}]/u.test(c) && !coverage.value!(c))
@@ -342,54 +381,15 @@ const opts = (pairs: [string,string,string?][]) => pairs.map(([value,key,icon]) 
 const orientations = computed(() => opts([['vertical','portrait','vertical'],['horizontal','landscape','horizontal']]))
 const alignments = computed(() => opts([['left','left','left'],['center','center','center'],['right','right','right']]))
 const themes = computed(() => opts([['light','light','light'],['dark','dark','dark'],['color','color','color']]))
-function quoteShell(s: string) { return "'" + s.replace(/'/g, "'\\''") + "'" }
-const command = computed(() => {
-  if (!selected.value.length) return ''
-  const lines = ['python3 clock.py generate']
-  if (layout.value !== 'vertical') lines.push('--layout ' + layout.value)
-  if (device.value === 'custom') lines.push('--width ' + customWidth.value, '--height ' + customHeight.value)
-  else if (device.value !== 'paperwhite-1') lines.push('--device ' + device.value)
-  if (chosenFont.value) {
-    lines.push('--google-font ' + quoteShell(chosenFont.value.name))
-  } else if (font.value !== 'serif') {
-    lines.push('--font ' + font.value)
-  }
-  if (!custom.value && theme.value !== 'light') lines.push('--theme ' + theme.value)
-  if (bodyAlign.value !== 'auto') lines.push('--body-align ' + bodyAlign.value)
-  if (bold.value) lines.push('--font-weight bold')
-  if (custom.value) lines.push('--display color')
-  if (header.value !== 'time') lines.push('--header ' + header.value)
-  if (timeFormat.value !== '24') lines.push('--time-format ' + timeFormat.value)
-  if (headerAlign.value !== 'center') lines.push('--header-align ' + headerAlign.value)
-  if (attribution.value !== 'title_author') lines.push('--attribution ' + attribution.value)
-  if (creditAlign.value !== 'right') lines.push('--attribution-align ' + creditAlign.value)
-  if (background.value !== 'plain') lines.push('--background-style ' + background.value)
-  if (border.value !== 'none') lines.push('--border ' + border.value)
-  if (custom.value) lines.push('--text-color ' + quoteShell(colors.value[0]),
-    '--highlight-color ' + quoteShell(colors.value[1]), '--background-color ' + quoteShell(colors.value[2]))
-  if (imageSet.value === 'all') lines.push('--image-set all')
-  if (!custom.value && monoQuality.value !== 8) lines.push('--mono-quality ' + monoQuality.value)
-  if (header.value === 'text') lines.push('--header-text=' + quoteShell(headerText.value))
-  const list = selected.value
-  lines.push('--locales ' + (list.length === locales.length ? 'all' : list.join(' ')))
-  if (lines.length <= 4) return lines.join(' ')
-  return lines.join(' ' + String.fromCharCode(92) + '\n  ')
-})
-const commandShort = computed(() => {
-  if (!command.value) return t('languages')
-  if (!command.value.includes('\n')) return command.value
-  return command.value.split('\n').slice(0, 2).join(' ').trim() + ' …'
-})
-const valid = computed(() => sizeValid.value && headerValid.value && selected.value.length > 0)
-const copied = ref(false)
+const quoteSetOptions = computed(() => props.lang === 'es-ES'
+  ? [{ value: 'one', label: 'Una cita' }, { value: 'all', label: 'Todas' }]
+  : [{ value: 'one', label: 'One quote' }, { value: 'all', label: 'All quotes' }])
+const valid = computed(() => headerValid.value && selected.value.length > 0)
 function reset() {
   layout.value = 'vertical'
-  device.value = 'paperwhite-1'
-  customWidth.value = 758
-  customHeight.value = 1024
   font.value = 'serif'
   background.value = 'plain'; border.value = 'none'
-  imageSet.value = 'one'; monoQuality.value = 8
+  quoteSet.value = 'one'
   centered.value = false
   bold.value = false
   theme.value = 'light'
@@ -402,18 +402,6 @@ function reset() {
   selected.value = [props.lang]
   custom.value = false
   colors.value = [...palettes[0]]
-  copied.value = false
-}
-async function copy() {
-  try { await navigator.clipboard.writeText(command.value) }
-  catch {
-    const el = document.createElement('textarea')
-    el.value = command.value; document.body.appendChild(el); el.select()
-    const ok = document.execCommand('copy'); el.remove()
-    if (!ok) return
-  }
-  copied.value = true
-  setTimeout(() => { copied.value = false }, 1800)
 }
 const previewLink = computed(() => {
   const route = languages[props.lang].route
@@ -423,41 +411,52 @@ const previewLink = computed(() => {
 
 <template>
   <div class="showcase" :dir="languages[lang]?.dir || 'ltr'">
-    <div class="command-box">
-      <div class="command-head">
+    <div class="download-box">
+      <div class="download-head">
         <p>{{ t('purpose') }}</p>
         <div class="command-actions">
           <button type="button" @click="reset">{{ t('reset') }}</button>
-          <button type="button" class="copy-button" :disabled="!valid" @click="copy">{{ t(copied ? 'copied' : 'copy') }}</button>
         </div>
       </div>
-      <div v-if="command && !command.includes('\n')" class="command-inline" dir="ltr" :aria-label="t('command')"><code>{{ command }}</code></div>
-      <details v-else class="command-details">
-        <summary :aria-label="t('command')"><code dir="ltr">{{ commandShort }}</code></summary>
-        <pre dir="ltr" :aria-label="t('command')"><code>{{ command }}</code></pre>
+      <div class="download-row">
+        <div v-if="downloadMetadata" class="command-actions">
+          <button class="download-button primary" type="button" :disabled="!valid || !validClockName || downloading" @click="saveTextClock">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" /></svg>
+            {{ props.lang === 'es-ES' ? 'Descargar reloj' : 'Download clock' }}
+          </button>
+          <a class="download-button secondary" :href="pluginDownload(downloadMetadata.plugin_version)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11h-1V7a2 2 0 0 0-2-2h-4V4a2 2 0 1 0-4 0v1H5a2 2 0 0 0-2 2v4h1a2 2 0 1 1 0 4H3v4a2 2 0 0 0 2 2h4v-1a2 2 0 1 1 4 0v1h4a2 2 0 0 0 2-2v-4h1a2 2 0 1 0 0-4Z" /></svg>
+            {{ props.lang === 'es-ES' ? 'Descargar solo el plugin' : 'Download plugin only' }}
+          </a>
+        </div>
+      </div>
+      <details class="name-details">
+        <summary>{{ props.lang === 'es-ES' ? 'Personalizar nombre del archivo (opcional)' : 'Customize file name (optional)' }}</summary>
+        <label>{{ props.lang === 'es-ES' ? 'Nombre del reloj' : 'Clock name' }}
+          <input v-model="clockName" maxlength="80" :placeholder="props.lang === 'es-ES' ? 'Se genera automáticamente si queda vacío' : 'Generated automatically when empty'" :aria-invalid="!validClockName" />
+        </label>
       </details>
+      <div class="download-notes">
+        <p v-if="downloadError" role="alert">{{ props.lang === 'es-ES' ? 'No se pudo preparar la descarga. Intentá de nuevo.' : 'Could not prepare the download. Please try again.' }}</p>
+        <p v-if="downloadUnavailable" role="alert">{{ props.lang === 'es-ES' ? 'Las descargas no están disponibles en este momento.' : 'Downloads are currently unavailable.' }}</p>
+        <p class="note">{{ props.lang === 'es-ES' ? 'El paquete incluye instrucciones. Tus relojes se guardan fuera del plugin.' : 'The package includes instructions. Your clocks are stored outside the plugin.' }}</p>
+      </div>
     </div>
     <div class="workspace">
       <div class="controls">
-        <div class="device-orientation">
-        <fieldset><legend>{{ t('device') }}</legend>
-          <label class="select-wrap"><select v-model="device" :aria-label="t('device')">
-            <option v-for="(profile, id) in devices" :key="id" :value="id">{{ profile.name }} · {{ profile.width }} × {{ profile.height }}</option>
-            <option value="custom">{{ t('customSize') }}</option>
-          </select></label>
-          <div v-if="device === 'custom'" class="size-inputs">
-            <label>{{ t('width') }} <input type="number" v-model.number="customWidth" min="200" max="4096" /></label>
-            <label>{{ t('height') }} <input type="number" v-model.number="customHeight" min="200" max="4096" /></label>
-          </div>
-          <p v-if="!sizeValid" class="header-error" role="alert">{{ t('sizeError') }}</p>
+        <fieldset>
+          <p class="note">{{ props.lang === 'es-ES'
+            ? 'El reloj descargado guarda estas opciones como valores iniciales. Mientras está abierto, podés cambiar temporalmente la fuente, la alineación del texto y la visibilidad y alineación de cabecera y atribución desde el plugin. La paleta queda guardada en el reloj; el plugin no permite editar colores, fondos ni bordes. La vista previa es aproximada.'
+            : 'The downloaded clock saves these options as its initial settings. While it is open, you can temporarily change the font, text alignment, and the visibility and alignment of the header and attribution from the plugin. The palette is saved in the clock; the plugin cannot edit colors, backgrounds, or borders. Preview is approximate.' }}</p>
         </fieldset>
+        <div class="layout-theme">
           <fieldset><legend>{{ t('orientation') }}</legend>
             <Segmented v-model="layout" :label="t('orientation')" :options="orientations" icon-only />
           </fieldset>
+          <fieldset class="theme-field"><legend>{{ t('theme') }}</legend>
+            <Segmented v-model="themeMode" :label="t('theme')" :options="themes" />
+          </fieldset>
         </div>
-        <fieldset class="theme-field"><legend>{{ t('theme') }}</legend>
-          <Segmented v-model="themeMode" :label="t('theme')" :options="themes" />
-        </fieldset>
         <fieldset v-if="custom" class="palette-field">
           <p class="note">{{ t('colorNote') }}</p>
           <p>{{ t('presets') }}</p>
@@ -491,10 +490,9 @@ const previewLink = computed(() => {
             <button type="button" class="bold-toggle" :class="{ active: bold }" :aria-pressed="bold"
               :aria-label="t('bold')" :title="t('bold')" @click="bold = !bold"><strong>B</strong></button>
           </div>
-          <p class="note cli-hint">{{ fontHint }} <a :href="cliDocLink">{{ cliHint.link }}</a>.</p>
           <p v-if="affected.length" class="font-warning" role="status">{{ dl(13) }} {{ affected.join(', ') }}. {{ dl(14) }}</p>
           <p v-if="fontNotice && !fontFailed" class="font-warning" role="status">{{ fontNotice }}</p>
-          <p v-if="chosenFont" class="note">{{ dl(14) }} {{ dl(15) }}</p>
+          <p v-if="chosenFont" class="note">{{ textFontInstallHint }}</p>
         </fieldset>
         </div>
         <fieldset><legend>{{ t('header') }}</legend>
@@ -514,7 +512,7 @@ const previewLink = computed(() => {
         <fieldset><legend>{{ t('attribution') }}</legend>
           <div class="select-alignment">
           <label class="select-wrap"><select v-model="attribution" :aria-label="t('attribution')">
-            <option v-for="[v,k] in [['title_author','titleAuthor'],['author_title','authorTitle'],['inline','inline'],['none','none']]" :key="v" :value="v">{{ t(k) }}</option>
+            <option v-for="[v,k] in [['title_author','titleAuthor'],['author_title','authorTitle'],['inline','inline'],['title','bookOnly'],['author','authorOnly'],['none','none']]" :key="v" :value="v">{{ k === 'bookOnly' ? (props.lang === 'es-ES' ? 'Solo libro' : 'Book only') : k === 'authorOnly' ? (props.lang === 'es-ES' ? 'Solo autor' : 'Author only') : t(k) }}</option>
           </select></label>
           <Segmented v-if="attribution !== 'none'" v-model="creditAlign" :label="t('creditAlign')" :options="alignments" icon-only />
           </div>
@@ -523,8 +521,12 @@ const previewLink = computed(() => {
           <details ref="languagePicker" class="language-picker">
             <summary :aria-label="t('languages')"><span>{{ selectedSummary }}</span></summary>
             <div class="language-menu">
-              <div class="actions"><button @click="selectAllLanguages">{{ t('all') }}</button><button @click="selectInterfaceLanguage">{{ cliHint.interfaceOnly }}</button></div>
-              <div class="languages"><label v-for="l in locales" :key="l"><input type="checkbox" :checked="selected.includes(l)" :disabled="selected.length === 1 && selected.includes(l)" @change="toggleLanguage(l)"><img v-if="flagCode(l)" class="language-flag" :src="withBase('/flags/' + flagCode(l) + '.png')" alt=""><span v-else class="language-flag" aria-hidden="true">🌐</span><span class="language-name">{{ label(l) }}</span></label></div>
+              <div class="actions">
+                <button @click="toggleLanguageSelectionMode">{{ multipleLanguages ? (props.lang === 'es-ES' ? 'Seleccionar un idioma' : 'Single language') : (props.lang === 'es-ES' ? 'Selección múltiple' : 'Multiple selection') }}</button>
+                <button v-if="multipleLanguages" @click="selectAllLanguages">{{ t('all') }}</button>
+                <button @click="selectInterfaceLanguage">{{ props.lang === 'es-ES' ? 'Seleccionar solo idioma de la interfaz' : showcaseHint.interfaceOnly }}</button>
+              </div>
+              <div class="languages"><label v-for="l in locales" :key="`${multipleLanguages ? 'multiple' : 'single'}-${l}`"><input :type="multipleLanguages ? 'checkbox' : 'radio'" :checked="selected.includes(l)" :disabled="multipleLanguages && selected.length === 1 && selected.includes(l)" @change="toggleLanguage(l)"><img v-if="flagCode(l)" class="language-flag" :src="withBase('/flags/' + flagCode(l) + '.png')" alt=""><span v-else class="language-flag" aria-hidden="true">🌐</span><span class="language-name">{{ label(l) }}</span></label></div>
             </div>
           </details>
         </fieldset>
@@ -544,19 +546,16 @@ const previewLink = computed(() => {
             </select></label>
           </fieldset>
         </div>
-        <p class="note cli-hint">{{ backgroundHint }} <a :href="cliDocLink">{{ cliHint.link }}</a>.</p>
-        <details class="advanced">
-          <summary>{{ props.lang === 'es-ES' ? 'Opciones avanzadas' : 'Advanced options' }}</summary>
-          <p class="note">{{ props.lang === 'es-ES' ? 'Controlá cuántas imágenes se generan y el equilibrio entre detalle y tamaño.' : 'Choose how many images to generate and the balance between detail and file size.' }}</p>
-          <fieldset><legend>{{ props.lang === 'es-ES' ? 'Imágenes por minuto' : 'Images per minute' }}</legend>
-            <label class="select-wrap"><select v-model="imageSet"><option value="one">{{ props.lang === 'es-ES' ? 'Una imagen por minuto' : 'One image per minute' }}</option><option value="all">{{ props.lang === 'es-ES' ? 'Todas las citas disponibles' : 'All available quotes' }}</option></select></label>
-            <p class="note">{{ imageSet === 'all'
-              ? (props.lang === 'es-ES' ? 'Guarda las citas alternativas disponibles para cada minuto. El reloj puede mostrar más variedad; el costo es un bundle más grande.' : 'Keeps the available alternative quotes for each minute. The clock can show more variety, at the cost of a larger bundle.')
-              : (props.lang === 'es-ES' ? 'Guarda una sola cita para cada minuto. Es la opción más liviana.' : 'Keeps one quote for each minute. This is the smaller option.') }}</p>
-          </fieldset>
-          <fieldset v-if="!custom"><legend>{{ props.lang === 'es-ES' ? 'Calidad monocroma' : 'Monochrome quality' }} · {{ monoQuality }}/8</legend><input v-model.number="monoQuality" :style="{'--range-progress': ((monoQuality - 1) / 7 * 100) + '%'}" type="range" min="1" max="8" step="1" :aria-label="props.lang === 'es-ES' ? 'Calidad monocroma' : 'Monochrome quality'"><p class="note">{{ props.lang === 'es-ES' ? 'Menos niveles suelen reducir el tamaño; 8 conserva todos los tonos.' : 'Fewer levels usually reduce size; 8 keeps all tones.' }}</p></fieldset>
-          <p class="estimate-note" role="status" aria-live="polite">{{ bundleEstimate }}</p>
-        </details>
+        <p v-if="background !== 'plain' || border !== 'none'" class="note">{{ props.lang === 'es-ES'
+          ? 'El fondo y el borde se guardan como imagen dentro del ZIP; no se pueden cambiar desde los controles del plugin.'
+          : 'The background and border are saved as an image in the ZIP; they cannot be changed from the plugin controls.' }}</p>
+        <fieldset class="quote-set-field">
+          <legend>{{ props.lang === 'es-ES' ? 'Citas por minuto' : 'Quotes per minute' }}</legend>
+          <Segmented v-model="quoteSet" :label="props.lang === 'es-ES' ? 'Citas por minuto' : 'Quotes per minute'" :options="quoteSetOptions" />
+          <p class="note">{{ quoteSet === 'all'
+            ? (props.lang === 'es-ES' ? 'Conserva todas las variantes. El reloj puede mostrar una cita distinta para el mismo minuto en otros días; el catálogo ocupa más espacio.' : 'Keeps every available variant. The clock can show a different quote for the same minute on another day; the catalogue uses more space.')
+            : (props.lang === 'es-ES' ? 'Conserva una cita por minuto. El catálogo ocupa menos espacio y la cita de cada minuto no cambia.' : 'Keeps one quote per minute. The catalogue uses less space and each minute keeps the same quote.') }}</p>
+        </fieldset>
       </div>
       <aside class="preview">
         <div class="screen" :class="[layout, 'border-' + border, { 'font-pending': fontLoading || fontFailed }]" :style="[paletteStyle, { fontFamily: family, aspectRatio: dimensions[0] + ' / ' + dimensions[1], paddingTop: header === 'none' ? '7%' : undefined, '--short-side': Math.min(1, dimensions[1] / dimensions[0]) * 100 + 'cqw' }]">
@@ -575,8 +574,10 @@ const previewLink = computed(() => {
           </div>
           <FitPassage :parts="parts" :direction="direction" :family="family" :alignment="centered ? 'center' : (direction === 'rtl' ? 'right' : 'left')" :bold="bold" />
           <div v-if="attribution !== 'none'" class="credit" :style="{ textAlign: creditAlign as any }">
-            <template v-if="attribution === 'inline'">{{ sample.title }}, {{ sample.author }}</template>
-            <template v-else><div>{{ attribution === 'author_title' ? sample.author : sample.title }}</div><div>{{ attribution === 'author_title' ? sample.title : sample.author }}</div></template>
+            <template v-if="attribution === 'inline'">{{ shownAttribution.title }}, {{ shownAttribution.author }}</template>
+            <template v-else-if="attribution === 'title'">{{ shownAttribution.title }}</template>
+            <template v-else-if="attribution === 'author'">{{ shownAttribution.author }}</template>
+            <template v-else><div>{{ attribution === 'author_title' ? shownAttribution.author : shownAttribution.title }}</div><div>{{ attribution === 'author_title' ? shownAttribution.title : shownAttribution.author }}</div></template>
           </div>
         </div>
         <p class="note">{{ t('note') }} <a :href="previewLink">{{ t('preview') }}</a></p>
@@ -587,22 +588,24 @@ const previewLink = computed(() => {
 </template>
 <style scoped>
 .showcase{max-width:1120px;margin:auto;padding:20px 24px 48px;color:var(--vp-c-text-1)}
-.command-box{border:1px solid var(--vp-c-divider);border-radius:12px;padding:14px 16px;margin-bottom:22px;background:var(--vp-c-bg-soft)}
-.command-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.command-head p{flex:1;min-width:180px;margin:0;font-weight:600}
+.download-box{border:1px solid var(--vp-c-divider);border-radius:12px;padding:14px 16px;margin-bottom:22px;background:var(--vp-c-bg-soft)}
+.download-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.name-details{margin-top:10px;font-size:13px;color:var(--vp-c-text-2)}.name-details summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.name-details label{display:grid;gap:4px;max-width:360px;margin-top:8px;font-size:13px}.name-details input{font-size:14px}
+.download-notes{display:grid;gap:4px;margin-top:8px}.download-notes p{margin:0}.download-notes [role=alert]{color:var(--vp-c-danger-1);font-size:13px}
+.download-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.download-head p{flex:1;min-width:180px;margin:0;font-weight:600}
 button{cursor:pointer;border:1px solid var(--vp-c-divider);border-radius:8px;padding:6px 12px;color:var(--vp-c-text-1);background:var(--vp-c-bg)}
-.command-actions{display:flex;gap:8px;flex-wrap:wrap}.command-head .copy-button{background:var(--vp-c-brand-1);color:var(--vp-c-white);border-color:transparent}
+.command-actions{display:flex;gap:8px;flex-wrap:wrap}
+.download-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 12px;border:1px solid var(--vp-c-divider);border-radius:8px;font:inherit;line-height:1.25;text-decoration:none;white-space:nowrap}
+.download-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.download-button.primary{background:var(--vp-c-brand-1);border-color:var(--vp-c-brand-1);color:var(--vp-c-white)}
+.download-button.secondary{background:var(--vp-c-bg);color:var(--vp-c-text-1)}
+.download-button.secondary:hover{border-color:var(--vp-c-brand-1);color:var(--vp-c-brand-1)}
+.download-button:disabled{opacity:.5;cursor:not-allowed}
 button:disabled{opacity:.5;cursor:not-allowed}
-.command-details,.command-inline{margin-top:10px;min-width:0;font-size:13px;line-height:normal;border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-2)}
-.command-details summary,.command-inline{padding:8px 10px}
-.command-details summary{cursor:pointer;display:list-item;list-style-position:inside}
-.command-details summary code{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.command-inline code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
-.command-details summary:focus-visible{outline:2px solid var(--vp-c-brand-1)}
-.command-details pre{margin:8px 0 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;padding:12px;background:var(--vp-c-bg);border-radius:8px;font-size:13px;text-align:left}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.9fr);gap:28px;align-items:start}
-.device-orientation{display:grid;gap:8px;min-width:0;align-items:start;grid-template-columns:minmax(0,1fr) auto}.device-orientation .select-wrap{margin:4px 0 0}.device-orientation :deep(.segments button){min-width:36px}.controls{display:grid;gap:12px;min-width:0}fieldset{min-width:0;border:0;padding:0;margin:0}
+.layout-theme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;min-width:0}.layout-theme :deep(.segments){margin:0}.layout-theme :deep(.segments button){min-width:32px}.controls{display:grid;gap:12px;min-width:0}fieldset{min-width:0;border:0;padding:0;margin:0}
 legend{font-size:13px;font-weight:650;padding:0;margin-bottom:4px;color:var(--vp-c-text-2)}
 .font-select{flex:1;min-width:100px}
 .font-picker{position:relative;min-width:0}.font-picker>summary{position:relative;display:flex;align-items:center;height:38px;padding:0 32px 0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);cursor:pointer;list-style:none;font-size:14px}
@@ -621,13 +624,6 @@ legend{font-size:13px;font-weight:650;padding:0;margin-bottom:4px;color:var(--vp
 .bold-toggle.active{background:var(--vp-c-brand-soft);color:var(--vp-c-brand-1)}
 .size-inputs{display:flex;gap:8px}.size-inputs label{flex:1;min-width:0;font-size:13px}
 .background-border{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
-.advanced{border:1px solid var(--vp-c-divider);border-radius:10px;padding:10px 12px}.advanced>summary{cursor:pointer;font-weight:600}.advanced fieldset{margin-top:12px}
-.advanced input[type=range]{appearance:none;width:100%;height:24px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;accent-color:var(--vp-c-brand-1)}
-.advanced input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--vp-c-brand-1) 0,var(--vp-c-brand-1) var(--range-progress),var(--vp-c-divider) var(--range-progress),var(--vp-c-divider) 100%)}
-.advanced input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-6px;border:2px solid var(--vp-c-bg);border-radius:50%;background:var(--vp-c-brand-1);box-shadow:0 0 0 1px var(--vp-c-brand-1)}
-.advanced input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--vp-c-brand-1) 0,var(--vp-c-brand-1) var(--range-progress),var(--vp-c-divider) var(--range-progress),var(--vp-c-divider) 100%)}
-.advanced input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--vp-c-bg);border-radius:50%;background:var(--vp-c-brand-1)}
-.estimate-note{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--vp-c-bg-soft);font-size:13px;line-height:1.5;color:var(--vp-c-text-2)}
 .select-alignment{display:flex;align-items:center;gap:8px;min-width:0}
 .select-alignment .select-wrap{flex:1;min-width:0}
 .select-alignment .select-wrap{margin:4px 0 0}
@@ -637,7 +633,7 @@ legend{font-size:13px;font-weight:650;padding:0;margin-bottom:4px;color:var(--vp
 .select-alignment :deep(.segments button){padding:8px;min-width:30px}
 .select-wrap{position:relative;display:block;margin:5px 0;min-width:0}
 .select-wrap::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-65%) rotate(45deg);pointer-events:none;color:var(--vp-c-text-2)}
-select,input:not([type=checkbox]):not([type=color]):not([type=range]){appearance:none;width:100%;height:38px;border:1px solid var(--vp-c-divider);border-radius:8px;padding:0 32px 0 10px;background:var(--vp-c-bg);color:var(--vp-c-text-1);font:inherit}
+select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]){appearance:none;width:100%;height:38px;border:1px solid var(--vp-c-divider);border-radius:8px;padding:0 32px 0 10px;background:var(--vp-c-bg);color:var(--vp-c-text-1);font:inherit}
 fieldset :deep(.segments){margin-top:4px}.language-picker{position:relative;margin:5px 0;min-width:0}
 .language-picker>summary{position:relative;display:flex;align-items:center;height:38px;padding:0 32px 0 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);color:var(--vp-c-text-1);cursor:pointer;list-style:none;font-size:14px}
 .language-picker>summary::-webkit-details-marker{display:none}.language-picker>summary::after{content:"";position:absolute;inset-inline-end:13px;top:14px;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);color:var(--vp-c-text-2)}
@@ -669,7 +665,6 @@ fieldset :deep(.segments){margin-top:4px}.language-picker{position:relative;marg
 .head{color:var(--strong);font-size:calc(var(--short-side) * .045);flex:none;min-height:8%}
 .credit{flex:none;color:var(--strong);font-size:calc(var(--short-side) * .05);line-height:1.25;overflow-wrap:anywhere}
 .note{font-size:13px;line-height:1.45;color:var(--vp-c-text-2)}
-.cli-hint{margin:8px 0 0}
 .note a{text-decoration:underline;text-underline-offset:2px;color:var(--vp-c-brand-1)}
-@media(max-width:760px){.layout-theme{grid-template-columns:1fr 1fr}.workspace{display:flex;flex-direction:column-reverse;gap:16px}.preview{position:static;width:100%}.controls{width:100%}.showcase{padding:12px}.screen.vertical{max-width:300px}}
+@media(max-width:760px){.layout-theme{grid-template-columns:1fr 1fr}.workspace{display:flex;flex-direction:column-reverse;gap:16px}.preview{position:static;width:100%}.controls{width:100%}.showcase{padding:12px}.screen.vertical{max-width:300px}.download-row{align-items:stretch;flex-wrap:wrap}}
 </style>

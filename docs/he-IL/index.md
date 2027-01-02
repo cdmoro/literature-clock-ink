@@ -21,12 +21,12 @@ features:
     linkText: "עיצוב השעון"
   - icon: "🌐"
     title: "שפות לבחירה"
-    details: "צרו שפה אחת או אוסף שמתחלף בכל דקה."
-    link: /he-IL/guide/generate
-    linkText: "יצירת תמונות"
-  - icon: "📁"
-    title: "קבצים מקומיים"
-    details: "קובצי PNG בגווני אפור וקטלוגי JSON לבקרים אחרים."
+    details: "הורידו שעון טקסט בשפה אחת או יותר לשימוש ב-KOReader."
     link: /he-IL/guide/releases
-    linkText: "הורדת תמונות"
+    linkText: "הורדת שעונים"
+  - icon: "📁"
+    title: "התקנה פשוטה"
+    details: "חבילות מוכנות והוראות להתקנת התוסף בקורא האלקטרוני."
+    link: /he-IL/guide/ereader
+    linkText: "התקנה"
 ---

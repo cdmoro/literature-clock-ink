@@ -10,11 +10,11 @@ Generation opens one temporary sample in your browser and prints its file path. 
 python3 clock.py generate --locales pt-PT
 ```
 
-## Opcional · Personalizar o design
+## Opções avançadas da CLI
 
-[Criar relógio](/pt-PT/design-your-clock)
+Este guia avançado explica como gerar relógios com imagens no terminal. Para o uso habitual, crie e transfira um relógio de texto pela web.
 
-Escolha um desenho no showcase e copie o comando. É gerada uma imagem por minuto e idioma.
+[CLI](/pt-PT/guide/cli)
 
 <a id="interactive-preview"></a>
 

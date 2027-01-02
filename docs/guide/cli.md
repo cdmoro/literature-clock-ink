@@ -6,7 +6,7 @@
 python3 clock.py [opciones de diseño] generate [opciones de generación]
 ```
 
-El showcase arma este comando por vos. Esta referencia sirve para agregar opciones avanzadas o ejecutar el generador desde una terminal.
+El diseñador web configura y descarga relojes de texto para KOReader. Esta referencia reúne las opciones avanzadas de CLI, incluida la generación de imágenes.
 
 ## Pantalla y composición
 
